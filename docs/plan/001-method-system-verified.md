@@ -33,5 +33,7 @@ Done means: a fresh subagent, using only generated guidance and the CLI, applies
 ## Verification state
 
 - Proven: fmt, clippy, tests, `sfk validate .` green; map and show commands work against a fresh init.
-- Pending: the dry run (the milestone's outcome check).
+- Proven: the two-agent dry run (2026-07-22, v5 templates) passed. A separate founder agent and kit agent conversed; the kit agent understood the domain before planning, ran the explain-back gate (catching an over-build correction on offline scope), wrote a plan whose assumptions held only genuine unknowns, applied scientific-debugging to a reported rounding bug (reproduced before fixing, added a regression test, refused to patch working code), and produced a repository a cold agent reconstructed in full from files alone.
 - Founder actions outstanding: none for this milestone.
+
+Milestone complete.

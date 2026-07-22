@@ -1,7 +1,7 @@
 ---
 id: "0017"
 title: Method Navigation Through the CLI
-status: preliminary
+status: committed
 date: 2026-07-21
 research:
 - problem-solving-methods
