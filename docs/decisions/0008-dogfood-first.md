@@ -1,7 +1,10 @@
+---
+id: "0008"
+title: First Proof Is One Hackathon SaaS
+status: committed
+date: 2026-07-21
+---
 # 0008: First Proof Is One Hackathon SaaS
-
-- Date: 2026-07-21
-- Status: Committed
 
 ## Context
 

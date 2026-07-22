@@ -1,7 +1,10 @@
+---
+id: "0001"
+title: Rust CLI Is the Deterministic Core
+status: committed
+date: 2026-07-21
+---
 # 0001: Rust CLI Is the Deterministic Core
-
-- Date: 2026-07-21
-- Status: Committed
 
 ## Context
 

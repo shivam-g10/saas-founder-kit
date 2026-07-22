@@ -1,7 +1,10 @@
+---
+id: "0003"
+title: Local-First Repository Truth
+status: committed
+date: 2026-07-21
+---
 # 0003: Local-First Repository Truth
-
-- Date: 2026-07-21
-- Status: Committed
 
 ## Context
 

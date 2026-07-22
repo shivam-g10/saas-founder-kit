@@ -1,7 +1,10 @@
+---
+id: "0006"
+title: Risk-Based Quality and Agent-Reviewed Evals
+status: committed
+date: 2026-07-21
+---
 # 0006: Risk-Based Quality and Agent-Reviewed Evals
-
-- Date: 2026-07-21
-- Status: Committed
 
 ## Context
 

@@ -1,7 +1,12 @@
+---
+slug: market-landscape
+title: Market Landscape
+lane: market
+purpose: Alternatives, gap, proof needed
+verified: 2026-07-21
+expires_days: 30
+---
 # Market Landscape
-
-- Verified: 2026-07-21
-- Lane: Market
 
 ## Question
 

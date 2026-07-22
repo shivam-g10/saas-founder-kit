@@ -1,9 +1,14 @@
+---
+slug: agent-platform-distribution
+title: Claude and Codex Distribution
+lane: builder
+purpose: Claude and Codex packaging paths
+verified: 2026-07-21
+expires_days: 30
+---
 # Claude and Codex Distribution
 
-- Verified: 2026-07-21
-- Lane: Builder
 - Fresh until: 2026-08-20 unless platform documentation changes
-
 ## Facts
 
 ### Codex

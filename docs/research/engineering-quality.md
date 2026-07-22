@@ -1,7 +1,12 @@
+---
+slug: engineering-quality
+title: Engineering Quality Defaults
+lane: builder
+purpose: Evidence behind code-quality defaults
+verified: 2026-07-21
+expires_days: 30
+---
 # Engineering Quality Defaults
-
-- Verified: 2026-07-21
-- Lane: Builder
 
 ## Facts
 

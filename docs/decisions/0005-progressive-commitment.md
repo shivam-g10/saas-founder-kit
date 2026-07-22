@@ -1,7 +1,10 @@
+---
+id: "0005"
+title: Progressive Commitment and Rolling Milestones
+status: committed
+date: 2026-07-21
+---
 # 0005: Progressive Commitment and Rolling Milestones
-
-- Date: 2026-07-21
-- Status: Committed
 
 ## Context
 

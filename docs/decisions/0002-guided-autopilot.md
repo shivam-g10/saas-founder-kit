@@ -1,7 +1,10 @@
+---
+id: "0002"
+title: Guided Autopilot With Founder Authority
+status: committed
+date: 2026-07-21
+---
 # 0002: Guided Autopilot With Founder Authority
-
-- Date: 2026-07-21
-- Status: Committed
 
 ## Context
 

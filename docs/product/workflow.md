@@ -1,6 +1,6 @@
 # Product Workflow
 
-The founder sees plain questions and decisions. The agent performs issue decomposition, hypothesis checks, traceability, and work breakdown internally.
+The founder sees plain questions and decisions. The agent performs issue decomposition, hypothesis checks, traceability, and work breakdown internally, following the kit-owned phase guides in `.saas-founder-kit/guides/` and calling `sfk` for deterministic state, decision, and research operations.
 
 ## Stages
 

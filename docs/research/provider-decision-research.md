@@ -1,9 +1,14 @@
+---
+slug: provider-decision-research
+title: Provider Decision Research
+lane: builder
+purpose: Capability comparison and freshness workflow
+verified: 2026-07-21
+expires_days: 30
+---
 # Provider Decision Research
 
-- Verified: 2026-07-21
-- Lane: Builder
 - Fresh until: 2026-08-20
-
 ## Question
 
 How should an agent research auth, payments, AI, deployment, and other provider choices without relying on stale memory or forcing decisions too early?

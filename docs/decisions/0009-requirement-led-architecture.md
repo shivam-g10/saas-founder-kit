@@ -1,7 +1,10 @@
+---
+id: "0009"
+title: Generated Architecture Follows Requirements
+status: committed
+date: 2026-07-21
+---
 # 0009: Generated Architecture Follows Requirements
-
-- Date: 2026-07-21
-- Status: Committed
 
 ## Context
 

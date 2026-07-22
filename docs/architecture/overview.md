@@ -20,10 +20,18 @@ flowchart TD
 ## Modules
 
 - `cli`: typed command-line contract
-- `commands`: one module per command
-- `domain`: state types and invariants
-- `templates`: generated repository guidance
+- `commands`: one module per command (`doctor`, `init`, `status`, `validate`, `decision`, `stage`, `research`, `methods`)
+- `domain`: state types, frontmatter schemas, and transition invariants
+- `store`: loading and finding frontmatter documents
+- `fsio`: atomic writes and typed document I/O
+- `index`: CLI-regenerated index blocks inside README files
+- `journal`: best-effort local invocation log
+- `templates`: generated repository guidance, split into kit-owned workflow modules and founder-owned scaffolding
 - `docs`: product truth, decisions, research, architecture, and eval guidance
+
+## Interaction contract
+
+The CLI is strictly non-interactive: input from arguments and flags only, `--json` on every command, exit codes `0` success, `1` domain failure, `2` usage error. The founder's agent orchestrates the workflow from the generated guidance and calls the CLI for deterministic operations only.
 
 ## Boundaries
 

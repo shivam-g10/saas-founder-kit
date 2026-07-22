@@ -1,7 +1,10 @@
+---
+id: "0004"
+title: Separate Market and Builder Research
+status: committed
+date: 2026-07-21
+---
 # 0004: Separate Market and Builder Research
-
-- Date: 2026-07-21
-- Status: Committed
 
 ## Context
 

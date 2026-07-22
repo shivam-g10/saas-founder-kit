@@ -1,7 +1,10 @@
+---
+id: "0007"
+title: Claude and Codex Adapters After Dogfood
+status: preliminary
+date: 2026-07-21
+---
 # 0007: Claude and Codex Adapters After Dogfood
-
-- Date: 2026-07-21
-- Status: Preliminary
 
 ## Context
 

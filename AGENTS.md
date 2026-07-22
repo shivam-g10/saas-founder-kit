@@ -11,6 +11,12 @@ Build a small, dependable Rust CLI that helps Claude and Codex support a solo fo
 3. `.saas-founder-kit/state.yaml` when present
 4. Relevant decision and research note
 
+<!-- sfk:guides:start -->
+Before working in a workflow phase, read its kit guide in `.saas-founder-kit/guides/`: `interview.md`, `research.md`, `decisions.md`, `milestones.md`, `runbooks.md`, `handoff.md`.
+
+The guides name problem-solving methods by key. Run `sfk methods` for the when-to-use-what map and `sfk methods <key>` for one method's teaching — do not read the method files directly.
+<!-- sfk:guides:end -->
+
 ## Rules
 
 - Founder owns product and business decisions. Do not judge idea quality.
