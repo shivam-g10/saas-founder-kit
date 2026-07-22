@@ -2,11 +2,15 @@ pub mod cli;
 pub mod commands;
 pub mod domain;
 pub mod error;
+pub mod fsio;
+pub mod index;
+pub mod journal;
+pub mod store;
 pub mod templates;
 
 use std::io::Write;
 
-use cli::{Cli, Command};
+use cli::{Cli, Command, DecisionCommand, ResearchCommand, StageCommand};
 use error::Result;
 
 /// Runs one parsed CLI command and writes its user-facing output.
@@ -20,5 +24,13 @@ pub fn run(cli: Cli, output: &mut impl Write) -> Result<()> {
         Command::Init(args) => commands::init::run(&args, output),
         Command::Status(args) => commands::status::run(&args, output),
         Command::Validate(args) => commands::validate::run(&args, output),
+        Command::Decision(DecisionCommand::New(args)) => commands::decision::run_new(&args, output),
+        Command::Decision(DecisionCommand::Set(args)) => commands::decision::run_set(&args, output),
+        Command::Stage(StageCommand::Set(args)) => commands::stage::run_set(&args, output),
+        Command::Research(ResearchCommand::New(args)) => commands::research::run_new(&args, output),
+        Command::Research(ResearchCommand::Verify(args)) => {
+            commands::research::run_verify(&args, output)
+        }
+        Command::Methods(args) => commands::methods::run(&args, output),
     }
 }

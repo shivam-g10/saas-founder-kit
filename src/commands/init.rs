@@ -32,6 +32,7 @@ pub fn run(args: &InitArgs, output: &mut impl Write) -> Result<()> {
         ("docs/product/alignment.md", templates::ALIGNMENT),
         ("docs/product/requirements.md", templates::REQUIREMENTS),
         ("docs/product/workflow.md", templates::WORKFLOW),
+        ("docs/plan/README.md", templates::PLAN),
         ("docs/decisions/README.md", templates::DECISIONS),
         ("docs/research/README.md", templates::RESEARCH),
         ("docs/architecture/README.md", templates::ARCHITECTURE),
@@ -45,11 +46,11 @@ pub fn run(args: &InitArgs, output: &mut impl Write) -> Result<()> {
     }
 
     for directory in [
-        ".saas-founder-kit",
+        ".saas-founder-kit/guides",
         "docs/product",
+        "docs/plan",
         "docs/decisions",
-        "docs/research/market",
-        "docs/research/builder",
+        "docs/research",
         "docs/architecture",
         "docs/evals",
     ] {
@@ -60,6 +61,7 @@ pub fn run(args: &InitArgs, output: &mut impl Write) -> Result<()> {
     let now = Utc::now();
     let state = ProjectState {
         schema_version: 1,
+        template_version: templates::TEMPLATE_VERSION,
         project: Project {
             name: name.clone(),
             stage: Stage::Idea,
@@ -69,7 +71,32 @@ pub fn run(args: &InitArgs, output: &mut impl Write) -> Result<()> {
         },
         agents: agents(args.agent),
     };
-    write_new(&state_path, &serde_yaml::to_string(&state)?)?;
+    write_new(&state_path, &serde_saphyr::to_string(&state)?)?;
+    write_new(
+        &root.join(".saas-founder-kit/.gitignore"),
+        templates::KIT_GITIGNORE,
+    )?;
+    for (guide_name, content) in templates::GUIDE_FILES {
+        write_new(
+            &root.join(".saas-founder-kit/guides").join(guide_name),
+            content,
+        )?;
+    }
+    let methods_dir = root.join(crate::store::METHODS_DIR);
+    fs::create_dir_all(&methods_dir).map_err(io_error(&methods_dir))?;
+    for (method_name, content) in templates::METHOD_FILES {
+        write_new(&methods_dir.join(method_name), content)?;
+    }
+    write_new(&methods_dir.join("README.md"), templates::METHODS_README)?;
+    // Render the when-to-use-what map from the files just written, so the
+    // map can never disagree with the frontmatter.
+    let methods = crate::store::load_methods(root)?;
+    crate::index::write_block(
+        &methods_dir.join("README.md"),
+        crate::index::METHODS_START,
+        crate::index::METHODS_END,
+        &crate::index::methods_map(&methods),
+    )?;
 
     for (relative_path, content) in files {
         write_new(&root.join(relative_path), content)?;

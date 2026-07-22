@@ -6,6 +6,7 @@ use serde::Serialize;
 
 use crate::cli::StatusArgs;
 use crate::domain::project::ProjectState;
+use crate::domain::research::ResearchLane;
 use crate::error::{Error, Result, io_error};
 
 #[derive(Debug, Serialize)]
@@ -25,13 +26,20 @@ struct StatusReport {
 /// Returns an error when the project is uninitialized, state is invalid, or output fails.
 pub fn run(args: &StatusArgs, output: &mut impl Write) -> Result<()> {
     let state = read_state(&args.path)?;
+    let research = crate::store::load_research(&args.path)?;
+    let lane_count = |lane: ResearchLane| {
+        research
+            .iter()
+            .filter(|note| note.front.lane == lane)
+            .count()
+    };
     let report = StatusReport {
         name: state.project.name,
         stage: state.project.stage.to_string(),
         next_action: state.project.next_action,
-        decisions: count_notes(&args.path.join("docs/decisions")),
-        market_research_notes: count_research_notes(&args.path, "market", "- Lane: Market"),
-        builder_research_notes: count_research_notes(&args.path, "builder", "- Lane: Builder"),
+        decisions: crate::store::load_decisions(&args.path)?.len(),
+        market_research_notes: lane_count(ResearchLane::Market),
+        builder_research_notes: lane_count(ResearchLane::Builder),
     };
 
     if args.json {
@@ -62,30 +70,8 @@ pub fn read_state(root: &Path) -> Result<ProjectState> {
         return Err(Error::NotInitialized(root.to_path_buf()));
     }
     let content = fs::read_to_string(&path).map_err(io_error(&path))?;
-    serde_yaml::from_str(&content).map_err(|source| Error::InvalidState { path, source })
-}
-
-fn count_notes(directory: &Path) -> usize {
-    fs::read_dir(directory)
-        .into_iter()
-        .flatten()
-        .filter_map(std::result::Result::ok)
-        .filter(|entry| entry.path().extension().is_some_and(|value| value == "md"))
-        .filter(|entry| entry.file_name() != "README.md")
-        .count()
-}
-
-fn count_research_notes(root: &Path, lane_directory: &str, lane_marker: &str) -> usize {
-    let research = root.join("docs/research");
-    let nested = count_notes(&research.join(lane_directory));
-    let tagged = fs::read_dir(research)
-        .into_iter()
-        .flatten()
-        .filter_map(std::result::Result::ok)
-        .filter(|entry| entry.path().extension().is_some_and(|value| value == "md"))
-        .filter(|entry| entry.file_name() != "README.md")
-        .filter_map(|entry| fs::read_to_string(entry.path()).ok())
-        .filter(|content| content.lines().any(|line| line == lane_marker))
-        .count();
-    nested + tagged
+    serde_saphyr::from_str(&content).map_err(|source| Error::InvalidState {
+        path,
+        source: Box::new(source),
+    })
 }
