@@ -190,9 +190,9 @@ pub struct StageSetArgs {
 
 #[derive(Debug, Subcommand)]
 pub enum ResearchCommand {
-    /// Create a research note scaffold with today's verification date.
+    /// Create an unverified research note scaffold.
     New(ResearchNewArgs),
-    /// Stamp a research note as verified today.
+    /// Verify a completed research note and stamp today's date.
     Verify(ResearchVerifyArgs),
 }
 

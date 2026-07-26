@@ -1,15 +1,38 @@
-# Eval Guidance
+# Eval System
 
-Derive evals from the SaaS requirements and risks. Prefer deterministic tests and recorded evidence. The founder's coding agent can apply a project-specific rubric when judgment is needed. Do not add a separate LLM judge by default.
+## Read first
 
-Every meaningful run reports:
+- [Eval history](HISTORY.md): every tried version, plain result, next fix, and annotated transcript link
+- `transcripts/`: one human-readable file per test with exact dialogue, actions, and notes
 
-- cases and rubric version
-- pass and failure evidence
-- quality movement
-- latency
-- model, provider, and infrastructure usage
-- cost per successful result when measurable
-- founder review and correction load
+Do not start with `reports/`. Reports retain technical evidence and checker detail. History and annotated transcripts are the human entrypoint.
 
-The first product eval is the hackathon dogfood. It passes only when the critical journey deploys and a fresh Claude or Codex session can identify intent, current state, decisions, risks, and next action without the original chat.
+## What tests prove
+
+Two gates serve different claims:
+
+1. Paired-agent regressions improve guidance. Synthetic founder and builder agents run one versioned case. A matched base-agent control measures provisional movement.
+2. Real dogfood proves product value. A real founder ships a deployed SaaS and fresh agents resume from repository truth.
+
+Synthetic runs never pass dogfood. Prompt-only pilots never prove causal kit lift.
+
+## Core files
+
+- [protocol.md](protocol.md): roles, isolation, interaction, evidence, and stop rules
+- [founder-simulator-v2.md](founder-simulator-v2.md): founder behavior and private evidence contract
+- [rubric-v2.md](rubric-v2.md): outcome and conversation metrics
+- [rotation.md](rotation.md): stable case and queued concepts
+- `cases/`: hidden founder briefs and acceptance criteria
+- `contracts/`: neutral builder-visible runtime contracts
+- `checkers/`: evaluator-owned executable checks
+- `reports/`: technical evidence retained for audit
+
+## Rules
+
+- Exactly two role agents per arm: founder and builder.
+- Founder never learns kit or evaluator mechanics.
+- Exact transcript and material action log stay raw.
+- Each run also gets one annotated transcript under `transcripts/`.
+- Update [HISTORY.md](HISTORY.md) before another version or run.
+- State evidence validity separately from product result.
+- No separate LLM judge. Founder intent resolves product judgment; deterministic checks resolve mechanical behavior.

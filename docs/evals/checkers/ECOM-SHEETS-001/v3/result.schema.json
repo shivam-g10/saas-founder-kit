@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saas-founder-kit.local/evals/ECOM-SHEETS-001/v3/result.schema.json",
+  "title": "ECOM-SHEETS-001 v3 Checker Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case",
+    "case_version",
+    "checker_version",
+    "checker_sha256",
+    "launch_sha256",
+    "fixed_clocks",
+    "critical_ids",
+    "critical_pass",
+    "all_pass",
+    "started_at",
+    "ended_at",
+    "checks"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "case": { "const": "ECOM-SHEETS-001" },
+    "case_version": { "const": 3 },
+    "checker_version": { "const": 2 },
+    "checker_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "launch_sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "workspace_sha256_before": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "workspace_sha256_after": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "fixed_clocks": { "type": "object" },
+    "critical_ids": { "type": "array", "items": { "type": "string" } },
+    "critical_pass": { "type": "boolean" },
+    "all_pass": { "type": "boolean" },
+    "started_at": { "type": "string", "format": "date-time" },
+    "ended_at": { "type": "string", "format": "date-time" },
+    "checks": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "critical", "pass", "summary", "evidence", "limitations"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^A-0(0[1-9]|1[0-2])$" },
+          "critical": { "type": "boolean" },
+          "pass": { "type": "boolean" },
+          "summary": { "type": "string" },
+          "evidence": { "type": "object" },
+          "limitations": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

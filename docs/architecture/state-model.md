@@ -33,7 +33,7 @@ Long reasoning belongs in canonical Markdown documents. Machine state should lin
 
 ## Frontmatter machine layer
 
-Decision and research documents carry YAML frontmatter as the single machine-readable source for `id`, `status`, dates, `verified`, `expires_days`, and decision-to-research links (decision 0011). The CLI writes frontmatter; the agent writes prose; index tables are regenerated from frontmatter.
+Decision and research documents carry YAML frontmatter as the single machine-readable source for `id`, `status`, dates, optional `verified`, `expires_days`, and decision-to-research links (decision 0011). A new research note has no verification date. `sfk research verify` stamps one only after the evidence sections contain real content and Facts has a well-formed source checked on that date. Validation reapplies that check to stamped notes and rejects future dates. Unverified research is stale; a committed decision cannot depend on it. The CLI writes frontmatter; the agent writes prose; index tables are regenerated from frontmatter.
 
 ## Local journal
 

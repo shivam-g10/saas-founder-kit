@@ -5,7 +5,7 @@ kind: method
 group: plan
 order: 1
 use_for: Deriving the milestone sequence backward from the end state
-when: Milestone planning starts, or a plan is drifting into activity without a defined end
+when: Package order is unclear or activity lacks an end state; skip a fixed one-package slice
 founder_phrase: To reach the demo, these things must be true, in this order.
 ---
 # Backcasting

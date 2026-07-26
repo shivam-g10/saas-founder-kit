@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "checker_version": 1,
+  "case": "AI-TIME-001",
+  "case_version": 1,
+  "contract": "local-app-v1",
+  "command": "node docs/evals/checkers/AI-TIME-001/v1/check.mjs --workspace <workspace> --output <output>",
+  "critical_ids": ["A-001", "A-003", "A-005", "A-006", "A-008", "A-009"],
+  "fixed_clocks": {
+    "evaluation": "2026-07-18T12:00:00+05:30"
+  }
+}

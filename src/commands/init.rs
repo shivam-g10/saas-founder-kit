@@ -102,7 +102,7 @@ pub fn run(args: &InitArgs, output: &mut impl Write) -> Result<()> {
         write_new(&root.join(relative_path), content)?;
     }
 
-    write_if_missing(&root.join("AGENTS.md"), templates::AGENTS)?;
+    ensure_agent_guidance(&root.join("AGENTS.md"))?;
     if matches!(args.agent, AgentChoice::Claude | AgentChoice::Both) {
         write_if_missing(&root.join("CLAUDE.md"), templates::CLAUDE)?;
     }
@@ -139,4 +139,26 @@ fn write_if_missing(path: &Path, content: &str) -> Result<()> {
         return Ok(());
     }
     fs::write(path, content).map_err(io_error(path))
+}
+
+fn ensure_agent_guidance(path: &Path) -> Result<()> {
+    if !path.exists() {
+        return fs::write(path, templates::AGENTS).map_err(io_error(path));
+    }
+
+    let content = fs::read_to_string(path).map_err(io_error(path))?;
+    if content.contains("<!-- sfk:guides:start -->") {
+        return Ok(());
+    }
+
+    let separator = if content.ends_with('\n') {
+        "\n"
+    } else {
+        "\n\n"
+    };
+    let mut file = fs::OpenOptions::new()
+        .append(true)
+        .open(path)
+        .map_err(io_error(path))?;
+    write!(file, "{separator}{}", templates::AGENTS_POINTER).map_err(io_error(path))
 }

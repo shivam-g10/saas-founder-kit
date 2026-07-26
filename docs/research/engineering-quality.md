@@ -10,7 +10,7 @@ expires_days: 30
 
 ## Facts
 
-- TypeScript's `strict` option enables stronger type checking. Source: [TypeScript strict](https://www.typescriptlang.org/tsconfig/strict.html).
+- TypeScript's `strict` option enables stronger type checking. Source: [TypeScript strict](https://www.typescriptlang.org/tsconfig/strict.html) (checked 2026-07-21).
 - OpenAPI defines a language-neutral interface description for HTTP APIs. Source: [OpenAPI specification](https://spec.openapis.org/oas/latest.html).
 - Protocol Buffers support schema-defined data and generated code across languages. Source: [Protocol Buffers overview](https://protobuf.dev/overview/).
 - React documents Context for passing data deeply without manual prop passing at each level and warns against overuse. Source: [React passing data with context](https://react.dev/learn/passing-data-deeply-with-context).
@@ -21,7 +21,7 @@ expires_days: 30
 - The C4 model provides hierarchical diagrams for software architecture. Source: [C4 model](https://c4model.com/).
 - Go's comment guidance emphasizes explaining what code provides and clarifying non-obvious behavior. Source: [Go doc comments](https://go.dev/doc/comment).
 
-## Derived defaults
+## Inference
 
 - KISS and DRY are review lenses, not abstraction quotas.
 - Strong compile-time types do not replace validation at network, file, queue, or user-input boundaries.
@@ -41,6 +41,10 @@ expires_days: 30
 - Shared global stores reduce prop chains but can hide ownership.
 - Too many diagrams and comments become stale; document conceptual truth only.
 - Risk-based testing lowers volume but requires explicit critical-flow review.
+
+## Unknowns
+
+- The exact quality gates, shared-state boundary, and local service needs stay unknown until a product's risks and stack are chosen.
 
 ## Decision impact
 

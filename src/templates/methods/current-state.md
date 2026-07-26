@@ -5,7 +5,7 @@ kind: method
 group: frame
 order: 3
 use_for: Learning how the work actually happens today, before designing anything
-when: Any new product, feature, or workflow, before scoping or planning it
+when: Current workflow facts needed for the first package are missing
 founder_phrase: Walk me through the last time this happened, step by step.
 ---
 # Current-state walkthrough
@@ -18,7 +18,7 @@ founder_phrase: Walk me through the last time this happened, step by step.
 4. Ask what goes wrong: the last time it broke, the awkward cases, the person who does it differently, the thing everyone works around.
 5. Ask about the physical and situational constraints: time of day, connectivity, whose hands are free, what device is actually present, who is watching, what is noisy or rushed.
 6. Ask who else touches this besides the main user, even briefly.
-7. The founder is your cheapest and richest source here — they usually have years of watching this. Exhaust them before any external research.
+7. The founder is your cheapest and richest source here. Stop when the facts that change the current package are known; do not exhaust unrelated knowledge before a fixed slice.
 
 ## Example
 

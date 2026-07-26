@@ -39,12 +39,16 @@ pub fn research_table(docs: &[ResearchDoc]) -> String {
         String::from("| Note | Lane | Verified | Purpose |\n| --- | --- | --- | --- |\n");
     for doc in docs {
         let file = file_name(&doc.path);
+        let verified = doc
+            .front
+            .verified
+            .map_or_else(|| "unverified".to_owned(), |date| date.to_string());
         let _ = writeln!(
             table,
             "| [{title}]({file}) | {lane} | {verified} | {purpose} |",
             title = doc.front.title,
             lane = doc.front.lane,
-            verified = doc.front.verified,
+            verified = verified,
             purpose = doc.front.purpose.as_deref().unwrap_or(""),
         );
     }

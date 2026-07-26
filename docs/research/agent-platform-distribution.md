@@ -13,7 +13,7 @@ expires_days: 30
 
 ### Codex
 
-- OpenAI documents plugins as packages that can bundle skills and other capabilities. Source: [Build plugins](https://learn.chatgpt.com/docs/build-plugins).
+- OpenAI documents plugins as packages that can bundle skills and other capabilities. Source: [Build plugins](https://learn.chatgpt.com/docs/build-plugins) (checked 2026-07-21).
 - OpenAI documents reusable skills for Codex. Source: [Build skills](https://learn.chatgpt.com/docs/build-skills).
 - OpenAI documents a submission flow for plugin marketplace review. Source: [Submit plugins](https://learn.chatgpt.com/docs/submit-plugins).
 

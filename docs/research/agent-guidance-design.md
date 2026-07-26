@@ -3,7 +3,7 @@ slug: agent-guidance-design
 title: Teaching Reasoning Methods Through Agent Guidance
 lane: builder
 purpose: Evidence-backed rules for writing guides that make agents apply thinking methods
-verified: 2026-07-21
+verified: 2026-07-22
 expires_days: 30
 ---
 # Teaching Reasoning Methods Through Agent Guidance
@@ -20,7 +20,7 @@ How to write static guide files so a coding agent applies problem-solving method
 - Rigid output schemas can degrade reasoning quality ([Tam et al. 2024](https://arxiv.org/abs/2408.02442); contested in 2026) — structure the artifact, not the reasoning stream.
 - Classic chain-of-thought background: [Wei et al. 2022](https://arxiv.org/abs/2201.11903), [Kojima et al. 2022](https://arxiv.org/abs/2205.11916); modern reasoning models make "think step by step" instructions redundant.
 
-## Inference: design rules for kit guides
+## Inference
 
 1. Bind each method to a situation trigger ("founder asked a broad question → decompose before answering"); triggers, not definitions, are the activation lever.
 2. Mandate a plan artifact before execution in every phase — a checklist of subtasks the agent writes first, then executes in order. Best-evidenced pattern available.

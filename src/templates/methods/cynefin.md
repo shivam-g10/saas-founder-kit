@@ -5,7 +5,7 @@ kind: method
 group: frame
 order: 2
 use_for: Choosing how to attack a question before attacking it
-when: Before researching, analyzing, or building anything for an open question
+when: An open question's attack type is unclear and misclassification would change the next action
 founder_phrase: This we can look up; this we need to test cheaply.
 ---
 # Question classifier

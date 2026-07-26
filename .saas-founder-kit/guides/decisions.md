@@ -2,7 +2,7 @@
 
 Kit-owned. Applies whenever a choice materially affects product, architecture, money, or founder obligations.
 
-MUST: the first question at every decision point is the door test — `sfk methods door-type`. It sets everything downstream:
+MUST: the first question at every new decision point is whether it is cheap or expensive to reverse. Run `sfk methods door-type` only when that answer is unclear. It sets everything downstream:
 
 - Two-way door (cheap to reverse): decide now with ~70% information, record as `preliminary`, move on. No matrix, no ceremony.
 - One-way door (expensive to reverse): full rigor — current research note, then `sfk methods weighted-matrix`, then `sfk methods steelman`, then `sfk methods premortem` — and the founder decides.
@@ -16,6 +16,9 @@ MUST: the first question at every decision point is the door test — `sfk metho
 
 ## Rules
 
+- A founder-stated constraint is a confirmed fact, not an invitation to reopen options. Record it when material, but do not run option analysis or delay the first reversible artifact.
+- Preliminary two-way decisions and their prose do not block the first artifact unless the artifact depends on them.
+- Routine reversible implementation choices need no decision record. Before the first executable artifact, create a decision record only for an unresolved material blocker.
 - Present evidence, options, a recommendation, the steelman's counter-case, and manual obligations before asking the founder to commit.
 - Write the prose with `sfk methods decision-record` rigor: context a stranger could reconstruct, trade-offs that satisfy the losing side, an observable revisit trigger.
 - Link supporting research notes with `--research <slug>`.

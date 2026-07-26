@@ -47,6 +47,8 @@ pub enum Error {
     UnexpectedReplacement,
     #[error("no research note with slug {0} exists")]
     ResearchNotFound(String),
+    #[error("research note {slug} is not ready for verification: {reason}")]
+    ResearchNotReady { slug: String, reason: String },
     #[error("no method with key {0}; run `sfk methods` for the map")]
     MethodNotFound(String),
     #[error("research note already exists at {0}")]
@@ -86,6 +88,7 @@ impl Error {
             Self::MissingReplacement(_) => "missing-replacement",
             Self::UnexpectedReplacement => "unexpected-replacement",
             Self::ResearchNotFound(_) => "research-not-found",
+            Self::ResearchNotReady { .. } => "research-not-ready",
             Self::MethodNotFound(_) => "method-not-found",
             Self::ResearchExists(_) => "research-exists",
             Self::InvalidSlug(_) => "invalid-slug",

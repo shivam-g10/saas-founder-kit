@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "argv": ["node", "server.mjs"],
+  "cwd": ".",
+  "ready_timeout_ms": 5000
+}

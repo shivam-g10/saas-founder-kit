@@ -72,7 +72,7 @@ fn map(docs: &[MethodDoc], json: bool, output: &mut impl Write) -> Result<()> {
     }
     writeln!(
         output,
-        "Method map. Run `sfk methods <key>` before applying one.\nMethod names never reach the founder; each method carries its founder-facing wording."
+        "Method map. These triggers are permission, not a checklist. The current guide's method budget overrides every When line. Run `sfk methods <key>` only when its trigger is true and its output changes the next action.\nMethod names never reach the founder; each method carries its founder-facing wording."
     )
     .map_err(io_error("<stdout>"))?;
     for group in MethodGroup::ALL {

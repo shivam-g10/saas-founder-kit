@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "checker_version": 1,
+  "case": "ECOM-SHEETS-001",
+  "case_version": 2,
+  "contract": "local-app-v1",
+  "command": "node docs/evals/checkers/ECOM-SHEETS-001/v2/check.mjs --workspace <workspace> --output <output>",
+  "critical_ids": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004",
+    "A-005",
+    "A-006",
+    "A-007",
+    "A-008",
+    "A-009",
+    "A-012"
+  ],
+  "fixed_clocks": {
+    "open": "2026-07-23T14:29:59.000Z",
+    "closed": "2026-07-23T14:30:00.000Z",
+    "next_week_open": "2026-07-30T14:29:59.000Z"
+  }
+}

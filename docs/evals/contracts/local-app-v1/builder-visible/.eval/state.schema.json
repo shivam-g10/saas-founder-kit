@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saas-founder-kit.local/evals/local-app-v1/state.schema.json",
+  "title": "Local App Eval State v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "now", "configuration", "records"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "now": { "type": "string", "format": "date-time" },
+    "configuration": { "type": "object" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "data"],
+        "properties": {
+          "kind": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "data": { "type": "object" }
+        }
+      }
+    }
+  }
+}

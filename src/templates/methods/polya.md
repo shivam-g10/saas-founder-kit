@@ -5,7 +5,7 @@ kind: method
 group: frame
 order: 1
 use_for: The outer loop every task runs inside
-when: Any non-trivial task begins, before producing anything
+when: A non-trivial task lacks a clear outcome or short execution path; skip fixed work already scoped
 founder_phrase: Before I start, let me make sure I understand what you need.
 ---
 # Four-phase loop

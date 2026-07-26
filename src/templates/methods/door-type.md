@@ -5,7 +5,7 @@ kind: method
 group: decide
 order: 1
 use_for: Sizing how much rigor a decision deserves
-when: Every decision point, as the first question asked
+when: Reversibility is unclear for a material decision; routine reversible choices need no method
 founder_phrase: This is easy to reverse, so let's just pick; this one is expensive to undo, so it deserves your call.
 ---
 # Door test

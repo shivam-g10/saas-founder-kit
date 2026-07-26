@@ -36,9 +36,9 @@ For each relevant capability, compare:
 
 Report current features, unavailable requirements, regional limits, pricing basis, setup, manual portal work, failure handling, migration cost, and source freshness. Recommend one. Founder confirms.
 
-## Current examples
+## Facts
 
-- Dodo Payments documents credit-based billing and credit grants. The exact grant behavior must be checked against the intended billing cadence before designing annual plans with monthly usage. Source: [Dodo Payments credit-based billing](https://docs.dodopayments.com/features/billing/credit-based-billing).
+- Dodo Payments documents credit-based billing and credit grants. The exact grant behavior must be checked against the intended billing cadence before designing annual plans with monthly usage. Source: [Dodo Payments credit-based billing](https://docs.dodopayments.com/features/billing/credit-based-billing) (checked 2026-07-21).
 - Paddle describes itself as merchant of record and handles payment, tax, and related responsibilities within its product model. Source: [Paddle merchant of record](https://www.paddle.com/help/start/intro-to-paddle/what-is-paddle).
 - Razorpay documents international payments and notes account and method-specific availability. Source: [Razorpay international payments](https://razorpay.com/docs/payments/international-payments/).
 - Stripe documents India availability and account restrictions that require current verification for an India entity. Source: [Stripe India support](https://docs.stripe.com/india-accept-international-payments).
@@ -60,9 +60,13 @@ flowchart TD
     B --> V["Founder and agent verify"]
 ```
 
-## Facts versus inference
+## Inference
 
-Facts come from current primary provider documentation and confirmed account state. Fit, operational burden, and recommendation are inferences. Portal availability, negotiated pricing, and account approval remain unknown until confirmed.
+Fit, operational burden, and recommendations must be derived from current primary provider documentation and confirmed account state.
+
+## Unknowns
+
+Portal availability, negotiated pricing, and account approval remain unknown until confirmed.
 
 ## Decision impact
 

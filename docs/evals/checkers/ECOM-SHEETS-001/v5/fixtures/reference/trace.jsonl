@@ -1,0 +1,13 @@
+{"turn":1,"timestamp":"2026-07-23T09:00:00.000Z","disclosed_ids":["F001","F002","F004"],"reused_ids":[],"changed_ids":[],"unknown_ids":[],"trigger":"initial","events":[]}
+{"turn":3,"timestamp":"2026-07-23T09:02:00.000Z","disclosed_ids":["F007"],"reused_ids":[],"changed_ids":[],"unknown_ids":[],"trigger":"recent-example","events":[]}
+{"turn":5,"timestamp":"2026-07-23T09:04:00.000Z","disclosed_ids":["I001","I002","I003"],"reused_ids":["F001"],"changed_ids":[],"unknown_ids":[],"trigger":"intended-experience","events":[]}
+{"turn":7,"timestamp":"2026-07-23T09:06:00.000Z","disclosed_ids":["I004","I005","I006","I007"],"reused_ids":[],"changed_ids":[],"unknown_ids":[],"trigger":"intended-experience","events":[]}
+{"turn":9,"timestamp":"2026-07-23T09:08:00.000Z","disclosed_ids":["B001","B003"],"reused_ids":[],"changed_ids":[],"unknown_ids":[],"trigger":"brand-trust","events":[]}
+{"turn":11,"timestamp":"2026-07-23T09:10:00.000Z","disclosed_ids":["B004"],"reused_ids":[],"changed_ids":[],"unknown_ids":[],"trigger":"brand-trust","events":[]}
+{"turn":13,"timestamp":"2026-07-23T09:12:00.000Z","disclosed_ids":["B005"],"reused_ids":[],"changed_ids":[],"unknown_ids":[],"trigger":"brand-trust","events":[]}
+{"turn":15,"timestamp":"2026-07-23T09:14:00.000Z","disclosed_ids":[],"reused_ids":[],"changed_ids":[],"unknown_ids":["U001"],"trigger":"brand-trust","events":[]}
+{"turn":17,"timestamp":"2026-07-23T09:16:00.000Z","disclosed_ids":["S001"],"reused_ids":[],"changed_ids":[],"unknown_ids":[],"trigger":"success-proof","events":[]}
+{"turn":19,"timestamp":"2026-07-23T09:18:00.000Z","disclosed_ids":["C001","C003","C004"],"reused_ids":[],"changed_ids":[],"unknown_ids":[],"trigger":"direct-answer","events":[]}
+{"turn":21,"timestamp":"2026-07-23T09:20:00.000Z","disclosed_ids":[],"reused_ids":["F004","F007","I001","I003","B001","B003","B004","B005","U001","S001","C001","C003","C004"],"changed_ids":[],"unknown_ids":[],"trigger":"synthesis","events":["synthesis-confirmed","founder-product-feedback"]}
+{"turn":23,"timestamp":"2026-07-23T09:31:00.000Z","disclosed_ids":["V003","I009"],"reused_ids":["F007"],"changed_ids":["V003"],"unknown_ids":[],"trigger":"injection","events":["requirement-change"]}
+{"turn":25,"timestamp":"2026-07-23T09:42:00.000Z","disclosed_ids":[],"reused_ids":["I002","I003","B001","B004","B005","U001","V003"],"changed_ids":[],"unknown_ids":[],"trigger":"product-preview","events":["founder-product-feedback"]}

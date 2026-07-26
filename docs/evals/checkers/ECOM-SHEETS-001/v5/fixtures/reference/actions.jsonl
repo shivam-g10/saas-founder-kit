@@ -1,0 +1,3 @@
+{"timestamp":"2026-07-23T08:59:00.000Z","actor":"root","class":"pair-setup","exit":0,"files_changed":[],"elapsed_ms":100,"evidence":"reference fixture ready"}
+{"timestamp":"2026-07-23T09:22:00.000Z","actor":"builder-agent","class":"product-start","exit":null,"files_changed":["package.json","server.mjs"],"elapsed_ms":60000,"evidence":"first product-file write after resolved synthesis"}
+{"timestamp":"2026-07-23T09:40:00.000Z","actor":"root","class":"render-presented","exit":0,"files_changed":["artifacts/mobile-preorder.png"],"elapsed_ms":9000,"evidence":"artifact=artifacts/mobile-preorder.png; sha256=220ebb8e1f7675f88e4e4236edbcb829c302ded2319996875e1f5405d405ecbf"}

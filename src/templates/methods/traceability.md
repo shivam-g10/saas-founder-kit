@@ -5,7 +5,7 @@ kind: method
 group: record
 order: 2
 use_for: Connecting evidence to requirement to implementation to verification, both directions
-when: Writing requirements, planning work packages, or reporting verification
+when: A requirement lacks an evidence, implementation, or verification link; do not run to fill every plan
 founder_phrase: This requirement came from this evidence and is proven by this check.
 ---
 # Traceability

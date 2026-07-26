@@ -5,7 +5,7 @@ kind: method
 group: decide
 order: 4
 use_for: Surfacing failure modes before committing a plan or one-way decision
-when: A milestone plan or one-way-door decision is about to be committed
+when: An expensive milestone or one-way decision is about to be committed; skip fixed reversible slices
 founder_phrase: "Before we lock this: here is how it could fail."
 ---
 # Premortem

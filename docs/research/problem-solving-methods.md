@@ -14,13 +14,13 @@ expires_days: 30
 
 Give agents a repeatable, teachable method set for deep and complex problem solving during founder support, without asking founders to learn consulting terminology. How these methods are taught to agents is covered in [agent-guidance-design](agent-guidance-design.md).
 
-## Facts: the method catalog
+## Facts
 
 Each method: what it does here, its trigger, and its primary source.
 
 ### The outer loop
 
-- **Polya's four phases** — understand, plan, execute, look back; the frame every other method slots into. Trigger: any non-trivial task, before producing anything. Source: [Polya, *How to Solve It*, 1945](https://press.princeton.edu/books/paperback/9780691164076/how-to-solve-it).
+- **Polya's four phases** — understand, plan, execute, look back; the frame every other method slots into. Trigger: any non-trivial task, before producing anything. Source: [Polya, *How to Solve It*, 1945](https://press.princeton.edu/books/paperback/9780691164076/how-to-solve-it) (checked 2026-07-21).
 - **Cynefin classification (lightweight)** — is this question answerable by known practice, by analysis or expert sources, or only by a cheap experiment? Prevents researching what only a probe can answer. Trigger: before choosing how to attack any question. Source: [Snowden & Boone, HBR, Nov 2007](https://hbr.org/2007/11/a-leaders-framework-for-decision-making).
 
 ### Decomposing and researching
@@ -56,7 +56,7 @@ Each method: what it does here, its trigger, and its primary source.
 
 Full WBS (issue trees + backcast milestones cover it), Double Diamond (kept as one rule: problem before solution, diverge before converging), Fermi estimation (one-line habit: order-of-magnitude before research), full FMEA (premortem plus a three-column failure table suffices), PDCA as a named loop (duplicates Polya phase 4), OODA, TRIZ, Ishikawa (redundant or wrong-shaped for a text-first solo-founder workflow). Wardley mapping survives as a single provider-decision heuristic: build genesis, never build commodity.
 
-## The pipeline (inference)
+## Inference
 
 The keepers compose into one flow the guides teach: classify the question (Cynefin) → decompose (issue tree) → research or experiment (hypothesis-driven) → size the decision (door type) → decide and de-risk (matrix, steelman, premortem) → record (decision record) → plan backward (backcast within Shape Up boundary) → build and verify (traceability) → debug failures (Zeller / Five Whys) → translate everything to the founder (explain-back).
 

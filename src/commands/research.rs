@@ -5,13 +5,13 @@ use chrono::Utc;
 use serde::Serialize;
 
 use crate::cli::{LaneChoice, ResearchNewArgs, ResearchVerifyArgs};
-use crate::domain::research::{ResearchFrontmatter, ResearchLane};
+use crate::domain::research::{ResearchFrontmatter, ResearchLane, validate_body_for_verification};
 use crate::error::{Error, Result, io_error};
 use crate::fsio;
 use crate::index;
 use crate::store;
 
-const BODY_TEMPLATE: &str = "\n## Facts\n\n_Dated facts with primary sources._\n\n## Inference\n\n_What this means for this product._\n\n## Unknowns\n\n_Open questions that could change the decision._\n\n## Decision impact\n\n_Which decisions this note supports or blocks._\n";
+const BODY_TEMPLATE: &str = "\n## Facts\n\n_Facts with primary sources checked on the verification date._\n\n## Inference\n\n_What this means for this product._\n\n## Unknowns\n\n_Open questions that could change the decision._\n\n## Decision impact\n\n_Which decisions this note supports or blocks._\n";
 
 #[derive(Debug, Serialize)]
 struct NewReport {
@@ -19,7 +19,7 @@ struct NewReport {
     path: String,
 }
 
-/// Creates a research note scaffold verified today.
+/// Creates an unverified research note scaffold.
 ///
 /// # Errors
 ///
@@ -42,7 +42,7 @@ pub fn run_new(args: &ResearchNewArgs, output: &mut impl Write) -> Result<()> {
             LaneChoice::Builder => ResearchLane::Builder,
         },
         purpose: args.purpose.clone(),
-        verified: Utc::now().date_naive(),
+        verified: None,
         expires_days: args.expires_days,
     };
     let body = format!("# {title}\n{BODY_TEMPLATE}");
@@ -75,11 +75,12 @@ struct VerifyReport {
     expires_days: u16,
 }
 
-/// Stamps a research note as verified today.
+/// Stamps a completed research note as verified today.
 ///
 /// # Errors
 ///
-/// Returns an error when the note does not exist or the write fails.
+/// Returns an error when the note does not exist, its evidence sections are
+/// incomplete, or the write fails.
 pub fn run_verify(args: &ResearchVerifyArgs, output: &mut impl Write) -> Result<()> {
     store::ensure_initialized(&args.path)?;
     let docs = store::load_research(&args.path)?;
@@ -87,13 +88,20 @@ pub fn run_verify(args: &ResearchVerifyArgs, output: &mut impl Write) -> Result<
         .iter()
         .find(|doc| doc.front.slug == args.slug)
         .ok_or_else(|| Error::ResearchNotFound(args.slug.clone()))?;
+    let verified = Utc::now().date_naive();
+    validate_body_for_verification(&doc.body, verified).map_err(|reason| {
+        Error::ResearchNotReady {
+            slug: args.slug.clone(),
+            reason,
+        }
+    })?;
 
     let front = ResearchFrontmatter {
         slug: doc.front.slug.clone(),
         title: doc.front.title.clone(),
         lane: doc.front.lane,
         purpose: doc.front.purpose.clone(),
-        verified: Utc::now().date_naive(),
+        verified: Some(verified),
         expires_days: args.expires_days.unwrap_or(doc.front.expires_days),
     };
     fsio::write_document(&doc.path, &front, &doc.body)?;
@@ -102,7 +110,7 @@ pub fn run_verify(args: &ResearchVerifyArgs, output: &mut impl Write) -> Result<
 
     let report = VerifyReport {
         slug: front.slug.clone(),
-        verified: front.verified.to_string(),
+        verified: verified.to_string(),
         expires_days: front.expires_days,
     };
     if args.json {

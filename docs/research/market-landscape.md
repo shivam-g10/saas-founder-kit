@@ -16,7 +16,7 @@ Where can SaaS Founder Kit help without becoming another generic app builder, sp
 
 ### Structured agent workflows exist
 
-- GitHub Spec Kit defines a specification-driven workflow spanning constitution, specification, plan, tasks, and implementation. Source: [GitHub Spec Kit](https://github.github.com/spec-kit/index.html).
+- GitHub Spec Kit defines a specification-driven workflow spanning constitution, specification, plan, tasks, and implementation. Source: [GitHub Spec Kit](https://github.github.com/spec-kit/index.html) (checked 2026-07-21).
 - BMad Method describes a structured, agent-driven planning and development workflow with specialized roles and artifacts. Source: [BMad Method documentation](https://docs.bmad-method.org/).
 
 ### Prompt-to-app products cover generation and hosting

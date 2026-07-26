@@ -16,7 +16,7 @@ expires_days: 30
 - `jiff` (BurntSushi) is the current-generation date-time crate: 0.2.34 released 2026-07-19, 144M downloads, Temporal-inspired. `chrono` remains maintained. Source: <https://crates.io/crates/jiff> (checked 2026-07-21).
 - `clap` 4.5 with derive remains the standard argument parser; community guidance recommends errors on stderr, conventional exit codes, respecting `NO_COLOR`, and `assert_cmd` + `predicates` + `tempfile` for CLI integration tests. Sources: <https://rust-cli.github.io/book/>, clap docs (checked 2026-07-21).
 
-## Inference for this product
+## Inference
 
 - Replace `serde_yaml` with `serde-saphyr` for `state.yaml` and frontmatter. An unmaintained parser at the trust boundary contradicts the quality bar.
 - Keep `chrono`: usage is UTC timestamps and day arithmetic only, already a dependency. `jiff` is the better choice if timezone or calendar complexity ever appears.

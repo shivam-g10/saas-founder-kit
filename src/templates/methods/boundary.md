@@ -5,7 +5,7 @@ kind: method
 group: plan
 order: 2
 use_for: Fixing the appetite and boundary of the current slice of work
-when: Scoping any milestone, before decomposing it into tasks
+when: Appetite or the in-scope and out-of-scope boundary is unclear
 founder_phrase: Here is what this round includes, what it leaves out, and how much it is worth spending on it.
 ---
 # Slice boundary

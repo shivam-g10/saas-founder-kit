@@ -9,7 +9,7 @@ use serde::Serialize;
 use crate::cli::ValidateArgs;
 use crate::commands::status::read_state;
 use crate::domain::decision::DecisionStatus;
-use crate::domain::research::ResearchLane;
+use crate::domain::research::{ResearchLane, validate_body_for_verification};
 use crate::error::{Result, io_error};
 use crate::index;
 use crate::store::{self, DecisionDoc, ResearchDoc};
@@ -86,6 +86,13 @@ pub fn run(args: &ValidateArgs, output: &mut impl Write) -> Result<()> {
     }
 
     check_guides(root, &mut checks);
+    check_alignment_routing(
+        root,
+        state.template_version,
+        &state.project.stage.to_string(),
+        &state.project.next_action,
+        &mut checks,
+    );
 
     let decisions = match store::load_decisions(root) {
         Ok(docs) => {
@@ -117,6 +124,7 @@ pub fn run(args: &ValidateArgs, output: &mut impl Write) -> Result<()> {
     };
 
     check_decisions(&decisions, &research, &mut checks);
+    check_research_verification(&research, &mut checks);
     check_freshness(&decisions, &research, &mut checks);
     check_index_drift(root, &decisions, &research, &mut checks);
     check_methods(root, &mut checks);
@@ -150,6 +158,40 @@ pub fn run(args: &ValidateArgs, output: &mut impl Write) -> Result<()> {
     }
 }
 
+fn check_research_verification(research: &[ResearchDoc], checks: &mut Vec<ValidationCheck>) {
+    let today = Utc::now().date_naive();
+    let mut problems = Vec::new();
+
+    for note in research {
+        let Some(verified) = note.front.verified else {
+            continue;
+        };
+        if verified > today {
+            problems.push(format!(
+                "{} has future verification date {verified}",
+                note.front.slug
+            ));
+        }
+        if let Err(reason) = validate_body_for_verification(&note.body, verified) {
+            problems.push(format!(
+                "{} is marked verified but {reason}",
+                note.front.slug
+            ));
+        }
+    }
+
+    checks.push(error(
+        "research-verification",
+        problems.is_empty(),
+        if problems.is_empty() {
+            "verified research has complete evidence, matching source dates, and non-future stamps"
+                .to_owned()
+        } else {
+            problems.join("; ")
+        },
+    ));
+}
+
 fn check_guides(root: &Path, checks: &mut Vec<ValidationCheck>) {
     let missing: Vec<&str> = templates::GUIDE_FILES
         .iter()
@@ -173,6 +215,95 @@ fn check_guides(root: &Path, checks: &mut Vec<ValidationCheck>) {
         pointer_present,
         "AGENTS.md points agents at .saas-founder-kit/guides/".to_owned(),
     ));
+}
+
+fn check_alignment_routing(
+    root: &Path,
+    template_version: u8,
+    stage: &str,
+    next_action: &str,
+    checks: &mut Vec<ValidationCheck>,
+) {
+    if template_version < 16 {
+        checks.push(error(
+            "alignment-routing",
+            true,
+            format!("template version {template_version} predates routing validation"),
+        ));
+        return;
+    }
+
+    let path = root.join("docs/product/alignment.md");
+    let content = match fs::read_to_string(&path) {
+        Ok(content) => content,
+        Err(source) => {
+            checks.push(error("alignment-routing", false, source.to_string()));
+            return;
+        }
+    };
+
+    let current_stage = markdown_section(&content, "## Current stage");
+    let next_milestone = markdown_section(&content, "## Next milestone");
+    let mut problems = Vec::new();
+
+    match current_stage {
+        Some(value) if routing_key(&value) == routing_key(stage) => {}
+        Some(value) => problems.push(format!(
+            "Current stage `{value}` does not match state `{stage}`"
+        )),
+        None => problems.push("missing `## Current stage`".to_owned()),
+    }
+    match next_milestone {
+        Some(value) if routing_text(&value).eq_ignore_ascii_case(&routing_text(next_action)) => {}
+        Some(value) => problems.push(format!(
+            "Next milestone `{value}` does not match state next action `{next_action}`"
+        )),
+        None => problems.push("missing `## Next milestone`".to_owned()),
+    }
+
+    checks.push(error(
+        "alignment-routing",
+        problems.is_empty(),
+        if problems.is_empty() {
+            "alignment stage and next milestone match state".to_owned()
+        } else {
+            problems.join("; ")
+        },
+    ));
+}
+
+fn markdown_section(content: &str, heading: &str) -> Option<String> {
+    let mut lines = content.lines();
+    while let Some(line) = lines.next() {
+        if line.trim() != heading {
+            continue;
+        }
+        let body = lines
+            .take_while(|line| !line.trim_start().starts_with("## "))
+            .map(str::trim)
+            .filter(|line| !line.is_empty())
+            .collect::<Vec<_>>()
+            .join(" ");
+        return (!body.is_empty()).then_some(body);
+    }
+    None
+}
+
+fn routing_key(value: &str) -> String {
+    value
+        .chars()
+        .filter(char::is_ascii_alphanumeric)
+        .flat_map(char::to_lowercase)
+        .collect()
+}
+
+fn routing_text(value: &str) -> String {
+    value
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .trim_end_matches('.')
+        .to_owned()
 }
 
 fn check_decisions(
@@ -263,15 +394,19 @@ fn check_freshness(
     let mut blocking = Vec::new();
     let mut advisory = Vec::new();
     for note in research {
-        if note.front.lane != ResearchLane::Builder || !note.front.is_stale(today) {
-            continue;
-        }
-        let description = format!(
-            "{} is {} days old (window {})",
-            note.front.slug,
-            note.front.age_days(today),
-            note.front.expires_days
-        );
+        let description = match note.front.age_days(today) {
+            None => format!("{} is unverified", note.front.slug),
+            Some(age)
+                if note.front.lane == ResearchLane::Builder
+                    && age > i64::from(note.front.expires_days) =>
+            {
+                format!(
+                    "{} is {} days old (window {})",
+                    note.front.slug, age, note.front.expires_days
+                )
+            }
+            Some(_) => continue,
+        };
         if committed_refs.contains(note.front.slug.as_str()) {
             blocking.push(description);
         } else {

@@ -22,7 +22,7 @@ Done means: a fresh subagent, using only generated guidance and the CLI, applies
 - Twenty method files, map renderer, init generation — serves R-010; verified by init test and `sfk validate`. Done.
 - Phase guides rewritten to invoke methods by key with exit checks — serves R-008, R-010, R-012; verified by dry run. Done.
 - Plan artifact (`docs/plan/`) generated at init and required by validate — serves R-010; verified by validate. Done.
-- Dry run with a fresh subagent on a new scenario, judged on unprompted method use — serves R-012. Pending.
+- Dry run with a fresh subagent on a new scenario, judged on unprompted method use — serves R-012. Done.
 
 ## How this could fail
 
