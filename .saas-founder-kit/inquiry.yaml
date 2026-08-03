@@ -1,16 +1,16 @@
 schema_version: 1
-next_id: 6
+next_id: 13
 current_challenge:
   statement: >-
-    Publish an installable latest tagged SaaS Founder Kit binary with CI/CD and
-    clear CLI docs
+    Publish the public video and project description, and add accurate evaluation
+    evidence to the submission.
   status: completed
   outcome: >-
-    Published v0.1.0 as the latest GitHub release with four checksum-verified and
-    provenance-attested binaries. README install and first-use commands work; live
-    Windows and Linux latest installs report sfk 0.1.0.
-  started_at: 2026-08-03T07:43:58.786160600Z
-  closed_at: 2026-08-03T08:07:31.374329400Z
+    Published and verified the judge-facing video, project description, release,
+    and repository links. Rebuilt the Google Doc for human reading and synchronized
+    evaluation evidence across canonical submission records.
+  started_at: 2026-08-03T17:39:52.952573800Z
+  closed_at: 2026-08-03T17:47:16.459345100Z
 needs:
 - id: N-001
   question: >-
@@ -139,3 +139,187 @@ needs:
     GitHub on Windows and Linux.
   created_at: 2026-08-03T07:43:58.930656500Z
   updated_at: 2026-08-03T08:07:31.261211300Z
+- id: N-006
+  question: >-
+    Can one short Codex-only video show the real install, initialization, durable
+    context, and resume flow clearly?
+  kind: acceptance-review
+  status: resolved
+  blocks:
+  - reviewable Codex demo video
+  decision_impact: >-
+    Determines whether the public demo explains the product without Claude or
+    internal workflow noise
+  done_when: Founder reviews a rendered MP4 showing only Codex and real sfk commands
+  evidence:
+  - reference: >-
+      C:\Users\Kodingkorp\.codex\visualizations\2026\08\03\019fc5cd-06d0-7ad0-916b-d58b691d6a40\codex-demo-v1\saas-founder-kit-codex-demo-v1.mp4
+    state: customer-observed
+    recorded_at: 2026-08-03T16:05:08.661079900Z
+  learning: >-
+    Founder liked the first cut and requested sound, stronger copy, and a real Easy
+    Log MVP in the story.
+  created_at: 2026-08-03T14:26:08.035234100Z
+  updated_at: 2026-08-03T16:05:08.661079900Z
+- id: N-007
+  question: Which fixed Easy Log journey should the rushed MVP prove for the demo?
+  kind: material-decision
+  status: resolved
+  blocks:
+  - safe Easy Log implementation in the isolated test area
+  decision_impact: >-
+    Fixes the public journey, visible states, and exclusions before the subagent
+    writes product code.
+  done_when: Founder confirms one connected Easy Log MVP story and explicit exclusions.
+  evidence:
+  - reference: conversation:2026-08-03-easy-log-mvp-slice-confirmation
+    state: customer-observed
+    recorded_at: 2026-08-03T16:24:59.596401400Z
+  learning: >-
+    Founder replaced the incident-reconstruction concept with a simple
+    OpenTelemetry log-reading flow and explicitly confirmed that corrected slice.
+  created_at: 2026-08-03T16:05:08.767142800Z
+  updated_at: 2026-08-03T16:24:59.596401400Z
+- id: N-008
+  question: >-
+    Does the Easy Log local MVP complete the real app-to-OTLP-to-readable-log
+    journey?
+  kind: product-proof
+  status: resolved
+  blocks:
+  - Easy Log product footage for the Codex demo
+  decision_impact: >-
+    Determines whether the video can show working product evidence instead of a
+    mock screen.
+  done_when: >-
+    The real launcher passes, an OTLP log ingests with an issued API key, the
+    browser renders the live log and details, and desktop and mobile states are reviewed.
+  evidence:
+  - reference: >-
+      C:\Users\Kodingkorp\AppData\Local\Temp\sfk-easylog-20260803-c12\workspace\app\.eval\CONTRACT.md
+    state: customer-observed
+    recorded_at: 2026-08-03T16:49:57.021292500Z
+  - reference: >-
+      C:\Users\Kodingkorp\.codex\visualizations\2026\08\03\019fc5cd-06d0-7ad0-916b-d58b691d6a40\easy-log-mvp-qa\founder-review-desktop.png
+    state: customer-observed
+    recorded_at: 2026-08-03T16:49:57.021292500Z
+  - reference: >-
+      C:\Users\Kodingkorp\.codex\visualizations\2026\08\03\019fc5cd-06d0-7ad0-916b-d58b691d6a40\easy-log-mvp-qa\founder-review-mobile.png
+    state: customer-observed
+    recorded_at: 2026-08-03T16:49:57.021292500Z
+  learning: >-
+    Real local OTLP journey, responsive UI, persistence, exact retry, and API-key
+    hashing passed. Founder reviewed the rendered app and said it is pretty good.
+  created_at: 2026-08-03T16:24:59.697675700Z
+  updated_at: 2026-08-03T16:49:57.021292500Z
+- id: N-009
+  question: >-
+    Does the enhanced Codex demo clearly connect founder intent, the kit workflow,
+    and the working Easy Log result?
+  kind: acceptance-review
+  status: resolved
+  blocks:
+  - final demo video
+  decision_impact: >-
+    Determines whether the new copy, real product footage, and soundtrack make the
+    product story clear.
+  done_when: Founder reviews the enhanced MP4 with Easy Log product footage and sound.
+  evidence:
+  - reference: >-
+      C:\Users\Kodingkorp\.codex\visualizations\2026\08\03\019fc5cd-06d0-7ad0-916b-d58b691d6a40\codex-demo-v2\saas-founder-kit-codex-easy-log-demo-v2.mp4
+    state: customer-observed
+    recorded_at: 2026-08-03T17:17:36.256810Z
+  learning: >-
+    Founder reviewed the narrated Easy Log demo, said it was good, and asked where
+    the video was stored.
+  created_at: 2026-08-03T16:49:57.131122900Z
+  updated_at: 2026-08-03T17:17:36.256810Z
+- id: N-010
+  question: >-
+    Which official submission requirements are not yet satisfied by the repository
+    and demo artifacts?
+  kind: market-research
+  status: resolved
+  blocks:
+  - Block se Block Codex Hackathon submission readiness
+  decision_impact: Determines the README content and the exact work required before submission.
+  done_when: >-
+    Current official requirements are source-checked and compared against the
+    repository, release, demo, and deployment evidence.
+  evidence:
+  - reference: https://blockseblock.com/hackathon_details/chatgpt-codex-hackathon-2026
+    state: source-backed
+    recorded_at: 2026-08-03T17:25:16.835480Z
+  - reference: >-
+      https://docs.google.com/document/d/1sxdusoZMUEZduS2e0uXHCo5hv8rk-27O0fPzClYseyg/edit
+    state: source-backed
+    recorded_at: 2026-08-03T17:25:16.835480Z
+  - reference: docs/submission/blockseblock.md
+    state: source-backed
+    recorded_at: 2026-08-03T17:25:16.835480Z
+  learning: >-
+    Public repository, release, README, project copy, and an under-three-minute
+    local video are ready. Mandatory credential-free deployment, public video and Google
+    Doc links, signed-out parity checks, and final submission remain.
+  created_at: 2026-08-03T17:17:36.642895400Z
+  updated_at: 2026-08-03T17:25:16.835480Z
+- id: N-011
+  question: >-
+    What public links should represent the deployed CLI and required project
+    description?
+  kind: founder-fact
+  status: resolved
+  blocks:
+  - Correct BlockseBlock submission fields
+  decision_impact: >-
+    Determines which mandatory links are entered and removes a false deployment
+    blocker.
+  done_when: >-
+    The release URL is recorded as the deployed application and the Google Doc
+    purpose is explicit.
+  evidence:
+  - reference: https://github.com/shivam-g10/saas-founder-kit/releases/latest
+    state: source-backed
+    recorded_at: 2026-08-03T17:29:51.776230900Z
+  - reference: >-
+      https://docs.google.com/document/d/1sxdusoZMUEZduS2e0uXHCo5hv8rk-27O0fPzClYseyg/edit
+    state: source-backed
+    recorded_at: 2026-08-03T17:29:51.776230900Z
+  learning: >-
+    Founder designated the public latest-release page as the deployed CLI surface.
+    The separate Google Doc is required to describe the selected track, problem
+    statement, and technical stack.
+  created_at: 2026-08-03T17:29:17.813768700Z
+  updated_at: 2026-08-03T17:29:51.776230900Z
+- id: N-012
+  question: >-
+    Do the public submission links and evaluation description accurately represent
+    the retained product evidence?
+  kind: acceptance-review
+  status: resolved
+  blocks:
+  - BlockseBlock final submission
+  decision_impact: >-
+    Determines whether judges can access the artifacts and whether the evaluation
+    claims remain accurate.
+  done_when: >-
+    The public links open, the Google Doc and README contain the verified
+    evaluation count and method, and all canonical submission records agree.
+  evidence:
+  - reference: https://youtu.be/ULCe9GZ0z1U
+    state: source-backed
+    recorded_at: 2026-08-03T17:47:16.337547300Z
+  - reference: >-
+      https://docs.google.com/document/d/14ziv2e2IuD0iFQ_2IJTE7PBEEjXSuEeIDwwiTl8sCBw/edit?usp=sharing
+    state: source-backed
+    recorded_at: 2026-08-03T17:47:16.337547300Z
+  - reference: README.md
+    state: source-backed
+    recorded_at: 2026-08-03T17:47:16.337547300Z
+  learning: >-
+    All four public submission links returned HTTP 200 without credentials. The
+    README and Google Doc now lead with the custom eval structure, 44 executed attempts,
+    late-stage valid outcomes, and the deterministic CLI rationale. The Google Doc
+    was rebuilt for scan-first human reading and titled SaaS Founder Kit.
+  created_at: 2026-08-03T17:39:53.058576300Z
+  updated_at: 2026-08-03T17:47:16.337547300Z
