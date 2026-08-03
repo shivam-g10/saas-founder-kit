@@ -4,9 +4,13 @@ current_challenge:
   statement: >-
     Publish an installable latest tagged SaaS Founder Kit binary with CI/CD and
     clear CLI docs
-  status: active
+  status: completed
+  outcome: >-
+    Published v0.1.0 as the latest GitHub release with four checksum-verified and
+    provenance-attested binaries. README install and first-use commands work; live
+    Windows and Linux latest installs report sfk 0.1.0.
   started_at: 2026-08-03T07:43:58.786160600Z
-active_need: N-005
+  closed_at: 2026-08-03T08:07:31.374329400Z
 needs:
 - id: N-001
   question: >-
@@ -110,7 +114,7 @@ needs:
     Can one tagged workflow publish verified cross-platform sfk binaries that the
     documented installers fetch as latest?
   kind: delivery-gap
-  status: open
+  status: resolved
   blocks:
   - installable tagged CLI release
   decision_impact: >-
@@ -119,6 +123,19 @@ needs:
   done_when: >-
     Version tag publishes Windows Linux and macOS archives with checksums;
     installers fetch and verify latest; README documents install and first use
-  evidence: []
+  evidence:
+  - reference: .github/workflows/release.yml
+    state: product-tested
+    recorded_at: 2026-08-03T08:07:31.261211300Z
+  - reference: README.md
+    state: product-tested
+    recorded_at: 2026-08-03T08:07:31.261211300Z
+  - reference: https://github.com/shivam-g10/saas-founder-kit/releases/tag/v0.1.0
+    state: product-tested
+    recorded_at: 2026-08-03T08:07:31.261211300Z
+  learning: >-
+    Version-tag CI now gates, builds, smoke-tests, attests, checksums, and
+    publishes four native archives. Latest-release installers were verified against live
+    GitHub on Windows and Linux.
   created_at: 2026-08-03T07:43:58.930656500Z
-  updated_at: 2026-08-03T07:43:58.930656500Z
+  updated_at: 2026-08-03T08:07:31.261211300Z

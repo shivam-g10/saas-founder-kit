@@ -33,6 +33,9 @@
 - Proven: current CLI reports `sfk 0.1.0`; crate version and planned first tag are aligned.
 - Proven: Actionlint accepts both workflows. PowerShell and POSIX shell syntax pass. Isolated Windows and WSL Linux installs resolve a test latest release, verify SHA-256, install the binary, and run `sfk --version`; Windows rejects a bad checksum before installation.
 - Proven: release build, fresh-project README flow, Cargo package verification, Rust formatting, strict Clippy, 37 Rust tests, and 123 eval-script tests pass.
-- Pending: commit and main CI, tag push, four hosted builds, release publication, live asset checksum verification, and clean-room latest install.
+- Proven: main CI run 30795637663 passed. Tag `v0.1.0` and remote main both resolve to `c3c9a6250952f0f7a48a8555e23c9e16e013c2b5`.
+- Proven: release run 30795757589 passed verification, all four native build and smoke-test jobs, provenance attestation, checksums, and publication. GitHub reports `v0.1.0` as latest with the exact five expected assets.
+- Proven: all four downloaded archives match `SHA256SUMS` and pass `gh attestation verify`. The documented latest-release installers install and execute `sfk 0.1.0` from live GitHub on Windows and WSL Linux.
+- Pending: none for v0.1.0 distribution. Native end-user macOS installation remains future field evidence, not a release blocker because both macOS binaries ran on their native hosted runners.
 - Founder actions outstanding: none. Founder explicitly requested CI/CD and an installable latest tagged binary.
-- Next action: publish and verify `v0.1.0`, then use installed `sfk` in one real project.
+- Next action: use installed v0.1.0 in one real founder project and record delivery defects.

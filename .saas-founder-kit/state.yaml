@@ -3,9 +3,9 @@ template_version: 20
 project:
   name: SaaS Founder Kit
   stage: proof-of-concept
-  next_action: Publish and live-verify the installable v0.1.0 GitHub release
+  next_action: Use installed v0.1.0 in one real founder project and record delivery defects
   created_at: 2026-07-21T00:00:00Z
-  updated_at: 2026-08-03T07:56:43.870600700Z
+  updated_at: 2026-08-03T08:07:31.487859400Z
 agents:
 - claude
 - codex

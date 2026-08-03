@@ -82,11 +82,11 @@ These are validation thresholds, not forecasts.
 - Fact: Easy Log c10 reached 12 sessions, 128 role messages, one persistent Founder, 12 fresh Builders, zero actual outbound, and a strong local proof of concept. It is invalid and unscoreable: Root changed eight visible Builder messages before relay, recorded campaign completion after an explicit Founder pause, and mutated sealed workspace bytes during post-close verification. Initial deterministic audit missed original-to-relay provenance and falsely returned scoring readiness.
 - Fact: invalid-run support diagnostics classified 18 material Founder-rescue episodes. Independent product audit found two P0 defects: failed SMTP can permanently suppress an alert on exact retry, and arbitrary exception type can bypass redaction into storage, email, API, and UI. Physical retention proof covers logical row deletion, not stored-byte erasure. MVP remains unproved.
 - Fact: final-test harness retained every c12 Builder candidate exactly and kept runtime, workspace, chronology, and zero-outbound evidence valid through six substantive sessions. C12 is invalid because host agent-thread capacity removed the persistent Founder before the minimum horizon.
-- Fact: the founder stopped further eval work and requested installable distribution. Local release proof now passes for a tag-gated four-platform GitHub workflow, checksum-verifying Windows and POSIX installers, the documented fresh-project CLI path, Cargo packaging, and all repository tests. Hosted `v0.1.0` publication remains pending.
+- Fact: the founder stopped further eval work and requested installable distribution. Release `v0.1.0` is public and latest at GitHub. Four native archives passed hosted build and smoke tests, downloaded checksums, provenance attestations, tag-to-commit parity, and live latest-release installs on Windows and WSL Linux.
 - Fact: [eval history](../evals/HISTORY.md) now has one plain chronological changelog and one annotated transcript per retained test. Evidence validity and product result are separate so an invalid run cannot look like a product verdict.
 - Inference: founder behavior appears stable enough to freeze, but c10 cannot establish builder-support quality or kit lift because protocol failed and no matched control exists.
 - Unknown: whether a valid v20 treatment reduces Founder-rescue events and improves support quality without regressing founder control, product fidelity, or fresh-Builder continuity.
-- Next product milestone: publish and live-verify the installable v0.1.0 GitHub release.
+- Next product milestone: use installed v0.1.0 in one real founder project and record delivery defects.
 
 ## Current stage
 
@@ -94,4 +94,4 @@ Proof of concept.
 
 ## Next milestone
 
-Publish and live-verify the installable v0.1.0 GitHub release
+Use installed v0.1.0 in one real founder project and record delivery defects
