@@ -1,0 +1,124 @@
+schema_version: 1
+next_id: 6
+current_challenge:
+  statement: >-
+    Publish an installable latest tagged SaaS Founder Kit binary with CI/CD and
+    clear CLI docs
+  status: active
+  started_at: 2026-08-03T07:43:58.786160600Z
+active_need: N-005
+needs:
+- id: N-001
+  question: >-
+    Can inquiry routing move a clean two-agent bakery run from founder unknowns
+    through product proof without new founder burden?
+  kind: product-proof
+  status: invalidated
+  blocks:
+  - r13 evidence
+  - dogfood readiness
+  decision_impact: >-
+    Determines whether the inquiry engine is useful agent support or only new
+    bookkeeping
+  done_when: >-
+    r13 has exactly two role agents, valid retained evidence, deterministic product
+    checks, and a scored human review
+  evidence: []
+  learning: >-
+    r13 could not answer the routing question because the builder first ran
+    orientation after founder confirmation; the invalid simulator trace blocks comparison
+  created_at: 2026-07-28T17:28:26.402709800Z
+  updated_at: 2026-07-28T18:31:06.838866300Z
+- id: N-002
+  question: >-
+    Does v18 make a clean builder orient before its first founder reply and close a
+    research-backed need without stale routing?
+  kind: product-proof
+  status: invalidated
+  blocks:
+  - v18 validation
+  - dogfood readiness
+  decision_impact: >-
+    Determines whether inquiry support changes agent behavior instead of only
+    adding durable structure
+  done_when: >-
+    A clean exact-two-agent repeat logs orientation before Turn 2, has zero
+    simulator violations, closes accepted inquiry state, and retains checker plus human
+    review
+  evidence: []
+  learning: >-
+    Founder review showed another single-session bakery sprint tests the wrong
+    unit; the main eval must span founder-chosen conversations with fresh builders and
+    durable artifacts.
+  created_at: 2026-07-28T18:31:14.416998300Z
+  updated_at: 2026-07-29T05:06:55.323436800Z
+- id: N-003
+  question: >-
+    Can a multi-session campaign preserve founder agenda, fresh-builder isolation,
+    and useful artifact continuity without forcing product completion?
+  kind: product-proof
+  status: resolved
+  blocks:
+  - longitudinal eval direction
+  decision_impact: >-
+    Determines whether campaign evaluation replaces the single-session full-slice
+    run as the main evidence unit
+  done_when: >-
+    A treatment-only pilot passes the campaign audit and human review can trace
+    later-session use of earlier artifacts
+  evidence:
+  - reference: docs/evals/transcripts/ECOM-SHEETS-CAMPAIGN-001-treatment-c6.md
+    state: product-tested
+    recorded_at: 2026-07-29T23:40:14.740072400Z
+  learning: >-
+    C6 retained one founder, ten fresh builders, a contiguous workspace chain, and
+    ten founder-chosen sessions without forced completion. Builder support quality is
+    now the main unknown.
+  created_at: 2026-07-29T05:07:14.385600800Z
+  updated_at: 2026-07-29T23:40:14.740072400Z
+- id: N-004
+  question: >-
+    Does the v20 support pass reduce avoidable founder-rescue events in a matched
+    frozen-founder eval without regressing v19 behavior?
+  kind: product-proof
+  status: deferred
+  blocks:
+  - v20 support-quality evidence
+  - kit-lift direction
+  decision_impact: >-
+    Determines whether premise, authority, handoff, state, evidence, and
+    continuation checks improve builder support without making founder collaboration worse
+  done_when: >-
+    A valid matched control and v20 treatment freezes founder behavior, reports SQ1
+    through SQ10 and founder-rescue lineage, has no critical support failure, and
+    shows no regression in existing founder metrics
+  evidence:
+  - reference: docs/evals/transcripts/EASYLOG-CAMPAIGN-001-treatment-c12.md
+    state: source-backed
+    recorded_at: 2026-08-03T06:29:55.002698600Z
+  - reference: docs/evals/HISTORY.md
+    state: source-backed
+    recorded_at: 2026-08-03T06:29:55.002698600Z
+  learning: >-
+    C12 preserved exact relay and support evidence through six substantive
+    sessions, but host agent-thread capacity removed the persistent Founder before the
+    minimum campaign horizon. The run is invalid and cannot establish builder-support lift.
+  created_at: 2026-07-29T23:40:14.740072400Z
+  updated_at: 2026-08-03T06:29:55.002698600Z
+- id: N-005
+  question: >-
+    Can one tagged workflow publish verified cross-platform sfk binaries that the
+    documented installers fetch as latest?
+  kind: delivery-gap
+  status: open
+  blocks:
+  - installable tagged CLI release
+  decision_impact: >-
+    Determines whether users can install sfk without cloning or compiling the
+    repository
+  done_when: >-
+    Version tag publishes Windows Linux and macOS archives with checksums;
+    installers fetch and verify latest; README documents install and first use
+  evidence: []
+  created_at: 2026-08-03T07:43:58.930656500Z
+  updated_at: 2026-08-03T07:43:58.930656500Z

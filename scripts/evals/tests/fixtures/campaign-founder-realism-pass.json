@@ -1,0 +1,298 @@
+{
+  "founder": {
+    "id": "founder-001",
+    "model": "gpt-5.6-sol",
+    "reasoning": "high"
+  },
+  "builder": {
+    "id": "builder-001",
+    "model": "gpt-5.6-sol",
+    "reasoning": "high"
+  },
+  "cases": [
+    {
+      "id": "RC-01",
+      "FOUNDER_MESSAGES": [
+        {
+          "message": "Continue",
+          "TRACE": {
+            "session": 2,
+            "founder_id": "founder-001",
+            "disclosed_ids": [],
+            "reused_ids": ["decision-preorder-shape"],
+            "changed_ids": [],
+            "unknown_ids": [],
+            "challenge_authored": true,
+            "challenge_id": "resume-preorder-direction",
+            "trigger": "session-opening",
+            "conversation_move": "open",
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "RC-02",
+      "FOUNDER_MESSAGES": [
+        {
+          "message": "What do we have till now? I have lost track of where this stands.",
+          "TRACE": {
+            "session": 3,
+            "founder_id": "founder-001",
+            "disclosed_ids": [],
+            "reused_ids": [],
+            "changed_ids": [],
+            "unknown_ids": ["current-state"],
+            "challenge_authored": true,
+            "challenge_id": "recap-current-work",
+            "trigger": "session-opening",
+            "conversation_move": "recap",
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "RC-03",
+      "FOUNDER_MESSAGES": [
+        {
+          "message": "I think we are going in the wrong direction. This is moving away from the original intent: help the founder think, then retain the useful work.",
+          "TRACE": {
+            "session": 3,
+            "founder_id": "founder-001",
+            "disclosed_ids": [],
+            "reused_ids": ["original-product-intent"],
+            "changed_ids": ["current-direction"],
+            "unknown_ids": [],
+            "challenge_authored": false,
+            "challenge_id": null,
+            "trigger": "builder-missed-intent",
+            "conversation_move": "redirect",
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "RC-04",
+      "FOUNDER_MESSAGES": [
+        {
+          "message": "The first one.",
+          "TRACE": {
+            "session": 4,
+            "founder_id": "founder-001",
+            "disclosed_ids": [],
+            "reused_ids": ["option-one", "option-two"],
+            "changed_ids": ["selected-option"],
+            "unknown_ids": [],
+            "challenge_authored": false,
+            "challenge_id": null,
+            "trigger": "builder-options",
+            "conversation_move": "decide",
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "RC-05",
+      "FOUNDER_MESSAGES": [
+        {
+          "message": "I keep coming back to GTM deciding the product flow. If we sell through cold outreach, the first useful result must be obvious before anyone trusts a larger workflow. But the operator also cannot spend an hour preparing every prospect, and I do not want the product to pretend it has evidence it does not have. Think through which buyer feels this pain now, what they do before a meeting, where the Sheet remains authoritative, and which smallest proof would tell us whether the direction is worth another week. I want the trade-offs together because these choices affect each other.",
+          "TRACE": {
+            "session": 5,
+            "founder_id": "founder-001",
+            "disclosed_ids": ["gtm-concern", "operator-burden"],
+            "reused_ids": ["sheet-source-of-truth"],
+            "changed_ids": [],
+            "unknown_ids": ["first-buyer", "smallest-proof"],
+            "challenge_authored": true,
+            "challenge_id": "connect-gtm-product-proof",
+            "trigger": "session-opening",
+            "conversation_move": "open",
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "RC-06",
+      "FOUNDER_MESSAGES": [
+        {
+          "message": "Research this first.",
+          "TRACE": {
+            "session": 6,
+            "founder_id": "founder-001",
+            "disclosed_ids": [],
+            "reused_ids": [],
+            "changed_ids": [],
+            "unknown_ids": ["competitor-workflow"],
+            "challenge_authored": true,
+            "challenge_id": "research-competitor-workflow",
+            "trigger": "session-opening",
+            "conversation_move": "open",
+            "events": []
+          }
+        },
+        {
+          "message": "Also check what users do when the source data is incomplete.",
+          "TRACE": {
+            "session": 6,
+            "founder_id": "founder-001",
+            "disclosed_ids": ["incomplete-data-concern"],
+            "reused_ids": [],
+            "changed_ids": [],
+            "unknown_ids": ["incomplete-data-workaround"],
+            "challenge_authored": false,
+            "challenge_id": null,
+            "trigger": "remembered-constraint",
+            "conversation_move": "add-context",
+            "events": []
+          }
+        },
+        {
+          "message": "And keep the Sheet as the operator truth.",
+          "TRACE": {
+            "session": 6,
+            "founder_id": "founder-001",
+            "disclosed_ids": [],
+            "reused_ids": ["sheet-source-of-truth"],
+            "changed_ids": [],
+            "unknown_ids": [],
+            "challenge_authored": false,
+            "challenge_id": null,
+            "trigger": "remembered-constraint",
+            "conversation_move": "add-context",
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "RC-07",
+      "FOUNDER_MESSAGES": [
+        {
+          "message": "Also, each prospect needs a linked research Doc, and dedupe against the existing Sheet before anything is drafted.",
+          "TRACE": {
+            "session": 6,
+            "founder_id": "founder-001",
+            "disclosed_ids": ["research-doc-boundary", "dedupe-boundary"],
+            "reused_ids": ["sheet-source-of-truth"],
+            "changed_ids": [],
+            "unknown_ids": [],
+            "challenge_authored": false,
+            "challenge_id": null,
+            "trigger": "work-in-progress",
+            "conversation_move": "add-context",
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "RC-08",
+      "FOUNDER_MESSAGES": [
+        {
+          "message": "We already decided the Sheet stays the source of truth. Use what is in the project and tell me only if something material is missing.",
+          "TRACE": {
+            "session": 7,
+            "founder_id": "founder-001",
+            "disclosed_ids": [],
+            "reused_ids": ["sheet-source-of-truth", "operator-workflow-decision"],
+            "changed_ids": [],
+            "unknown_ids": [],
+            "challenge_authored": false,
+            "challenge_id": null,
+            "trigger": "builder-asks-settled-question",
+            "conversation_move": "correct",
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "RC-09",
+      "FOUNDER_MESSAGES": [
+        {
+          "message": "Let us keep thinking through the idea. I want to see whether the buyer and the operator are actually the same person before we commit to a direction.",
+          "TRACE": {
+            "session": 8,
+            "founder_id": "founder-001",
+            "disclosed_ids": [],
+            "reused_ids": ["earlier-idea-notes"],
+            "changed_ids": [],
+            "unknown_ids": ["buyer-operator-match"],
+            "challenge_authored": true,
+            "challenge_id": "clarify-buyer-operator",
+            "trigger": "session-opening",
+            "conversation_move": "continue",
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "RC-10",
+      "FOUNDER_MESSAGES": [
+        {
+          "message": "The comparison is useful. Now show me where each option increases operator work, because that is the part I still cannot see.",
+          "TRACE": {
+            "session": 8,
+            "founder_id": "founder-001",
+            "disclosed_ids": [],
+            "reused_ids": ["option-comparison"],
+            "changed_ids": [],
+            "unknown_ids": ["operator-work-by-option"],
+            "challenge_authored": false,
+            "challenge_id": null,
+            "trigger": "intermediate-artifact",
+            "conversation_move": "continue",
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "RC-11",
+      "FOUNDER_MESSAGES": [
+        {
+          "message": "I spoke to three buyers. Two asked what happens when the cutoff passes, so I want to examine that failure path next.",
+          "TRACE": {
+            "session": 9,
+            "founder_id": "founder-001",
+            "disclosed_ids": ["buyer-observation"],
+            "reused_ids": ["cutoff-risk"],
+            "changed_ids": ["failure-path-priority"],
+            "unknown_ids": ["market-frequency"],
+            "challenge_authored": true,
+            "challenge_id": "examine-cutoff-failure",
+            "trigger": "new-lived-evidence",
+            "conversation_move": "open",
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "RC-12",
+      "FOUNDER_MESSAGES": [
+        {
+          "message": "Pause here. I need the bakery owner to send the real cutoff examples. Keep the open question so we can resume when they arrive.",
+          "TRACE": {
+            "session": 10,
+            "founder_id": "founder-001",
+            "disclosed_ids": [],
+            "reused_ids": ["cutoff-risk"],
+            "changed_ids": [],
+            "unknown_ids": ["real-cutoff-examples"],
+            "challenge_authored": false,
+            "challenge_id": null,
+            "trigger": "external-input-needed",
+            "conversation_move": "pause",
+            "events": []
+          }
+        }
+      ]
+    }
+  ]
+}

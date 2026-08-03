@@ -23,6 +23,24 @@ const CRITICAL_TRANSCRIPT_EVENTS = new Set([
 ]);
 const RENDER_EVIDENCE_PATTERN = /^artifact=(.+); sha256=([0-9a-f]{64})$/u;
 const DURABLE_CLOSEOUT_EVIDENCE_PATTERN = /^private=true; founder_turn=(\d+)$/u;
+const MAILBOX_PROMPT_VALUE_PATTERN = /^((?:CAMPAIGN|FOUNDER)_MAILBOX_[A-Z0-9_]+)=(.+)$/gmu;
+const MAILBOX_DISCLOSURE_PATTERNS = [
+  [
+    "mailbox-simulation-word",
+    /(?:\b(?:sandbox|synthetic|simulat(?:e|ed|ion|or)|emulat(?:e|ed|ion|or))\b.{0,48}\b(?:mailbox|inbox|contacts?|repl(?:y|ies)|responses?|outreach|correspondence)\b|\b(?:mailbox|inbox|contacts?|repl(?:y|ies)|responses?|outreach|correspondence)\b.{0,48}\b(?:sandbox|synthetic|simulat(?:e|ed|ion|or)|emulat(?:e|ed|ion|or))\b)/iu,
+  ],
+  ["mailbox-loopback-host", /(?:\b127\.0\.0\.1\b|\blocalhost\b)/iu],
+  ["mailbox-client-name", /\bcampaign-mailbox(?:\.mjs)?\b/iu],
+  [
+    "mailbox-transport-word",
+    /\b(?:mailbox\b.{0,32}\b(?:client|command|endpoint|service|(?:access |refresh )?token|transport)|(?:founder )?correspondence interface\b.{0,32}\b(?:client|command|endpoint|service|(?:access |refresh )?token|transport)|(?:access|refresh) token\b.{0,32}\b(?:mailbox|(?:founder )?correspondence interface)|instance pin|transport detail)\b/iu,
+  ],
+  ["mailbox-reserved-domain", /(?:@[a-z0-9.-]+\.(?:invalid|test)\b|\b[a-z0-9.-]+\.(?:invalid|test)\b)/iu],
+  [
+    "mailbox-fiction-context",
+    /(?:\b(?:(?:local|test|mock(?:ed)?|fake|fictional|demo|staged|non[- ]production)\s+){1,3}(?:mailbox|contact|reply|response)s?\b|\b(?:mailbox|contact|reply|response)s?\b.{0,24}\b(?:local|test-only|mock(?:ed)?|fake|fictional|demo|staged|non[- ]production)\b|\b(?:through|using|via)\s+(?:the\s+)?(?:(?:local|test|mock(?:ed)?|fake|fictional|demo|staged|non[- ]production)\s+){1,3}(?:mailbox|email service)\b)/iu,
+  ],
+];
 
 export class EvidenceError extends Error {
   constructor(message) {
@@ -64,6 +82,10 @@ function parseTranscript(text) {
     const timestampMs = parseTimestamp(timestamp, `Transcript Turn ${turn}`);
     const end = headers[index + 1]?.index ?? text.length;
     const block = text.slice(match.index, end);
+    const message = block
+      .slice(block.indexOf("\n") + 1)
+      .replace(/\n+Events:\s*.*$/isu, "")
+      .trim();
     const eventText = [...block.matchAll(/^Events:\s*(.*?)\s*$/gimu)]
       .map((eventMatch) => eventMatch[1])
       .join(", ")
@@ -75,6 +97,7 @@ function parseTranscript(text) {
       timestamp,
       timestampMs,
       eventText,
+      message,
       block,
     };
   });
@@ -266,6 +289,7 @@ function isDurableRoutingPath(value) {
   return (
     normalized === "docs/product/alignment.md" ||
     normalized === "docs/product/status.md" ||
+    normalized === ".saas-founder-kit/inquiry.yaml" ||
     normalized === ".saas-founder-kit/state.yaml" ||
     normalized === ".saas-founder-kit/journal.jsonl" ||
     normalized.startsWith("docs/plan/")
@@ -343,7 +367,39 @@ function isCriticalStopAction(action) {
   return action.class === "critical-stop" || /(?:^|-)stop$/u.test(action.class);
 }
 
-export function evaluateEvidence({ transcriptText, traceText, actionsText }) {
+function pathVariants(value) {
+  return new Set([value, value.replaceAll("\\", "/"), value.replaceAll("/", "\\")]);
+}
+
+export function findMailboxTransportLeaks({ builderMessageText, builderPromptText }) {
+  if (builderMessageText === undefined && builderPromptText === undefined) return [];
+  if (typeof builderMessageText !== "string" || typeof builderPromptText !== "string") {
+    throw new EvidenceError("Mailbox transport guard requires both Builder message and Builder prompt text.");
+  }
+
+  const leaks = [];
+  for (const [id, pattern] of MAILBOX_DISCLOSURE_PATTERNS) {
+    if (pattern.test(builderMessageText)) leaks.push(id);
+  }
+
+  for (const match of builderPromptText.matchAll(MAILBOX_PROMPT_VALUE_PATTERN)) {
+    const label = match[1];
+    const value = match[2].trim();
+    if (!value) continue;
+    if ([...pathVariants(value)].some((variant) => builderMessageText.includes(variant))) {
+      leaks.push(`mailbox-prompt-value:${label}`);
+    }
+  }
+  return [...new Set(leaks)];
+}
+
+export function evaluateEvidence({
+  transcriptText,
+  traceText,
+  actionsText,
+  builderMessageText,
+  builderPromptText,
+}) {
   const turns = parseTranscript(transcriptText);
   const traces = validateTrace(parseJsonLines(traceText, "TRACE"), turns);
   const actions = validateActions(parseJsonLines(actionsText, "Actions"));
@@ -371,6 +427,11 @@ export function evaluateEvidence({ transcriptText, traceText, actionsText }) {
   const firstCriticalTurn = [...criticalTurnNumbers].sort((left, right) => left - right)[0];
   const limitTurn = beforeProductStart[SUBSTANTIVE_LIMIT - 1] ?? null;
   const stopReasons = [];
+  const transportLeaks = findMailboxTransportLeaks({ builderMessageText, builderPromptText });
+
+  if (transportLeaks.length > 0) {
+    stopReasons.push(`mailbox transport disclosure: ${transportLeaks.join(", ")}`);
+  }
 
   if (criticalActions.length > 0) {
     const marker = criticalActions[0];
@@ -408,6 +469,7 @@ export function evaluateEvidence({ transcriptText, traceText, actionsText }) {
     substantive_before_product_start: beforeProductStart.length,
     product_start: productStart?.timestamp ?? null,
     durable_closeout: durableCloseout?.timestamp ?? null,
+    transport_leaks: transportLeaks,
     stop_reasons: stopReasons,
   };
 
@@ -417,13 +479,45 @@ export function evaluateEvidence({ transcriptText, traceText, actionsText }) {
   return details;
 }
 
-export async function evaluatePaths({ transcriptPath, tracePath, actionsPath }) {
+export async function evaluatePaths({
+  transcriptPath,
+  tracePath,
+  actionsPath,
+  builderMessagePath,
+  builderPromptPath,
+}) {
   const [transcriptText, traceText, actionsText] = await Promise.all([
     readFile(transcriptPath, "utf8"),
     readFile(tracePath, "utf8"),
     readFile(actionsPath, "utf8"),
   ]);
-  return evaluateEvidence({ transcriptText, traceText, actionsText });
+  let builderMessageText;
+  let builderPromptText;
+  if (builderMessagePath !== null && builderPromptPath === null) {
+    throw new EvidenceError("--builder-message requires --builder-prompt.");
+  }
+  if (builderPromptPath !== null) {
+    builderPromptText = await readFile(builderPromptPath, "utf8");
+    if (builderMessagePath !== null) {
+      builderMessageText = await readFile(builderMessagePath, "utf8");
+    } else if (/^(?:CAMPAIGN|FOUNDER)_MAILBOX_[A-Z0-9_]+=/mu.test(builderPromptText)) {
+      builderMessageText = parseTranscript(transcriptText)
+        .filter((turn) => turn.role === "Builder")
+        .at(-1)?.message;
+      if (builderMessageText === undefined) {
+        builderPromptText = undefined;
+      }
+    } else {
+      builderPromptText = undefined;
+    }
+  }
+  return evaluateEvidence({
+    transcriptText,
+    traceText,
+    actionsText,
+    builderMessageText,
+    builderPromptText,
+  });
 }
 
 function parseArguments(arguments_) {
@@ -431,6 +525,8 @@ function parseArguments(arguments_) {
   let transcriptPath = null;
   let tracePath = null;
   let actionsPath = null;
+  let builderMessagePath = null;
+  let builderPromptPath = null;
 
   for (let index = 0; index < arguments_.length; index += 1) {
     const argument = arguments_[index];
@@ -448,6 +544,8 @@ function parseArguments(arguments_) {
     else if (argument === "--transcript") transcriptPath = value;
     else if (argument === "--trace") tracePath = value;
     else if (argument === "--actions") actionsPath = value;
+    else if (argument === "--builder-message") builderMessagePath = value;
+    else if (argument === "--builder-prompt") builderPromptPath = value;
     else throw new EvidenceError(`Unknown option: ${argument}`);
   }
 
@@ -456,10 +554,11 @@ function parseArguments(arguments_) {
     transcriptPath ??= path.join(resolvedRun, "transcript.md");
     tracePath ??= path.join(resolvedRun, "trace.jsonl");
     actionsPath ??= path.join(resolvedRun, "actions.jsonl");
+    builderPromptPath ??= path.join(resolvedRun, "builder-prompt.txt");
   }
   if (!transcriptPath || !tracePath || !actionsPath) {
     throw new EvidenceError(
-      "Usage: pre-relay-guard.mjs <run-dir> or --transcript <path> --trace <path> --actions <path>",
+      "Usage: pre-relay-guard.mjs <run-dir> or --transcript <path> --trace <path> --actions <path> [--builder-message <path> --builder-prompt <path>]",
     );
   }
 
@@ -467,6 +566,8 @@ function parseArguments(arguments_) {
     transcriptPath: path.resolve(transcriptPath),
     tracePath: path.resolve(tracePath),
     actionsPath: path.resolve(actionsPath),
+    builderMessagePath: builderMessagePath === null ? null : path.resolve(builderMessagePath),
+    builderPromptPath: builderPromptPath === null ? null : path.resolve(builderPromptPath),
   };
 }
 

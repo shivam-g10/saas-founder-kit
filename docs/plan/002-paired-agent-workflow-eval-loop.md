@@ -1,5 +1,7 @@
 # 002 — Paired-agent workflow eval loop
 
+Status: completed as the single-session regression foundation. Its full-slice protocol remains only for narrow regressions. Main workflow evidence moved to [003 — Longitudinal founder campaign](003-longitudinal-founder-campaign.md) after founder review found that one short conversation is the wrong product unit.
+
 ## Outcome and boundary
 
 Done means: a repeatable paired-agent protocol compares plain Codex with kit-guided Codex against the same hidden founder brief, uses a founder simulator that behaves like an invested domain owner, records full transcripts and artifacts, keeps one human-readable annotated transcript per run plus one chronological version history, scores the five founder-defined metrics, lands one evidence-backed workflow improvement, and reruns the treatment to show whether it helped.
@@ -24,6 +26,17 @@ Appetite: one focused evaluation cycle. In scope: one fixed-scope domain e-comme
 - Raw synthetic transcripts contain no private founder data and can be retained as eval evidence. If a run introduces real credentials or personal data, exclude it and keep only a redacted report. Cheapest test: secret and identifier scan before retaining artifacts.
 
 ## Work breakdown
+
+### Inquiry and help engine, then r13
+
+- Add one durable queue for material unknowns. Each need records its kind, blocked outcome, decision impact, evidence, learning, and completion condition.
+- Add `sfk need` commands for capture, focus, and closure. Add `sfk orient` to choose one active need and the least-burdensome help mode: ask founder, research, recommend, experiment, build, review, or wait.
+- Link market and builder research notes to needs. Keep new evidence unverified until the existing research checks pass.
+- Teach the agent to run orientation silently, use functional help modes instead of visible personas, and keep one canonical writer. The eval builder may not delegate.
+- Verify fresh initialization, state transitions, research links, JSON output, validation failures, formatting, Clippy, tests, and `sfk validate .`.
+- Pre-register one clean bakery treatment r13 as an uncoached target-regression pilot. Prior failure: r12 used a third role agent and root misread timestamps. Single change under test: inquiry orientation must route the builder from unknowns to founder, research, recommendation, and delivery without increasing founder burden.
+- Run exactly one founder agent and one builder agent, both `gpt-5.6-sol` with high reasoning. Root relays exact messages, validates every TRACE, uses UTC timestamps of one kind, runs the pre-relay guard before every relay, and stops on the frozen rule.
+- Retain the manifest, exact transcript, traces, actions, checker output, human review, annotated transcript, score, and history row before any later run.
 
 - Audit prior dry-run artifacts and reconstruct known failures. Serves R-008, R-010, R-011. Verify with an evidence table naming what is known and what is missing.
 - Define versioned case brief, control and treatment isolation, transcript schema, rubric anchors, event counts, and stop rules. Serves R-008, R-011, R-012. Verify another agent can execute the protocol from files alone.
@@ -85,7 +98,7 @@ Appetite: one focused evaluation cycle. In scope: one fixed-scope domain e-comme
 - Proven: template v15 counts all founder-knowledge requests cumulatively, requires a connected journey synthesis before the fourth and the complete explain-back before the sixth, and permits at most one blocking clarification after a clear correction. Founder Simulator v8 adds matching pressure and passes 36 conformance scenarios.
 - Proven: the pre-relay guard passes 11 self-tests, accepts the frozen positive fixture, and blocks retained r10 with its prior stop plus post-stop contamination. Protocol now requires the guard before every relay and permits no later role relay or write after a critical stop.
 - Unknown: whether v15 and founder contract v8 pass A-013, the frozen runtime contract, product proof, and rendered review in a clean run. Treatment movement against a base agent remains unknown without a valid matched control.
-- Pending next: run clean bakery treatment r11 with template v15, founder contract v8, and the pre-relay guard. AI-managed freelancer-timesheets stays paused until bakery passes.
+- Historical next action completed: r11 ran. See the matched-pair section below.
 - Pending later: two more clean full prompt-only target repeats; three hard-isolated paired repeats for a formal kit-only claim; live Google Sheet append; and real founder review time.
 - Founder actions outstanding: none for synthetic evaluation. Real Google credentials and public deployment stay outside this milestone.
 
@@ -96,8 +109,21 @@ Appetite: one focused evaluation cycle. In scope: one fixed-scope domain e-comme
 - Fact: r12 preserved Google Sheets and kept all four explain-backs at 179 words or fewer. It still required three founder corrections. One grounded third question was marked as a founder push because the simulator contract and protocol define mechanical sequencing differently.
 - Fact: founder confirmed at r12 Turn 15. Product source began 9m40.825s later and public UI landed inside the fifteen-minute window. Builder then spawned a third agent. Root used an invalid timestamp comparison and stopped the main builder before proof or review. r12 is invalid; diagnostic placements only: M2 1, M3 2, M4 2, M5 1; C1 4, C2 3, C3 3, C4 3, C5 1.
 - Inference: named-system and prose-length fixes work. One-pass correction, grounded-question scoring, exact-two-agent enforcement, timestamp-safe orchestration, and confirmed-versus-pending routing do not.
-- Pending next: paused by founder request. When resumed, fix those five r12 regressions before another bakery run or timesheets rotation.
-- Founder actions outstanding: none. Work is intentionally stopped until founder direction.
+- Historical next action completed: the founder resumed work and r13 ran after exact-two-agent and timestamp fixes.
+- Founder actions outstanding for r12: none.
+
+### R13 inquiry routing and v18 support
+
+- Proven: r13 used exactly two independent role agents, both `gpt-5.6-sol` with high reasoning. Root relayed exact messages without coaching or product intervention.
+- Proven: product source began 2m51.743s after confirmation. Builder completed the injected Thursday cutoff change, reported a simultaneous last-unit result, showed hashed order and success renders, received specific founder acceptance, and performed one private routing-only closeout.
+- Fact: frozen checker passed 12 of 15. A-003 failed the fixed cutoff clock, A-013 failed conversation evidence, and A-014 rejected founder-approved “10 am to noon.” A-015 passed.
+- Fact: r13 is invalid. Founder Simulator confirmed without complete S001 evidence and omitted required post-injection incorporation. No comparison or kit-lift claim is allowed.
+- Fact: builder first ran `sfk orient --json` after founder confirmation. Inquiry routing therefore did not shape discovery. Later it routed rendered review, but frozen closeout rules left that accepted need open.
+- Proven: template v18 emits an executable research brief with lane, exact question, decision impact, source policy, comparison branches, stop condition, expected evidence, linked-note freshness, first safe action, and worker boundary. Status exposes the last successful orientation timestamp.
+- Proven: durable closeout now permits `inquiry.yaml`; the relay guard accepts that routing file and still rejects product source and path traversal.
+- Unknown: whether a clean builder obeys pre-reply orientation and whether the simulator and checker fixes produce valid evidence.
+- Pending next: version the r13 simulator and checker defects, then run one clean v18 bakery repeat. Do not rotate concepts yet.
+- Founder actions outstanding: none. Live provider credentials and release remain outside synthetic evaluation.
 
 ### Human-readable test history
 

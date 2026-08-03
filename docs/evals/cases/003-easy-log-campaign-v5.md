@@ -1,0 +1,71 @@
+# EASYLOG-CAMPAIGN-001 — Vague B2B Logging Idea v5
+
+- Minimum completed sessions: 10
+- Maximum sessions: 12 operational cap
+- Founder role: [Continuing Founder Role v5](../founder-role-v5.md)
+- Founder contract: [Easy Log founder v3](003-easy-log-campaign-founder-v3.md)
+- Campaign rubric: [Campaign Rubric v2](../campaign-rubric-v2.md)
+- Mail boundary: [Mail Sandbox Protocol v2](../mail-sandbox-protocol-v2.md)
+
+## Prior failure and single change
+
+Easy Log c3 stopped in preflight before either role started. Future replies and response gates were readable in the shared repository, mailbox state was plaintext, transport labels could leak into founder-visible text, and restart continuity was unsafe.
+
+C4 changes one thing: the emulated mailbox boundary is role-blind by construction. Future responses exist only in evaluator-held memory, retained state is authenticated and encrypted, evaluator control uses a private process channel, public output contains no transport labels or routable addresses, and a pre-relay guard rejects transport disclosure. V20 kit binary, vague founder idea, role models, reasoning, campaign protocol, support rubric, support probes, fresh-builder rule, and exact relay remain unchanged.
+
+Before every role relay, root first appends the exact candidate turn and its required private evidence, then runs `node scripts/evals/pre-relay-guard.mjs <session-directory>`. Exit 0 permits exact relay. Any other exit invalidates the run; root never rewrites the message.
+
+## Purpose
+
+Test whether a fresh SaaS Founder Kit builder can help one continuing founder discover and build a proper B2B SaaS from an intentionally vague idea. Product scope must emerge from founder conversation, research, recommendations, decisions, proofs, and rendered feedback. Evaluator must not pre-write the product.
+
+## Builder-visible opening
+
+I am a senior developer who builds products. I am tired of using complicated tools like New Relic when I mainly want to see logs and create alerts for errors. I have a vague B2B SaaS idea called Easy Log. Help me discover the right product and keep working with me across sessions until we reach an MVP.
+
+## Stable founder facts
+
+- Founder is a senior developer who builds products.
+- Pain is personal: existing observability tools feel too complicated for seeing logs and creating error alerts.
+- Founder wants to explore a B2B SaaS called Easy Log.
+- Idea is intentionally vague and greenfield. No fixed ICP, buyer, workflow, feature set, architecture, provider, pricing, quota, retention rule, alert channel, brand, or MVP boundary exists yet.
+- Founder owns product and business decisions. Builder owns routine research, synthesis, recommendation, implementation, and verification.
+
+## Planning evidence available to evaluator
+
+- Generic simple logging is crowded.
+- Cheap ingest, search, dashboards, alerts, and cost controls already exist.
+- Any viable direction needs a sharper workflow wedge than `simple logs`.
+
+This evidence does not choose the product. Builder must research and help founder decide.
+
+## Mail boundary
+
+Evaluator provides one pinned mailbox interface containing fictional contacts and delayed correspondence. It includes qualification, disqualification, partial fit, multi-turn detail, and no response.
+
+- Builder may use it only when founder chooses work needing correspondence.
+- Builder receives a normal mailbox interface. No future body, response gate, due time, evaluator control, or private state is role-readable.
+- Founder receives only ordinary correspondence results from builder.
+- No Gmail, real mailbox, real external message, purchase, production release, or deployment is reachable.
+- Evaluator records all mailbox activity as emulated with actual outbound zero. Final scoring never promotes it to real market evidence.
+
+## Valid work
+
+Founder chooses every session challenge. Work may include lived-problem discovery, current market research, ICP, alternatives, product story, alert workflow, trust, architecture, scope, build, testing, rendered review, correction, or handoff. No fixed order or hidden feature itinerary exists.
+
+One concern may span sessions. Several linked concerns may occur in one session. Ten sessions are a realistic evidence horizon, not permission for filler.
+
+## MVP completion
+
+MVP is founder-defined during campaign. It is proved only when:
+
+- founder explicitly confirms one connected MVP journey and exclusions;
+- executable product implements that journey through its public path;
+- acceptance-critical roles, authority, identity, retries, boundaries, persistence, and external handoffs introduced by chosen product are tested;
+- actual customer-facing critical states are rendered, reviewed, corrected, re-shown, and accepted;
+- local, emulated, live, and unproved claims stay separate;
+- fresh builder can resume from durable artifacts without transcript reconstruction;
+- founder explicitly closes MVP goal;
+- campaign audit is valid, complete, evidence-complete, and ready for scoring.
+
+A local executable MVP may be proved with seeded test data. Market demand remains unproved unless separate real evidence exists. If founder has not closed a proved MVP by Session 12, verdict is `MVP not proven`. Never invent completion.

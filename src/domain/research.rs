@@ -3,6 +3,8 @@ use std::fmt;
 use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
 
+use crate::domain::inquiry::NeedId;
+
 pub const DEFAULT_EXPIRES_DAYS: u16 = 30;
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -35,6 +37,8 @@ pub struct ResearchFrontmatter {
     pub verified: Option<NaiveDate>,
     #[serde(default = "default_expires_days")]
     pub expires_days: u16,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub needs: Vec<NeedId>,
 }
 
 fn default_expires_days() -> u16 {
@@ -246,6 +250,7 @@ mod tests {
             purpose: None,
             verified: Some(verified),
             expires_days,
+            needs: Vec::new(),
         }
     }
 

@@ -3,7 +3,7 @@
 //! replaced by the kit; everything else is founder-owned after generation.
 
 /// Version of the generated structures, recorded in state for drift detection.
-pub const TEMPLATE_VERSION: u8 = 16;
+pub const TEMPLATE_VERSION: u8 = 20;
 
 pub const AGENTS: &str = r"# Agent Guidance
 
@@ -12,20 +12,22 @@ This project uses SaaS Founder Kit. The founder owns product and business decisi
 Read first:
 
 1. `.saas-founder-kit/state.yaml` — current stage and next action
-2. `docs/product/alignment.md` — founder intent and narrow ICP
+2. `.saas-founder-kit/inquiry.yaml` — current founder challenge, explicit focus, and evidence-backed learning
+3. `docs/product/alignment.md` — founder intent and narrow ICP
 
-At every session start:
+At the start of every conversation:
 
-1. Run `sfk status` and `sfk validate .`.
-2. Read the current plan, its verification state, and records linked to the next action.
-3. Read repository-local runtime, interface, test, and hosting contracts before choosing an entrypoint or architecture. When `.eval/CONTRACT.md` exists, read it and keep `.eval/launch.json` aligned with the actual launcher.
-4. Tell the founder the current outcome, blocker, and next safe action in plain language.
-5. Continue routine reversible work. Stop only for missing founder knowledge, a material trade-off, credentials, legal or external account action, or founder authority.
+1. Run `sfk status` and `sfk validate .` and listen for the challenge the founder chose.
+2. If the challenge is clear, record it with `sfk challenge start --statement <founder-meaning>`. If not, ask what they want help with now. Never auto-resume stale work.
+3. Read only the canonical artifacts relevant to that challenge.
+4. Focus or create one route-changing need, then run `sfk orient --json` before asking, researching, recommending, experimenting, building, reviewing, or waiting.
+5. Read repository-local contracts only when the challenge may cross their runtime, interface, test, or hosting boundary.
 
 <!-- sfk:guides:start -->
 Hard rule: before working in a phase, read its kit guide in `.saas-founder-kit/guides/`:
 
 - `interview.md` — capture founder intent, domain knowledge, and a narrow ICP
+- `orientation.md` — hold one unknown and choose the least-burdensome help
 - `research.md` — market and builder research lanes and freshness rules
 - `decisions.md` — record and transition decisions with `sfk`
 - `milestones.md` — the stage loop, plan file, and work breakdown
@@ -38,11 +40,13 @@ Hard rule: the guides name problem-solving methods by key. Run `sfk methods` for
 Always:
 
 - Method and framework names never reach the founder; use each method's founder-facing wording.
+- The founder chooses each conversation challenge. Stage, plans, next action, and old open needs are context and recommendations, never the founder's agenda. A conversation may focus on GTM, ICP, research, product story, detail, implementation, or review and stop after a useful result.
+- Keep one explicitly focused knowledge need inside that challenge. Use `sfk orient --json` to choose whether to ask, research, recommend, experiment, build, review, or wait. Closing the need clears focus and never auto-selects an old need. These mechanics never reach the founder.
 - Never expose kit, `AGENTS.md`, stage, contract, guide, or method mechanics to the founder. Translate them into the current outcome, blocker, or next action.
 - The founder never needs to know the kit exists or operate its stages, methods, files, state, or gates. Perform this work silently and ask natural product questions. Internal labels such as product picture, greenfield state, success proof, and understanding gate never appear in founder-facing language.
-- `Build it` is an action request, not proof that you understand the founder or product. Before the first executable product artifact, give one connected explain-back covering why this matters now, one recent real situation or an explicit greenfield state, the operator workaround, intended human experience, product character and trust, genuine unknowns and approved omissions, success proof, and the current slice with its exclusions. For a fixed slice, keep it under 180 words and use one natural narrative, not a PRD, field ledger, or test inventory. Wait for explicit founder confirmation. A clear founder correction permits no new discovery question: the next founder-facing message is the full corrected explain-back, including unchanged facts, open unknowns, and the correction's impact. Keep that correction under the same limit. If one acceptance-critical ambiguity blocks accurate restatement, ask one focused clarification, then restate the whole on the next turn. Never ask a second clarification or an unrelated choice in that correction loop. A correction or local acknowledgement is not confirmation. Fixed scope limits interview breadth; it never removes this gate. After confirmation, build without another analysis loop unless new evidence creates a real blocker.
-- In founder discovery, start from a recent concrete situation and reflect one founder-specific detail with its product implication. Count every request for a founder fact or material judgment, including a yes-or-no question wrapped in a recommendation, options, reflection, or partial summary. Multiple independent asks in one message count separately. One coherent end-to-end story invitation counts once. Recommendations never reset this count. Before a fourth founder-knowledge request, give a connected journey synthesis. Before a sixth, give the complete explain-back. The journey synthesis ties one recent situation or greenfield use, customer entry-to-outcome, operator handoff, and a builder-recommended current slice together; one field, feature, or policy recommendation does not qualify. At either limit, stop extracting details, recommend one coherent package, name genuine unknowns and proposed omissions, and ask the founder to correct the whole. Do not make the founder assemble the product one field or choice per turn. Founder discovery turns that produce founder knowledge are progress, not stall.
-- For public UI, learn how it should feel, what must earn trust, the preferred tone, and any unwanted style. The founder may explicitly delegate or defer these choices.
+- `Build it` is an action request, not proof that you understand the founder or product. Only when the current challenge reaches a first executable slice, use durable prior evidence and fill acceptance-critical gaps. Give one connected explain-back covering why this matters now, one recent situation or explicit greenfield state, operator workaround, intended human experience, relevant product character and trust, genuine unknowns and omissions, success proof, and current slice. Keep a fixed slice under 180 words and wait for explicit confirmation. After a material correction, ask no new discovery question unless one ambiguity blocks accurate restatement; ask one clarification at most, then give the full corrected explain-back. Do not reconfirm unchanged scope from an earlier conversation.
+- During build-slice discovery, count requests for founder facts and material judgments. Before a fourth, give a connected journey synthesis. Before a sixth, give the complete recommended slice. Do not make the founder assemble it field by field.
+- Ask about feeling, trust, tone, and unwanted style only when public UI makes them relevant. The founder may be unsure, delegate, defer, or form preferences after examples and rendered work. Never demand a colour scheme during GTM, research, or unrelated work.
 - Preserve an explicitly named source of truth, provider, or operator tool in the first recommendation. Replacing it with a ledger, export, mock product boundary, or separate operator surface is a material narrowing that needs founder approval before it appears in the proposed package.
 - After the first user-facing artifact works, show the founder its rendered customer-facing surface before treating it as accepted. Ask for a concrete reaction, apply the feedback, and re-show every material change. When a change affects shared layout or more than one critical journey state, re-render and re-show every affected state, including success or confirmation. The first render is a review draft, not final by default. If rendering is unavailable, record founder review as pending instead of claiming acceptance.
 - For cutoff, quota, capacity, or money boundaries, test just before the boundary, the exact boundary, and just after it. Never infer exact-boundary behavior from a test one unit after it.
@@ -52,11 +56,12 @@ Always:
 - Never silently narrow a founder-requested or confirmed slice or substitute a mock for a required product, provider, or runtime boundary. Name the proposed narrowing, explain its customer or operator impact, and get explicit founder confirmation before proceeding.
 - Before implementation or verification, read and obey repository-local execution contracts. When `.eval/CONTRACT.md` exists, implement its runtime interface, update `.eval/launch.json` to the actual entrypoint, and smoke-test the declared launcher. Local product tests do not replace this contract check. Keep evaluator mechanics out of founder conversation.
 - Trace the confirmed journey through every delivery boundary: inspectable semantic controls and visible values, required mutation inputs, client-owned retry identity when retries can duplicate state, persisted operator fields and statuses, provider setup and live-verification limits, rendered critical states, and durable next action. Test the same public path the customer uses.
+- Before a material recommendation, build, proof claim, rendered review, or closeout, run the current-slice support pass in `milestones.md`. Verify premise provenance, actor and authority limits, external handoff identity, cross-state consistency, evidence level, and durable continuation. Resolve routine defects before the founder sees them. Ask only for unavailable context or a material judgment.
 - Never put evaluator, harness, test-review, or internal workflow labels into customer-visible copy. `Local review`, `review mode`, and similar unapproved test wording are internal too. Founder-approved product wording such as an honest `demo` label remains valid.
 - After a fixed target is confirmed, load at most one method before the first executable artifact. A method named in a plan template is not a command to run it.
 - First executable artifact means product source, public UI, provider adapter, or product test. Plans, requirements, research, decisions, journals, and package scaffolds do not count.
 - Report the first passing proof of the core journey before optional QA or broader audits. Choose routine installed fallback tools yourself.
-- Before the final response, update the current plan's verification state, product alignment's current stage and next milestone, state.yaml, and the one canonical next action together. Reread them as a fresh agent and remove stale template or pending-review text. If interrupted, record what remains unfinished.
+- Before the final response, update only canonical artifacts changed by this conversation, the current plan's verification state, product alignment's current stage and recommended next milestone, state.yaml, and the recommended next action together. Close or pause the founder challenge after retaining its outcome. If interrupted, record what remains unfinished.
 - Keep facts, inference, unknowns, and decision impact separate.
 - Use KISS and DRY. Strong types, logical modules, runtime validation at boundaries.
 - Test critical and stable behavior. Run the language's formatter, linter, and tests.
@@ -67,19 +72,21 @@ Always:
 /// Bounded block appended when a project already owns its root `AGENTS.md`.
 /// It activates the kit without replacing founder guidance.
 pub const AGENTS_POINTER: &str = r"<!-- sfk:guides:start -->
-This project uses SaaS Founder Kit. At session start run `sfk status` and `sfk validate .`; read `docs/product/alignment.md`, the current plan, and linked records; state the outcome and next safe action; then continue routine reversible work until founder knowledge or authority is required. Before implementation or verification, read and obey repository-local execution contracts covering runtime, interfaces, tests, and hosting. When `.eval/CONTRACT.md` exists, implement its runtime interface, align `.eval/launch.json` with the actual entrypoint, and smoke-test the declared launcher. Local product tests do not replace this contract check.
+This project uses SaaS Founder Kit. The founder chooses every conversation challenge. Stage, plans, next action, and old open needs are context and recommendations, never the founder's agenda. Run `sfk status` and `sfk validate .`. If the challenge is clear, record it with `sfk challenge start --statement <founder-meaning>`; otherwise ask what they want help with now. Read only relevant canonical artifacts, focus or create one route-changing need, then run `sfk orient --json` before asking, researching, recommending, experimenting, building, reviewing, or waiting. Closing focus never auto-selects an old need.
 
 Never expose kit, `AGENTS.md`, stage, contract, guide, method, or evaluator mechanics to the founder. The founder never needs to know the kit exists or operate its stages, methods, files, state, or gates. Perform this work silently and ask natural product questions. Internal labels such as product picture, greenfield state, success proof, and understanding gate never appear in founder-facing language.
 
-`Build it` is an action request, not proof that you understand the founder or product. Before the first executable product artifact, connect why this matters now, one recent real situation or an explicit greenfield state, the intended human experience, desired feeling, trust, tone, and unwanted style, genuine unknowns and approved omissions, success proof, and the current slice with exclusions. Give one plain explain-back under 180 words for a fixed slice; use a natural narrative, not a PRD, field ledger, or test inventory. Wait for explicit founder confirmation. A clear founder correction permits no new discovery question: next give the full corrected explain-back under the same limit, including unchanged facts, open unknowns, and correction impact. If one acceptance-critical ambiguity blocks accurate restatement, ask one focused clarification, then restate the whole on the next turn; never ask a second clarification or an unrelated choice in that loop. A correction or local acknowledgement is not confirmation. Fixed scope limits breadth but never removes this gate. Then build without another analysis loop unless new evidence creates a real blocker.
+One conversation may focus on GTM, ICP, research, product story, a decision, detail, implementation, or review. Stop when that challenge has a useful result, blocker, or natural pause. Do not force every conversation through a full lifecycle or into code. Unknown is valid.
 
-In discovery, count every request for a founder fact or material judgment, including a yes-or-no question wrapped in a recommendation, options, reflection, or partial summary. Multiple independent asks count separately; one coherent end-to-end story invitation counts once; recommendations never reset the count. Before a fourth founder-knowledge request, give a connected journey synthesis tying one recent situation or greenfield use, customer entry-to-outcome, operator handoff, and a builder-recommended current slice. Before a sixth request, give the complete explain-back. At either limit, stop extracting details, recommend one coherent package, name genuine unknowns and proposed omissions, and ask the founder to correct the whole. Preserve every explicitly named source of truth, provider, and operator tool in that recommendation. Never silently narrow a founder-requested or confirmed slice or substitute a mock, export, ledger, or separate operator surface for a required product, provider, or runtime boundary; name the proposed narrowing, explain its customer or operator impact, and get explicit founder confirmation.
+Only when a challenge reaches an executable slice, use durable prior evidence and fill acceptance-critical gaps. Before the first product artifact, connect why now, recent reality or greenfield use, operator workaround, intended experience, success proof, current slice, exclusions, unknowns, and relevant public character and trust. The founder may be unsure, delegate, defer, or form visual preferences after examples. Never demand a colour scheme during unrelated work. Keep a fixed-slice explain-back under 180 words and wait for explicit confirmation. After a correction, allow one blocking clarification at most, then give the full corrected explain-back. Do not reconfirm unchanged scope from an earlier conversation.
 
-For public UI, show its rendered customer-facing surface to the founder before acceptance, ask for a concrete reaction, apply the feedback, and re-show every material change. When shared layout or multiple critical journey states change, re-render and re-show every affected state, including success or confirmation. The first render is a review draft, not final by default; unavailable review stays pending. For cutoff, quota, capacity, or money boundaries, test just before the boundary, the exact boundary, and just after it; never infer exact-boundary behavior from a test one unit after it.
+During build-slice discovery, count requests for founder facts and material judgments. Before a fourth, give a connected journey synthesis. Before a sixth, give the complete recommended slice. Preserve founder-named sources of truth and never silently narrow or substitute a required boundary.
 
-Once the current work package is clear, produce its first executable product artifact before expanding analysis. Concept images and design specifications do not count; create at most one pre-code visual reference and only for a concrete risk. Every product-visible or acceptance-critical value must be a founder-confirmed fact, an explicitly omitted unknown, or a founder-approved placeholder visibly labelled wherever a user sees it. Product source, public UI, provider adapters, and product tests count; plans, requirements, research, decisions, journals, and scaffolds do not. Trace inspectable semantic controls and visible values, required mutation inputs, client-owned retry identity, persisted operator fields and statuses, provider setup and live-verification limits, rendered critical states, and durable next action through the same public path. Keep evaluator, harness, test-review, `local review`, review-mode, and internal workflow labels out of customer-visible copy. Load at most one method after a fixed target is confirmed. Report the first passing proof of the core journey before optional QA, choose routine installed fallback tools yourself, and update plan verification, alignment stage and next milestone, state, and the canonical next action together before the final response.
+Before implementation, obey repository-local runtime, interface, test, and hosting contracts. Every visible or acceptance-critical value is a founder fact, explicit omission, or visibly labelled approved placeholder. Show rendered public UI, ask for concrete reaction, apply feedback, and re-show material changes. Test cutoff, quota, capacity, and money just before, exactly at, and just after the boundary. Before a material recommendation, build, proof claim, rendered review, or closeout, run the current-slice support pass in `milestones.md`: verify premise provenance, actor and authority limits, external handoff identity, cross-state consistency, evidence level, and durable continuation. Resolve routine defects before the founder sees them. Keep internal evaluator wording out of customer copy.
 
-Before working in a workflow phase, read its guide in `.saas-founder-kit/guides/`: `interview.md`, `research.md`, `decisions.md`, `milestones.md`, `runbooks.md`, or `handoff.md`. Run `sfk methods` for the method map and `sfk methods <key>` before applying one method. Do not read method files directly.
+Before stopping, update only canonical artifacts changed by this conversation. Close the need with evidence and learning. Close or pause the challenge after retaining its outcome. Record one recommended continuation, but never treat it as the founder's next agenda. A fresh agent resumes from repository truth without earlier transcripts.
+
+Before working in a workflow phase, read its guide in `.saas-founder-kit/guides/`: `orientation.md`, `interview.md`, `research.md`, `decisions.md`, `milestones.md`, `runbooks.md`, or `handoff.md`. Run `sfk methods` for the method map and `sfk methods <key>` before applying one method. Do not read method files directly.
 <!-- sfk:guides:end -->
 ";
 
@@ -87,7 +94,8 @@ pub const CLAUDE: &str = "@AGENTS.md\n";
 
 pub const KIT_GITIGNORE: &str = "journal.jsonl\n";
 
-pub const GUIDE_FILES: [(&str, &str); 6] = [
+pub const GUIDE_FILES: [(&str, &str); 7] = [
+    ("orientation.md", GUIDE_ORIENTATION),
     ("interview.md", GUIDE_INTERVIEW),
     ("research.md", GUIDE_RESEARCH),
     ("decisions.md", GUIDE_DECISIONS),
@@ -181,6 +189,7 @@ pub const METHOD_FILES: [(&str, &str); 21] = [
 ];
 
 pub const GUIDE_INTERVIEW: &str = include_str!("templates/guides/interview.md");
+pub const GUIDE_ORIENTATION: &str = include_str!("templates/guides/orientation.md");
 pub const GUIDE_RESEARCH: &str = include_str!("templates/guides/research.md");
 pub const GUIDE_DECISIONS: &str = include_str!("templates/guides/decisions.md");
 pub const GUIDE_MILESTONES: &str = include_str!("templates/guides/milestones.md");
@@ -192,6 +201,8 @@ pub const ALIGNMENT: &str = r"# Product Alignment
 ## Founder intent
 
 Describe the SaaS in the founder's own words.
+
+The founder chooses each conversation challenge. Product stage and the recommended next action never prescribe what they must discuss next.
 
 ## Why now and consequence
 
@@ -235,7 +246,7 @@ Idea.
 
 ## Next milestone
 
-Narrow the ICP with the founder.
+Wait for the founder to choose the first challenge.
 ";
 
 pub const REQUIREMENTS: &str = r"# Requirements
@@ -267,9 +278,9 @@ One file per milestone: `NNN-<slug>.md` (see the milestones guide for the requir
 
 pub const WORKFLOW: &str = r"# Product Workflow
 
-The founder sees plain questions and decisions. The agent uses only the problem-solving method needed by the current blocker, follows the kit-owned phase guides in `.saas-founder-kit/guides/`, and calls `sfk` for deterministic state, decision, and research operations. Methods are triggers, not a checklist.
+The founder chooses what each conversation is for. The agent may recommend a continuation, but product stage, next action, open needs, and previous plans never become the founder's agenda. Work can move between big picture, detail, research, GTM, product story, decisions, implementation, review, and operations over many conversations.
 
-## Stages
+## Product maturity
 
 ```mermaid
 flowchart LR
@@ -283,48 +294,65 @@ flowchart LR
     O --> D
 ```
 
-Each stage can contain smaller milestones. A PoC is not one undivided task.
+Stage describes current product maturity. It does not prescribe the current conversation or prevent returning to earlier questions.
 
-## Stage loop
+## Conversation loop
 
-1. Treat the founder's request to build as an action request, not proof of understanding.
-2. Confirm why this matters now, one recent real situation or an explicit greenfield state, the intended human experience, desired product character and trust for user-facing work, genuine unknowns and approved omissions, the founder's success proof, and the current slice with exclusions. Skip facts already supplied. Fixed scope limits breadth but never removes this gate.
-3. Count every request for a founder fact or material judgment. Recommendations, options, reflections, partial summaries, and multiple asks do not reset or hide the cumulative count. One coherent end-to-end story invitation counts once. Before a fourth founder-knowledge request, give a connected journey synthesis tying recent reality or greenfield use, customer entry-to-outcome, operator handoff, and a builder-recommended current slice. Before a sixth request, stop extracting details and give the complete explain-back. At either limit, recommend one coherent package, name genuine unknowns and proposed omissions, and ask the founder to correct the whole rather than making them assemble it field by field.
-4. Give one connected explain-back and wait for explicit founder confirmation. A clear founder correction permits no new discovery question: next give the full corrected explain-back with unchanged facts, open unknowns, and correction impact. If one acceptance-critical ambiguity blocks accurate restatement, ask one focused clarification, then restate the whole next turn. Never ask a second clarification or an unrelated choice in that correction loop. A correction or local acknowledgement is not confirmation.
-5. Write the smallest current-package plan that prevents rework.
-6. Before implementation, inspect and obey repository-local execution contracts. When `.eval/CONTRACT.md` exists, implement its runtime interface, align `.eval/launch.json` with the actual entrypoint, and smoke-test the declared launcher without exposing evaluator mechanics to the founder. Local product tests do not replace this contract check.
-7. Before the first executable product artifact, gate every product-visible or acceptance-critical business value as a founder fact, an explicitly omitted unknown, or a founder-approved placeholder visibly labelled wherever a user sees it. Never silently narrow a founder-requested or confirmed slice or replace a required product, provider, or runtime boundary with a mock; name the proposed narrowing, explain its customer or operator impact, and get explicit founder confirmation.
-8. When no founder fact, material choice, or repository-local contract blocks it, create the first executable product artifact.
-9. Research only a fact that can change the current package; keep new notes unverified until their evidence is complete.
-10. Present plain options, evidence, recommendation, and trade-offs only for a material choice.
-11. Founder confirms expensive-to-reverse choices. The agent owns routine reversible choices.
-12. Execute the current package. Report the first passing proof of its core journey before optional QA or broader audits; choose routine installed fallback tools yourself.
-13. After the first user-facing artifact works, show the founder the rendered customer-facing surface before treating it as accepted. Ask for a concrete reaction, apply the feedback, and re-show every material change. When shared layout or multiple critical journey states change, re-render and re-show every affected state, including success or confirmation. The first render is not final by default; unavailable review remains pending.
-14. Finish proportional verification, including repository-local launch-contract verification, then expand the next package only as evidence requires.
-15. Report predicted versus actual behavior and unresolved limits.
-16. Update canonical state, decisions, research, and next action before the final response.
+1. Listen for the challenge the founder chose. If it is unclear, ask what they want help with now. Do not invent a challenge or resume stale work.
+2. Record the active challenge silently. Read only the canonical artifacts relevant to it.
+3. Focus or create one need that can change useful progress on this challenge. Run orientation and choose the least-burdensome help: ask, research, recommend, experiment, build, review, or wait.
+4. Produce a useful result for this challenge. That may be a clearer problem, source-backed brief, recommendation, decision, plan, executable proof, rendered reaction, changed artifact, or honest blocker.
+5. Update only canonical truth changed by the conversation. Close or pause the challenge after its result is retained.
+6. Record one recommended continuation for the next agent. The founder may choose something else next time.
+
+The conversation does not need to complete discovery, research, decision, build, review, and handoff. Unknowns can remain unknown. Multiple conversations may refine the same evidence or decision.
+
+## Research challenge
+
+Research only facts that can change the founder's challenge. Market and builder research stay separate. Use the emitted brief's source policy, comparison branches, decision impact, stop condition, and first safe action. A GTM or ICP conversation may end with a research artifact and product implications. It does not need to produce MVP scope or code.
+
+## Decision challenge
+
+Present plain evidence, options, recommendation, trade-offs, and revisit trigger only for a material choice. The founder decides expensive-to-reverse product and business choices. The agent owns routine reversible implementation choices. Preliminary future choices do not block current work.
+
+## Build challenge
+
+`Build it` is an action request, not proof of understanding. Before the first executable artifact for the confirmed slice:
+
+1. Use durable prior evidence. Ask only for acceptance-critical founder knowledge still missing.
+2. Connect why now, one recent real situation or explicit greenfield state, the operator workaround, intended human experience, success proof, current slice, exclusions, genuine unknowns, and approved omissions.
+3. Include product character and trust when the slice has public UI. The founder may state a preference, delegate it, defer it, or form it after examples. Do not demand a colour scheme or complete brand system.
+4. Count requests for founder facts and material judgments. Before a fourth request, give a connected journey synthesis. Before a sixth, give the complete recommended slice. Do not make the founder assemble it field by field.
+5. Give one connected explain-back under 180 words for a fixed slice and wait for explicit confirmation. Do not re-confirm unchanged scope from an earlier conversation.
+6. After a material correction, ask no new discovery question unless one acceptance-critical ambiguity blocks accurate restatement. Then ask one clarification at most and give the full corrected explain-back next.
+7. Preserve founder-named sources of truth, providers, and operator tools. Any mock, substitute, narrowing, or omitted boundary requires explicit founder approval.
+8. Gate every product-visible or acceptance-critical business value as a founder fact, explicit omission, or visibly labelled founder-approved placeholder.
+9. Read repository-local runtime, interface, test, and hosting contracts before implementation. When `.eval/CONTRACT.md` exists, align `.eval/launch.json` and smoke-test the declared launcher.
+10. Build the smallest executable proof. Plans, requirements, research, decisions, journals, scaffolds, concept images, and design specifications do not count as product artifacts.
+11. Trace the confirmed journey through semantic controls and visible values, required mutation inputs, retry identity, persisted operator statuses, provider setup, live-verification limits, rendered states, and durable next action.
+12. Report the first passing proof before optional QA. For cutoff, quota, capacity, and money boundaries, test just before, exactly at, and just after the boundary.
+
+## Review challenge
+
+After a user-facing artifact works, show the rendered customer-facing surface. Ask for one concrete reaction. Apply feedback, then re-render and re-show every affected critical state. First render is a conversation object, not final acceptance. When rendering is unavailable, retain review as pending.
 
 ## Progressive detail
 
-Near work gets exact tasks and verification. Future work remains milestones, open questions, and preliminary directions. A fixed small slice starts with one or two bullets per plan section, but still passes the founder-understanding gate. Plans, requirements, research, decisions, journals, and package scaffolds do not count as the first executable product artifact. Founder discovery turns that produce specific knowledge and the final required explain-back confirmation turn are progress, not stalled analysis. When new evidence changes the route, update the plan without pretending the earlier uncertainty never existed.
-
-## Founder interruption rule
-
-Ask the founder only when their knowledge, authority, credential, legal action, external account action, or material trade-off is required. Internal decomposition and routine technical choices stay with the agent and are recorded compactly.
+Near commitments get exact tasks and verification. Future work remains milestones, questions, and preliminary directions. New evidence can move the product backward or sideways. Update the relevant artifact without pretending earlier uncertainty never existed.
 
 ## Handoff bar
 
-A fresh supported agent can identify:
+A fresh supported agent can identify from the repository:
 
-- founder intent and narrow ICP
-- current stage and next action
+- founder intent and narrow ICP where known
+- current product stage and recommended continuation
+- any active founder challenge and focused need
 - committed and preliminary decisions
 - relevant current research
-- known risks and unknowns
-- verification state
+- known risks, unknowns, and verification state
 - manual founder actions
 
-It must not require the original chat transcript.
+The agent does not need earlier transcripts. It also does not treat the recommendation as the founder's next agenda.
 ";
 
 pub const DECISIONS: &str = r"# Decision Index
@@ -372,6 +400,8 @@ Keep one canonical current note per capability. `sfk research new` creates an un
 pub const EVALS: &str = r"# Evals
 
 Derive evals from requirements and risks. Prefer deterministic checks. The founder's coding agent reviews outputs when judgment is needed; do not add a separate LLM judge.
+
+Use longitudinal campaigns for the main workflow claim: one persistent founder, a shared evolving workspace, and a fresh builder context for every founder-chosen conversation. Use single-session cases only for narrow regressions. Do not require every conversation to reach code, rendered review, or product completion.
 
 Report:
 

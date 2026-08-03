@@ -57,13 +57,10 @@ fn assert_question_budget_contract(
     milestones: &str,
     workflow: &str,
 ) {
-    assert!(guidance.contains("Recommendations never reset this count"));
-    assert!(guidance.contains("Before a fourth founder-knowledge request"));
+    assert!(guidance.contains("During build-slice discovery"));
+    assert!(guidance.contains("Before a fourth"));
     assert!(guidance.contains("Before a sixth"));
-    assert!(guidance.contains("Multiple independent asks in one message count separately"));
-    assert!(guidance.contains("one field, feature, or policy recommendation does not qualify"));
-    assert!(guidance.contains("A clear founder correction permits no new discovery question"));
-    assert!(guidance.contains("Never ask a second clarification or an unrelated choice"));
+    assert!(guidance.contains("Do not make the founder assemble it field by field"));
 
     assert!(interview.contains("Recommendations never reset this count"));
     assert!(interview.contains("Before a fourth founder-knowledge request"));
@@ -81,10 +78,10 @@ fn assert_question_budget_contract(
     assert!(milestones.contains("Recommendations never reset the count"));
     assert!(milestones.contains("A clear material correction permits no new discovery question"));
 
-    assert!(workflow.contains("Before a fourth founder-knowledge request"));
-    assert!(workflow.contains("Before a sixth request"));
-    assert!(workflow.contains("builder-recommended current slice"));
-    assert!(workflow.contains("A clear founder correction permits no new discovery question"));
+    assert!(workflow.contains("Before a fourth request"));
+    assert!(workflow.contains("Before a sixth"));
+    assert!(workflow.contains("complete recommended slice"));
+    assert!(workflow.contains("ask no new discovery question"));
 }
 
 fn assert_delivery_fidelity_templates(
@@ -99,6 +96,8 @@ fn assert_delivery_fidelity_templates(
     assert!(guidance.contains("client-owned retry identity"));
     assert!(guidance.contains("persisted operator fields and statuses"));
     assert!(guidance.contains("provider setup and live-verification limits"));
+    assert!(guidance.contains("run the current-slice support pass"));
+    assert!(guidance.contains("external handoff identity"));
     assert!(guidance.contains("evaluator, harness, test-review"));
     assert!(guidance.contains("`Local review`, `review mode`"));
 
@@ -109,8 +108,14 @@ fn assert_delivery_fidelity_templates(
     assert!(milestones.contains("## Delivery fidelity"));
     assert!(milestones.contains("client owns a stable request identity"));
     assert!(milestones.contains("exact deferred founder setup or deployment steps"));
-    assert!(milestones.contains("update the plan's verification state"));
+    assert!(milestones.contains("plan's verification state"));
     assert!(milestones.contains("`Local review`, `review mode`"));
+    assert!(milestones.contains("## Builder support pass"));
+    assert!(
+        milestones.contains("A designed scenario or unknown history never becomes a past event")
+    );
+    assert!(milestones.contains("A provider capability existing is not proof"));
+    assert!(milestones.contains("Do not make the founder audit work"));
 
     let runbooks = fs::read_to_string(project.join(".saas-founder-kit/guides/runbooks.md"))
         .expect("read runbooks guide");
@@ -125,32 +130,31 @@ fn assert_delivery_fidelity_templates(
         .expect("read handoff guide");
     assert!(handoff.contains("Update routing truth as one closeout"));
     assert!(handoff.contains("Clear pending founder review only after explicit acceptance"));
-    assert!(handoff.contains("a rejection or change request stays pending"));
-    assert!(
-        handoff.contains("Do stage, next milestone, verification state, and next action agree")
-    );
+    assert!(handoff.contains("Close the focused need with evidence and actual learning"));
+    assert!(handoff.contains("Close the founder challenge after its result is retained"));
+    assert!(handoff.contains("Remove stale session numbers, completed work"));
+    assert!(handoff.contains(
+        "Do stage, recommended milestone, verification state, and recommended next action agree"
+    ));
 }
 
 fn assert_founder_understanding_templates(project: &std::path::Path) {
     let guidance = fs::read_to_string(project.join("AGENTS.md")).expect("read guidance");
     assert!(guidance.contains("`Build it` is an action request, not proof"));
-    assert!(guidance.contains("one recent real situation or an explicit greenfield state"));
-    assert!(guidance.contains("give one connected explain-back"));
-    assert!(guidance.contains("Wait for explicit founder confirmation"));
+    assert!(guidance.contains("one recent situation or explicit greenfield state"));
+    assert!(guidance.contains("Give one connected explain-back"));
+    assert!(guidance.contains("wait for explicit confirmation"));
     assert!(guidance.contains("full corrected explain-back"));
-    assert!(guidance.contains("A correction or local acknowledgement is not confirmation"));
-    assert!(guidance.contains("Fixed scope limits interview breadth; it never removes this gate"));
-    assert!(guidance.contains("one founder-specific detail with its product implication"));
-    assert!(
-        guidance.contains("Founder discovery turns that produce founder knowledge are progress")
-    );
-    assert!(guidance.contains("For public UI, learn how it should feel"));
+    assert!(guidance.contains("Do not reconfirm unchanged scope from an earlier conversation"));
+    assert!(guidance.contains("The founder chooses each conversation challenge"));
+    assert!(guidance.contains("Closing the need clears focus and never auto-selects an old need"));
+    assert!(guidance.contains("Never demand a colour scheme during GTM"));
     assert!(guidance.contains("never needs to know the kit exists"));
     assert!(guidance.contains("operate its stages, methods, files, state, or gates"));
     assert!(guidance.contains("Perform this work silently and ask natural product questions"));
     assert!(guidance.contains("never appear in founder-facing language"));
     assert!(guidance.contains("show the founder its rendered customer-facing surface"));
-    assert!(guidance.contains("Ask for a concrete reaction, apply the feedback"));
+    assert!(guidance.contains("Ask for a concrete reaction"));
     assert!(guidance.contains("re-show every material change"));
     assert!(guidance.contains("every affected state, including success or confirmation"));
     assert!(guidance.contains("first render is a review draft, not final by default"));
@@ -211,15 +215,13 @@ fn assert_founder_understanding_templates(project: &std::path::Path) {
     assert_delivery_fidelity_templates(project, &guidance, &interview, &milestones);
 
     let workflow = fs::read_to_string(project.join("docs/product/workflow.md")).expect("workflow");
-    assert!(workflow.contains("show the founder the rendered customer-facing surface"));
-    assert!(workflow.contains("The first render is not final by default"));
-    assert!(workflow.contains("unavailable review remains pending"));
-    assert!(workflow.contains("A correction or local acknowledgement is not confirmation"));
-    assert!(workflow.contains("repository-local execution contracts"));
-    assert!(workflow.contains("implement its runtime interface"));
-    assert!(workflow.contains("align `.eval/launch.json` with the actual entrypoint"));
+    assert!(workflow.contains("show the rendered customer-facing surface"));
+    assert!(workflow.contains("First render is a conversation object"));
+    assert!(workflow.contains("retain review as pending"));
+    assert!(workflow.contains("Do not re-confirm unchanged scope"));
+    assert!(workflow.contains("repository-local runtime"));
+    assert!(workflow.contains("align `.eval/launch.json`"));
     assert!(workflow.contains("smoke-test the declared launcher"));
-    assert!(workflow.contains("Local product tests do not replace this contract check"));
     assert_question_budget_contract(&guidance, &interview, &milestones, &workflow);
 
     let alignment =
@@ -237,7 +239,22 @@ fn assert_founder_understanding_templates(project: &std::path::Path) {
 
 fn assert_initialized_project_files(project: &std::path::Path) {
     assert!(project.join(".saas-founder-kit/state.yaml").is_file());
+    let state =
+        fs::read_to_string(project.join(".saas-founder-kit/state.yaml")).expect("read state");
+    assert!(state.contains("template_version: 20"));
+    assert!(project.join(".saas-founder-kit/inquiry.yaml").is_file());
+    let inquiry =
+        fs::read_to_string(project.join(".saas-founder-kit/inquiry.yaml")).expect("read inquiry");
+    assert!(inquiry.contains("next_id: 1"));
+    assert!(inquiry.contains("needs: []"));
+    assert!(!inquiry.contains("active_need:"));
+    assert!(!inquiry.contains("ICP"));
     assert!(project.join(".saas-founder-kit/.gitignore").is_file());
+    assert!(
+        project
+            .join(".saas-founder-kit/guides/orientation.md")
+            .is_file()
+    );
     assert!(
         project
             .join(".saas-founder-kit/guides/interview.md")
@@ -251,6 +268,122 @@ fn assert_initialized_project_files(project: &std::path::Path) {
     assert!(project.join("AGENTS.md").is_file());
     assert!(project.join("CLAUDE.md").is_file());
     assert!(project.join("docs/research").is_dir());
+}
+
+fn assert_orientation_templates(project: &std::path::Path, guidance: &str) {
+    assert!(guidance.contains("`sfk orient --json`"));
+    assert!(guidance.contains("Keep one explicitly focused knowledge need"));
+    assert!(guidance.contains("founder chooses each conversation challenge"));
+    assert!(guidance.contains("Own workflow continuity."));
+    let orientation = fs::read_to_string(project.join(".saas-founder-kit/guides/orientation.md"))
+        .expect("read orientation guide");
+    assert!(orientation.contains("the founder chooses the conversation challenge"));
+    assert!(orientation.contains("sfk challenge start --statement"));
+    assert!(orientation.contains("## Research support"));
+    assert!(orientation.contains("The lead agent remains the writer"));
+    assert!(orientation.contains("evidence and actual learning"));
+    let workflow = fs::read_to_string(project.join("docs/product/workflow.md"))
+        .expect("read generated workflow");
+    assert!(workflow.contains("Use the emitted brief's source policy"));
+    assert!(workflow.contains("Close or pause the challenge"));
+}
+
+fn assert_last_orientation_recorded(project: &std::path::Path) {
+    let status = cargo_bin_cmd!("sfk")
+        .args(["status", project.to_str().expect("UTF-8 path"), "--json"])
+        .assert()
+        .success()
+        .get_output()
+        .stdout
+        .clone();
+    let status: serde_json::Value = serde_json::from_slice(&status).expect("status JSON");
+    assert!(status["last_oriented_at"].is_string());
+}
+
+fn assert_builder_research_orientation(path: &str) {
+    cargo_bin_cmd!("sfk")
+        .args(["orient", path, "--json"])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("\"mode\": \"research\""))
+        .stdout(predicate::str::contains("\"research_lane\": \"builder\""))
+        .stdout(predicate::str::contains("\"research_brief\": {"))
+        .stdout(predicate::str::contains(
+            "\"question\": \"Which provider supports India accounts?\"",
+        ))
+        .stdout(predicate::str::contains(
+            "Use current official provider documentation for capability claims",
+        ))
+        .stdout(predicate::str::contains("\"simplest compatible option\""))
+        .stdout(predicate::str::contains(
+            "Refresh and verify docs/research/provider-eligibility.md before using it",
+        ))
+        .stdout(predicate::str::contains(
+            "\"stale_evidence\": [\n    \"provider-eligibility\"",
+        ));
+}
+
+fn assert_generated_contracts(project: &std::path::Path) {
+    let guidance = fs::read_to_string(project.join("AGENTS.md")).expect("read guidance");
+    assert!(guidance.contains("At the start of every conversation"));
+    assert!(guidance.contains("sfk challenge start --statement"));
+    assert!(guidance.contains("Never auto-resume stale work"));
+    assert_orientation_templates(project, &guidance);
+    assert!(guidance.contains("Own delivery momentum."));
+    assert!(guidance.contains("load at most one method"));
+    assert!(guidance.contains("First executable artifact means product source"));
+    assert!(guidance.contains("founder-approved placeholder visibly labelled"));
+    assert!(guidance.contains("Choose routine installed fallback tools yourself"));
+    assert!(guidance.contains("current plan's verification state"));
+    assert!(guidance.contains("repository-local execution contracts"));
+    assert!(guidance.contains("`.eval/CONTRACT.md`"));
+    assert!(guidance.contains("`.eval/launch.json`"));
+    assert!(
+        guidance
+            .contains("Never expose kit, `AGENTS.md`, stage, contract, guide, or method mechanics")
+    );
+    assert!(
+        guidance.contains("test just before the boundary, the exact boundary, and just after it")
+    );
+    assert!(guidance.contains("Never infer exact-boundary behavior"));
+
+    let interview = fs::read_to_string(project.join(".saas-founder-kit/guides/interview.md"))
+        .expect("read interview guide");
+    assert!(interview.contains("Do not hide a questionnaire inside one message."));
+    assert!(interview.contains("Do not promise that this is the last question"));
+    assert!(interview.contains("Do not ask them to confirm the same unchanged target again"));
+    assert!(interview.contains("Before a fourth founder-knowledge request"));
+    assert!(interview.contains("Before a sixth"));
+    assert!(interview.contains("Recommendations never reset this count"));
+    assert!(interview.contains("A clear founder correction permits no new discovery question"));
+    assert!(interview.contains("A correction or local acknowledgement is not confirmation"));
+    assert!(interview.contains("Before the first executable product artifact"));
+    assert!(interview.contains("For a fixed, small, reversible slice"));
+    assert!(interview.contains("visibly labelled wherever a user sees it"));
+    assert!(!interview.contains("run `sfk methods` once per session"));
+
+    let milestones = fs::read_to_string(project.join(".saas-founder-kit/guides/milestones.md"))
+        .expect("read milestones guide");
+    assert!(milestones.contains("Methods reduce uncertainty."));
+    assert!(milestones.contains("one or two bullets"));
+    assert!(milestones.contains("Plans, requirements, research, decisions, journals"));
+    assert!(milestones.contains("first executable proof of the core journey passes"));
+    assert!(milestones.contains("Choose routine installed fallback tools yourself"));
+    assert!(milestones.contains("recommended next action"));
+    assert!(!milestones.contains("`polya` wraps each package"));
+
+    let research_index =
+        fs::read_to_string(project.join("docs/research/README.md")).expect("research index");
+    assert!(research_index.contains("creates an unverified scaffold"));
+    assert!(research_index.contains("checked on the verification date"));
+    let workflow = fs::read_to_string(project.join("docs/product/workflow.md")).expect("workflow");
+    assert!(workflow.contains("The founder chooses what each conversation is for"));
+    assert!(workflow.contains("## Conversation loop"));
+    assert!(workflow.contains("action request, not proof of understanding"));
+    assert!(workflow.contains("Give one connected explain-back under 180 words"));
+    assert!(workflow.contains("Build the smallest executable proof"));
+    assert!(workflow.contains("does not need to complete discovery"));
+    assert_founder_understanding_templates(project);
 }
 
 #[test]
@@ -289,71 +422,7 @@ fn init_status_and_validate_form_a_complete_flow() {
 
     assert_initialized_project_files(&project);
 
-    let state =
-        fs::read_to_string(project.join(".saas-founder-kit/state.yaml")).expect("read state");
-    assert!(state.contains("template_version: 16"));
-    let guidance = fs::read_to_string(project.join("AGENTS.md")).expect("read guidance");
-    assert!(guidance.contains("At every session start:"));
-    assert!(guidance.contains("Own workflow continuity."));
-    assert!(guidance.contains("Own delivery momentum."));
-    assert!(guidance.contains("load at most one method"));
-    assert!(guidance.contains("First executable artifact means product source"));
-    assert!(guidance.contains("founder-approved placeholder visibly labelled"));
-    assert!(guidance.contains("Choose routine installed fallback tools yourself"));
-    assert!(guidance.contains("update the current plan's verification state"));
-    assert!(guidance.contains("repository-local execution contracts"));
-    assert!(guidance.contains("`.eval/CONTRACT.md`"));
-    assert!(guidance.contains("`.eval/launch.json`"));
-    assert!(
-        guidance
-            .contains("Never expose kit, `AGENTS.md`, stage, contract, guide, or method mechanics")
-    );
-    assert!(
-        guidance.contains("test just before the boundary, the exact boundary, and just after it")
-    );
-    assert!(guidance.contains("Never infer exact-boundary behavior"));
-    let interview = fs::read_to_string(project.join(".saas-founder-kit/guides/interview.md"))
-        .expect("read interview guide");
-    assert!(interview.contains("Do not hide a questionnaire inside one message."));
-    assert!(interview.contains("Do not promise that this is the last question"));
-    assert!(interview.contains("Do not ask them to confirm the same unchanged target again"));
-    assert!(interview.contains("Before a fourth founder-knowledge request"));
-    assert!(interview.contains("Before a sixth"));
-    assert!(interview.contains("Recommendations never reset this count"));
-    assert!(interview.contains("A clear founder correction permits no new discovery question"));
-    assert!(interview.contains("A correction or local acknowledgement is not confirmation"));
-    assert!(interview.contains("Before the first executable product artifact"));
-    assert!(interview.contains("For a fixed, small, reversible slice"));
-    assert!(interview.contains("visibly labelled wherever a user sees it"));
-    assert!(!interview.contains("run `sfk methods` once per session"));
-    let milestones = fs::read_to_string(project.join(".saas-founder-kit/guides/milestones.md"))
-        .expect("read milestones guide");
-    assert!(milestones.contains("Methods reduce uncertainty."));
-    assert!(milestones.contains("one or two bullets"));
-    assert!(milestones.contains("Plans, requirements, research, decisions, journals"));
-    assert!(milestones.contains("first executable proof of the core journey passes"));
-    assert!(milestones.contains("Choose routine installed fallback tools yourself"));
-    assert!(milestones.contains("canonical next action"));
-    assert!(
-        milestones
-            .contains("never expose kit, `AGENTS.md`, stage, contract, guide, or method mechanics")
-    );
-    assert!(
-        milestones.contains("test just before the boundary, the exact boundary, and just after it")
-    );
-    assert!(milestones.contains("Never infer exact-boundary behavior"));
-    assert!(!milestones.contains("`polya` wraps each package"));
-    let research_index =
-        fs::read_to_string(project.join("docs/research/README.md")).expect("research index");
-    assert!(research_index.contains("creates an unverified scaffold"));
-    assert!(research_index.contains("checked on the verification date"));
-    let workflow = fs::read_to_string(project.join("docs/product/workflow.md")).expect("workflow");
-    assert!(workflow.contains("Methods are triggers, not a checklist."));
-    assert!(workflow.contains("action request, not proof of understanding"));
-    assert!(workflow.contains("Give one connected explain-back and wait"));
-    assert!(workflow.contains("create the first executable product artifact"));
-    assert!(!workflow.contains("Research the market and unresolved claims"));
-    assert_founder_understanding_templates(&project);
+    assert_generated_contracts(&project);
 
     cargo_bin_cmd!("sfk")
         .args(["status", project.to_str().expect("UTF-8 path")])
@@ -361,14 +430,544 @@ fn init_status_and_validate_form_a_complete_flow() {
         .success()
         .stdout(predicate::str::contains("Stage: idea"))
         .stdout(predicate::str::contains(
-            "Next: Narrow the ICP with the founder",
-        ));
+            "Next: Wait for the founder to choose the first challenge",
+        ))
+        .stdout(predicate::str::contains("Challenge: none"))
+        .stdout(predicate::str::contains("Needs: 0 open"))
+        .stdout(predicate::str::contains("Orientation: never run"));
+
+    let orientation = cargo_bin_cmd!("sfk")
+        .args(["orient", project.to_str().expect("UTF-8 path"), "--json"])
+        .assert()
+        .success()
+        .get_output()
+        .stdout
+        .clone();
+    let orientation: serde_json::Value =
+        serde_json::from_slice(&orientation).expect("orientation JSON");
+    assert_eq!(orientation["open_needs"], 0);
+    assert!(orientation.get("current_challenge").is_none());
+    assert!(orientation.get("active_need").is_none());
+    assert!(orientation.get("help_plan").is_none());
+
+    assert_last_orientation_recorded(&project);
 
     cargo_bin_cmd!("sfk")
         .args(["validate", project.to_str().expect("UTF-8 path")])
         .assert()
         .success()
         .stdout(predicate::str::contains("Valid: true"));
+}
+
+#[test]
+#[allow(clippy::too_many_lines)]
+fn founder_challenge_controls_orientation_without_erasing_open_work() {
+    let temporary = tempdir().expect("temporary directory");
+    let project = temporary.path().join("founder-challenge");
+    let path = project.to_str().expect("UTF-8 path");
+    cargo_bin_cmd!("sfk")
+        .args(["init", path, "--name", "Founder Challenge"])
+        .assert()
+        .success();
+
+    cargo_bin_cmd!("sfk")
+        .args(["challenge", "start", "--statement", "   ", path])
+        .assert()
+        .failure()
+        .stderr(predicate::str::contains("--statement cannot be blank"));
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "challenge",
+            "start",
+            "--statement",
+            "Decide whether accountants are the first ICP",
+            path,
+            "--json",
+        ])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains(
+            "\"challenge\": \"Decide whether accountants are the first ICP\"",
+        ))
+        .stdout(predicate::str::contains("\"status\": \"active\""));
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "need",
+            "new",
+            "--question",
+            "Do accountants already pay for this workaround?",
+            "--kind",
+            "market-research",
+            "--blocks",
+            "ICP decision",
+            "--impact",
+            "Changes the first customer and product entry",
+            "--done-when",
+            "Three current sources show paid behavior or its absence",
+            path,
+        ])
+        .assert()
+        .success();
+
+    let orientation = cargo_bin_cmd!("sfk")
+        .args(["orient", path, "--json"])
+        .assert()
+        .success()
+        .get_output()
+        .stdout
+        .clone();
+    let orientation: serde_json::Value =
+        serde_json::from_slice(&orientation).expect("orientation JSON");
+    assert_eq!(
+        orientation["current_challenge"]["statement"],
+        "Decide whether accountants are the first ICP"
+    );
+    assert_eq!(orientation["current_challenge"]["status"], "active");
+    assert_eq!(
+        orientation["help_plan"]["challenge"],
+        "Decide whether accountants are the first ICP"
+    );
+    assert_eq!(orientation["active_need"]["id"], "N-001");
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "challenge",
+            "start",
+            "--statement",
+            "Review the onboarding copy instead",
+            path,
+        ])
+        .assert()
+        .failure()
+        .stderr(predicate::str::contains("close it before starting another"));
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "challenge",
+            "close",
+            "completed",
+            "--outcome",
+            "Accountant evidence is retained for later review",
+            path,
+        ])
+        .assert()
+        .success();
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "challenge",
+            "start",
+            "--statement",
+            "Review the onboarding copy instead",
+            path,
+        ])
+        .assert()
+        .success();
+    cargo_bin_cmd!("sfk")
+        .args(["challenge", "close", "paused", "--outcome", "  ", path])
+        .assert()
+        .failure()
+        .stderr(predicate::str::contains("--outcome cannot be blank"));
+
+    let status = cargo_bin_cmd!("sfk")
+        .args(["status", path, "--json"])
+        .assert()
+        .success()
+        .get_output()
+        .stdout
+        .clone();
+    let status: serde_json::Value = serde_json::from_slice(&status).expect("status JSON");
+    assert_eq!(status["open_needs"], 1);
+    assert!(status["active_need"].is_null());
+    assert_eq!(
+        status["current_challenge"]["statement"],
+        "Review the onboarding copy instead"
+    );
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "challenge",
+            "close",
+            "paused",
+            "--outcome",
+            "Founder wants examples before choosing tone",
+            path,
+            "--json",
+        ])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("\"status\": \"paused\""))
+        .stdout(predicate::str::contains(
+            "\"outcome\": \"Founder wants examples before choosing tone\"",
+        ));
+
+    let status = cargo_bin_cmd!("sfk")
+        .args(["status", path, "--json"])
+        .assert()
+        .success()
+        .get_output()
+        .stdout
+        .clone();
+    let status: serde_json::Value = serde_json::from_slice(&status).expect("status JSON");
+    assert_eq!(status["current_challenge"]["status"], "paused");
+    assert_eq!(
+        status["current_challenge"]["outcome"],
+        "Founder wants examples before choosing tone"
+    );
+    assert!(status["current_challenge"]["closed_at"].is_string());
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "challenge",
+            "close",
+            "completed",
+            "--outcome",
+            "Duplicate close",
+            path,
+        ])
+        .assert()
+        .failure()
+        .stderr(predicate::str::contains("no founder challenge is active"));
+}
+
+#[test]
+fn needs_cannot_take_focus_without_an_active_founder_challenge() {
+    let temporary = tempdir().expect("temporary directory");
+    let project = temporary.path().join("parked-needs");
+    let path = project.to_str().expect("UTF-8 path");
+    cargo_bin_cmd!("sfk")
+        .args(["init", path, "--name", "Parked Needs"])
+        .assert()
+        .success();
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "need",
+            "new",
+            "--question",
+            "Which customer has the strongest pain?",
+            "--kind",
+            "market-research",
+            "--blocks",
+            "ICP choice",
+            "--impact",
+            "Changes the initial route",
+            "--done-when",
+            "Current evidence distinguishes one customer",
+            path,
+            "--json",
+        ])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("\"active_need\": null"));
+
+    cargo_bin_cmd!("sfk")
+        .args(["need", "focus", "N-001", path])
+        .assert()
+        .failure()
+        .stderr(predicate::str::contains("no founder challenge is active"));
+
+    let inquiry_path = project.join(".saas-founder-kit/inquiry.yaml");
+    let inquiry = fs::read_to_string(&inquiry_path).expect("read inquiry");
+    let stale_focus = inquiry.replacen("next_id: 2\n", "next_id: 2\nactive_need: N-001\n", 1);
+    assert_ne!(stale_focus, inquiry, "stale focus injection failed");
+    fs::write(&inquiry_path, stale_focus).expect("inject legacy focus");
+
+    for command in ["orient", "status"] {
+        let output = cargo_bin_cmd!("sfk")
+            .args([command, path, "--json"])
+            .assert()
+            .success()
+            .get_output()
+            .stdout
+            .clone();
+        let report: serde_json::Value = serde_json::from_slice(&output).expect("JSON report");
+        assert!(
+            report
+                .get("active_need")
+                .is_none_or(serde_json::Value::is_null)
+        );
+    }
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "challenge",
+            "start",
+            "--statement",
+            "Choose the first customer",
+            path,
+        ])
+        .assert()
+        .success();
+    cargo_bin_cmd!("sfk")
+        .args(["need", "focus", "N-001", path])
+        .assert()
+        .success();
+    cargo_bin_cmd!("sfk")
+        .args(["orient", path, "--json"])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("\"id\": \"N-001\""))
+        .stdout(predicate::str::contains(
+            "\"challenge\": \"Choose the first customer\"",
+        ));
+}
+
+#[test]
+#[allow(clippy::too_many_lines)]
+fn inquiry_routes_one_focus_and_retains_learning() {
+    let temporary = tempdir().expect("temporary directory");
+    let project = temporary.path().join("inquiry-saas");
+    let path = project.to_str().expect("UTF-8 path");
+    cargo_bin_cmd!("sfk")
+        .args(["init", path, "--name", "Inquiry SaaS"])
+        .assert()
+        .success();
+    cargo_bin_cmd!("sfk")
+        .args([
+            "challenge",
+            "start",
+            "--statement",
+            "Choose a provider for the first live flow",
+            path,
+        ])
+        .assert()
+        .success();
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "need",
+            "new",
+            "--question",
+            "Which provider supports India accounts?",
+            "--kind",
+            "builder-research",
+            "--blocks",
+            "provider choice",
+            "--impact",
+            "Changes the adapter and founder setup",
+            "--done-when",
+            "Current primary docs confirm eligibility",
+            path,
+            "--json",
+        ])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("\"id\": \"N-001\""))
+        .stdout(predicate::str::contains("\"active_need\": \"N-001\""));
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "research",
+            "new",
+            "provider-eligibility",
+            "--lane",
+            "builder",
+            "--need",
+            "N-001",
+            path,
+        ])
+        .assert()
+        .success();
+    let research = fs::read_to_string(project.join("docs/research/provider-eligibility.md"))
+        .expect("read linked research");
+    assert!(research.contains("needs:\n- N-001"));
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "need",
+            "new",
+            "--question",
+            "Who approves provider setup?",
+            "--kind",
+            "founder-fact",
+            "--blocks",
+            "live setup",
+            "--impact",
+            "Changes the handoff",
+            "--done-when",
+            "One operator is named",
+            path,
+            "--json",
+        ])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("\"id\": \"N-002\""))
+        .stdout(predicate::str::contains("\"active_need\": \"N-001\""));
+
+    assert_builder_research_orientation(path);
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "need",
+            "set",
+            "N-001",
+            "resolved",
+            "--evidence",
+            "docs/research/provider-eligibility.md",
+            "--evidence-state",
+            "source-backed",
+            "--learning",
+            "The provider supports the account",
+            path,
+        ])
+        .assert()
+        .failure()
+        .stderr(predicate::str::contains(
+            "research provider-eligibility is unverified or stale",
+        ));
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "need",
+            "set",
+            "N-001",
+            "deferred",
+            "--learning",
+            "Provider proof can wait until a live account exists",
+            path,
+            "--json",
+        ])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("\"active_need\": null"));
+
+    let orientation = cargo_bin_cmd!("sfk")
+        .args(["orient", path, "--json"])
+        .assert()
+        .success()
+        .get_output()
+        .stdout
+        .clone();
+    let orientation: serde_json::Value =
+        serde_json::from_slice(&orientation).expect("orientation JSON");
+    assert_eq!(orientation["open_needs"], 1);
+    assert!(orientation.get("active_need").is_none());
+    assert!(orientation.get("help_plan").is_none());
+
+    cargo_bin_cmd!("sfk")
+        .args(["need", "focus", "N-002", path])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("Focus: N-002"));
+
+    cargo_bin_cmd!("sfk")
+        .args(["validate", path])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains(
+            "[PASS] research-need-links: research need links resolve",
+        ));
+}
+
+#[test]
+fn orientation_emits_an_executable_market_research_brief() {
+    let temporary = tempdir().expect("temporary directory");
+    let project = temporary.path().join("market-brief");
+    let path = project.to_str().expect("UTF-8 path");
+    cargo_bin_cmd!("sfk")
+        .args(["init", path, "--name", "Market Brief"])
+        .assert()
+        .success();
+    cargo_bin_cmd!("sfk")
+        .args([
+            "challenge",
+            "start",
+            "--statement",
+            "Research the strongest first customer",
+            path,
+        ])
+        .assert()
+        .success();
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "need",
+            "new",
+            "--question",
+            "Which buyer has urgent recurring pain?",
+            "--kind",
+            "market-research",
+            "--blocks",
+            "ICP choice",
+            "--impact",
+            "Changes product entry and founder outreach",
+            "--done-when",
+            "One buyer and triggering situation have current evidence",
+            path,
+        ])
+        .assert()
+        .success();
+    cargo_bin_cmd!("sfk")
+        .args(["orient", path, "--json"])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("\"lane\": \"market\""))
+        .stdout(predicate::str::contains(
+            "\"current customer workaround\"",
+        ))
+        .stdout(predicate::str::contains(
+            "\"do nothing or defer\"",
+        ))
+        .stdout(predicate::str::contains(
+            "sfk research new which-buyer-has-urgent-recurring-pain --lane market --need N-001",
+        ))
+        .stdout(predicate::str::contains(
+            "Evidence gathering only: no founder contact, product authority, or canonical-state writes",
+        ));
+}
+
+#[test]
+fn resolved_need_requires_evidence_and_learning() {
+    let temporary = tempdir().expect("temporary directory");
+    let project = temporary.path().join("need-proof");
+    let path = project.to_str().expect("UTF-8 path");
+    cargo_bin_cmd!("sfk")
+        .args(["init", path, "--name", "Need Proof"])
+        .assert()
+        .success();
+    cargo_bin_cmd!("sfk")
+        .args([
+            "need",
+            "new",
+            "--question",
+            "What recent situation anchors this slice?",
+            "--kind",
+            "founder-fact",
+            "--blocks",
+            "current slice",
+            "--impact",
+            "Changes the entry flow",
+            "--done-when",
+            "One recent situation is known",
+            path,
+        ])
+        .assert()
+        .success();
+
+    cargo_bin_cmd!("sfk")
+        .args([
+            "need",
+            "set",
+            "N-001",
+            "resolved",
+            "--learning",
+            "Founder named one real situation",
+            path,
+        ])
+        .assert()
+        .failure()
+        .stderr(predicate::str::contains(
+            "resolved needs require at least one --evidence reference",
+        ));
+
+    cargo_bin_cmd!("sfk")
+        .args(["need", "set", "N-001", "deferred", path])
+        .assert()
+        .failure()
+        .stderr(predicate::str::contains("--learning is required"));
 }
 
 #[test]
@@ -392,54 +991,31 @@ fn init_preserves_existing_root_agent_guidance() {
     assert!(guidance.starts_with("existing guidance\n"));
     assert!(guidance.contains("<!-- sfk:guides:start -->"));
     assert!(guidance.contains(".saas-founder-kit/guides/"));
-    assert!(guidance.contains("docs/product/alignment.md"));
-    assert!(guidance.contains("first executable product artifact"));
-    assert!(guidance.contains("visibly labelled wherever a user sees it"));
-    assert!(guidance.contains("routine installed fallback tools yourself"));
-    assert!(guidance.contains("`Build it` is an action request, not proof"));
-    assert!(guidance.contains("one recent real situation or an explicit greenfield state"));
-    assert!(guidance.contains("one plain explain-back"));
-    assert!(guidance.contains("Wait for explicit founder confirmation"));
+    assert!(guidance.contains("sfk challenge start --statement"));
+    assert!(guidance.contains("The founder chooses every conversation challenge"));
+    assert!(guidance.contains("old open needs are context and recommendations"));
+    assert!(guidance.contains("never the founder's agenda"));
+    assert!(guidance.contains("One conversation may focus on GTM"));
+    assert!(guidance.contains("Unknown is valid"));
+    assert!(guidance.contains("Only when a challenge reaches an executable slice"));
+    assert!(guidance.contains("recent reality or greenfield use"));
+    assert!(guidance.contains("fixed-slice explain-back under 180 words"));
+    assert!(guidance.contains("wait for explicit confirmation"));
     assert!(guidance.contains("full corrected explain-back"));
-    assert!(guidance.contains("A correction or local acknowledgement is not confirmation"));
-    assert!(guidance.contains("Fixed scope limits breadth but never removes this gate"));
-    assert!(guidance.contains("recommendations never reset the count"));
-    assert!(guidance.contains("Before a fourth founder-knowledge request"));
-    assert!(guidance.contains("Before a sixth request"));
-    assert!(guidance.contains("one coherent end-to-end story invitation counts once"));
-    assert!(guidance.contains("A clear founder correction permits no new discovery question"));
-    assert!(guidance.contains("never ask a second clarification or an unrelated choice"));
-    assert!(guidance.contains("desired feeling, trust, tone, and unwanted style"));
+    assert!(guidance.contains("Never demand a colour scheme during unrelated work"));
     assert!(guidance.contains("never needs to know the kit exists"));
     assert!(guidance.contains("operate its stages, methods, files, state, or gates"));
     assert!(guidance.contains("ask natural product questions"));
-    assert!(guidance.contains("show its rendered customer-facing surface to the founder"));
-    assert!(guidance.contains("ask for a concrete reaction, apply the feedback"));
-    assert!(guidance.contains("re-show every material change"));
-    assert!(guidance.contains("every affected state, including success or confirmation"));
-    assert!(guidance.contains("first render is a review draft, not final by default"));
-    assert!(guidance.contains("Never silently narrow a founder-requested or confirmed slice"));
-    assert!(guidance.contains("repository-local execution contracts"));
-    assert!(guidance.contains("`.eval/CONTRACT.md`"));
-    assert!(guidance.contains("`.eval/launch.json`"));
-    assert!(guidance.contains("implement its runtime interface"));
-    assert!(guidance.contains("align `.eval/launch.json` with the actual entrypoint"));
-    assert!(guidance.contains("smoke-test the declared launcher"));
-    assert!(guidance.contains("Local product tests do not replace this contract check"));
-    assert!(guidance.contains("semantic controls and visible values"));
-    assert!(guidance.contains("client-owned retry identity"));
-    assert!(guidance.contains("persisted operator fields and statuses"));
-    assert!(guidance.contains("provider setup and live-verification limits"));
-    assert!(guidance.contains("`local review`, review-mode"));
-    assert!(guidance.contains("alignment stage and next milestone"));
-    assert!(!guidance.contains("wait for confirmation or correction"));
+    assert!(guidance.contains("Show rendered public UI"));
+    assert!(guidance.contains("Close the need with evidence and learning"));
+    assert!(guidance.contains("Close or pause the challenge after retaining its outcome"));
+    assert!(guidance.contains("without earlier transcripts"));
+    assert!(guidance.contains("current-slice support pass"));
+    assert!(guidance.contains("external handoff identity"));
     assert!(guidance.contains(
         "Never expose kit, `AGENTS.md`, stage, contract, guide, method, or evaluator mechanics"
     ));
-    assert!(
-        guidance.contains("test just before the boundary, the exact boundary, and just after it")
-    );
-    assert!(guidance.contains("never infer exact-boundary behavior"));
+    assert!(guidance.contains("just before, exactly at, and just after the boundary"));
     assert!(!project.join("CLAUDE.md").exists());
 
     cargo_bin_cmd!("sfk")
@@ -630,13 +1206,13 @@ fn stage_set_updates_state_and_warns_on_forward_jump() {
         .assert()
         .failure()
         .stdout(predicate::str::contains(
-            "[FAIL] alignment-routing: Current stage `Idea.` does not match state `mvp`; Next milestone `Narrow the ICP with the founder.` does not match state next action `Ship the core flow`",
+            "[FAIL] alignment-routing: Current stage `Idea.` does not match state `mvp`; Next milestone `Wait for the founder to choose the first challenge.` does not match state next action `Ship the core flow`",
         ));
 
     let alignment_path = project.join("docs/product/alignment.md");
     let alignment = fs::read_to_string(&alignment_path).expect("read alignment");
     let aligned = alignment.replace(
-        "## Current stage\n\nIdea.\n\n## Next milestone\n\nNarrow the ICP with the founder.",
+        "## Current stage\n\nIdea.\n\n## Next milestone\n\nWait for the founder to choose the first challenge.",
         "## Current stage\n\nMVP.\n\n## Next milestone\n\nShip the core flow.",
     );
     assert_ne!(alignment, aligned, "alignment routing replacement failed");

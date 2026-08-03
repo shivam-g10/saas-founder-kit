@@ -10,7 +10,9 @@ pub mod templates;
 
 use std::io::Write;
 
-use cli::{Cli, Command, DecisionCommand, ResearchCommand, StageCommand};
+use cli::{
+    ChallengeCommand, Cli, Command, DecisionCommand, NeedCommand, ResearchCommand, StageCommand,
+};
 use error::Result;
 
 /// Runs one parsed CLI command and writes its user-facing output.
@@ -23,6 +25,13 @@ pub fn run(cli: Cli, output: &mut impl Write) -> Result<()> {
         Command::Doctor(args) => commands::doctor::run(&args, output),
         Command::Init(args) => commands::init::run(&args, output),
         Command::Status(args) => commands::status::run(&args, output),
+        Command::Orient(args) => commands::inquiry::run_orient(&args, output),
+        Command::Challenge(ChallengeCommand::Start(args)) => {
+            commands::challenge::run_start(&args, output)
+        }
+        Command::Challenge(ChallengeCommand::Close(args)) => {
+            commands::challenge::run_close(&args, output)
+        }
         Command::Validate(args) => commands::validate::run(&args, output),
         Command::Decision(DecisionCommand::New(args)) => commands::decision::run_new(&args, output),
         Command::Decision(DecisionCommand::Set(args)) => commands::decision::run_set(&args, output),
@@ -31,6 +40,9 @@ pub fn run(cli: Cli, output: &mut impl Write) -> Result<()> {
         Command::Research(ResearchCommand::Verify(args)) => {
             commands::research::run_verify(&args, output)
         }
+        Command::Need(NeedCommand::New(args)) => commands::inquiry::run_new(&args, output),
+        Command::Need(NeedCommand::Focus(args)) => commands::inquiry::run_focus(&args, output),
+        Command::Need(NeedCommand::Set(args)) => commands::inquiry::run_set(&args, output),
         Command::Methods(args) => commands::methods::run(&args, output),
     }
 }

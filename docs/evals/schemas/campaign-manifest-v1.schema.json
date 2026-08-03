@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saas-founder-kit.local/evals/campaign-manifest-v1.schema.json",
+  "title": "SaaS Founder Kit campaign manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "campaign_id",
+    "case",
+    "status",
+    "completion_claim",
+    "evidence_package_complete",
+    "minimum_sessions",
+    "maximum_sessions",
+    "minimum_span_days",
+    "started_at",
+    "ended_at",
+    "simulated_started_on",
+    "simulated_ended_on",
+    "founder",
+    "workspace",
+    "frozen_inputs",
+    "sessions"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": 1 },
+    "campaign_id": { "type": "string", "minLength": 1 },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "status": { "enum": ["running", "complete", "invalid"] },
+    "completion_claim": { "type": "boolean" },
+    "evidence_package_complete": { "type": "boolean" },
+    "minimum_sessions": { "type": "integer", "minimum": 2 },
+    "maximum_sessions": { "type": "integer", "minimum": 2 },
+    "minimum_span_days": { "type": "integer", "minimum": 1 },
+    "started_at": { "type": "string", "format": "date-time" },
+    "ended_at": { "type": ["string", "null"], "format": "date-time" },
+    "simulated_started_on": { "type": "string", "format": "date" },
+    "simulated_ended_on": { "type": ["string", "null"], "format": "date" },
+    "founder": { "$ref": "#/$defs/actor" },
+    "kit_binary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "version", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "initial_sha256", "current_sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "fingerprint_algorithm": { "const": "node-locale-en-v1" },
+        "initial_sha256": { "$ref": "#/$defs/sha256" },
+        "current_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "frozen_inputs": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "version", "path", "sha256"],
+        "properties": {
+          "kind": {
+            "enum": [
+              "protocol",
+              "rubric",
+              "founder-simulator",
+              "case",
+              "founder-contract",
+              "founder-conformance",
+              "schema"
+            ]
+          },
+          "version": { "type": "integer", "minimum": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "$ref": "#/$defs/sha256" }
+        }
+      }
+    },
+    "product_checker": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["command", "sha256", "result_path"],
+      "properties": {
+        "command": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "result_path": { "type": "string", "minLength": 1 }
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["number", "path"],
+        "properties": {
+          "number": { "type": "integer", "minimum": 1 },
+          "path": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "enum": ["running", "complete"] } },
+        "required": ["status"]
+      },
+      "then": { "required": ["kit_binary"] }
+    },
+    {
+      "if": {
+        "properties": { "status": { "enum": ["running", "complete"] } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "workspace": { "required": ["fingerprint_algorithm"] }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "model", "reasoning"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "reasoning": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

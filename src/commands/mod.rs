@@ -1,6 +1,8 @@
+pub mod challenge;
 pub mod decision;
 pub mod doctor;
 pub mod init;
+pub mod inquiry;
 pub mod methods;
 pub mod research;
 pub mod stage;

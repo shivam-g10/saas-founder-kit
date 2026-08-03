@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 use chrono::Utc;
 
 use crate::cli::{AgentChoice, InitArgs};
+use crate::domain::inquiry::InquiryState;
 use crate::domain::project::{Project, ProjectState, Stage};
 use crate::error::{Error, Result, io_error};
 use crate::templates;
@@ -65,13 +66,17 @@ pub fn run(args: &InitArgs, output: &mut impl Write) -> Result<()> {
         project: Project {
             name: name.clone(),
             stage: Stage::Idea,
-            next_action: "Narrow the ICP with the founder".to_owned(),
+            next_action: "Wait for the founder to choose the first challenge".to_owned(),
             created_at: now,
             updated_at: now,
         },
         agents: agents(args.agent),
     };
     write_new(&state_path, &serde_saphyr::to_string(&state)?)?;
+    write_new(
+        &root.join(crate::store::INQUIRY_FILE),
+        &serde_saphyr::to_string(&InquiryState::default())?,
+    )?;
     write_new(
         &root.join(".saas-founder-kit/.gitignore"),
         templates::KIT_GITIGNORE,
@@ -108,7 +113,11 @@ pub fn run(args: &InitArgs, output: &mut impl Write) -> Result<()> {
     }
 
     writeln!(output, "Initialized {name} at {}", root.display()).map_err(io_error("<stdout>"))?;
-    writeln!(output, "Next: narrow the ICP with the founder").map_err(io_error("<stdout>"))?;
+    writeln!(
+        output,
+        "Next: wait for the founder to choose the first challenge"
+    )
+    .map_err(io_error("<stdout>"))?;
     Ok(())
 }
 

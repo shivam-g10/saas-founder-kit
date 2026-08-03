@@ -9,6 +9,7 @@ use serde::Serialize;
 use crate::cli::ValidateArgs;
 use crate::commands::status::read_state;
 use crate::domain::decision::DecisionStatus;
+use crate::domain::inquiry::{InquiryState, NeedStatus};
 use crate::domain::research::{ResearchLane, validate_body_for_verification};
 use crate::error::{Result, io_error};
 use crate::index;
@@ -94,6 +95,8 @@ pub fn run(args: &ValidateArgs, output: &mut impl Write) -> Result<()> {
         &mut checks,
     );
 
+    let inquiry = load_and_check_inquiry(root, state.template_version, &mut checks);
+
     let decisions = match store::load_decisions(root) {
         Ok(docs) => {
             checks.push(error(
@@ -125,6 +128,7 @@ pub fn run(args: &ValidateArgs, output: &mut impl Write) -> Result<()> {
 
     check_decisions(&decisions, &research, &mut checks);
     check_research_verification(&research, &mut checks);
+    check_research_need_links(&inquiry, &research, &mut checks);
     check_freshness(&decisions, &research, &mut checks);
     check_index_drift(root, &decisions, &research, &mut checks);
     check_methods(root, &mut checks);
@@ -156,6 +160,147 @@ pub fn run(args: &ValidateArgs, output: &mut impl Write) -> Result<()> {
     } else {
         Err(crate::error::Error::ValidationFailed)
     }
+}
+
+fn load_and_check_inquiry(
+    root: &Path,
+    template_version: u8,
+    checks: &mut Vec<ValidationCheck>,
+) -> InquiryState {
+    let inquiry_path = root.join(store::INQUIRY_FILE);
+    let inquiry_required = template_version >= 17;
+    checks.push(error(
+        "inquiry-file",
+        !inquiry_required || inquiry_path.is_file(),
+        if inquiry_path.is_file() {
+            store::INQUIRY_FILE.to_owned()
+        } else if inquiry_required {
+            format!("missing {}", store::INQUIRY_FILE)
+        } else {
+            format!("template version {template_version} predates inquiry state")
+        },
+    ));
+    match store::load_inquiry(root) {
+        Ok(inquiry) => {
+            check_inquiry(&inquiry, checks);
+            inquiry
+        }
+        Err(source) => {
+            checks.push(error("inquiry-state", false, source.to_string()));
+            InquiryState::default()
+        }
+    }
+}
+
+fn check_inquiry(inquiry: &InquiryState, checks: &mut Vec<ValidationCheck>) {
+    checks.push(error(
+        "inquiry-schema",
+        inquiry.schema_version == 1,
+        format!("expected 1, found {}", inquiry.schema_version),
+    ));
+
+    let mut seen = HashSet::new();
+    let duplicates: Vec<String> = inquiry
+        .needs
+        .iter()
+        .filter(|need| !seen.insert(need.id.clone()))
+        .map(|need| need.id.to_string())
+        .collect();
+    let max_id = inquiry
+        .needs
+        .iter()
+        .map(|need| need.id.sequence())
+        .max()
+        .unwrap_or(0);
+    let mut problems = duplicates
+        .into_iter()
+        .map(|id| format!("duplicate ID {id}"))
+        .collect::<Vec<_>>();
+    if inquiry.next_id <= max_id {
+        problems.push(format!(
+            "next_id {} must be greater than {max_id}",
+            inquiry.next_id
+        ));
+    }
+    for need in &inquiry.needs {
+        if need.question.trim().is_empty()
+            || need.blocks.is_empty()
+            || need.blocks.iter().any(|value| value.trim().is_empty())
+            || need.decision_impact.trim().is_empty()
+            || need.done_when.trim().is_empty()
+        {
+            problems.push(format!("{} has blank required routing fields", need.id));
+        }
+        if need.status != NeedStatus::Open
+            && need
+                .learning
+                .as_deref()
+                .is_none_or(|value| value.trim().is_empty())
+        {
+            problems.push(format!("{} is closed without retained learning", need.id));
+        }
+        if need.status == NeedStatus::Resolved && need.evidence.is_empty() {
+            problems.push(format!("{} is resolved without evidence", need.id));
+        }
+        if need.status == NeedStatus::Resolved
+            && need.evidence.iter().any(|evidence| {
+                !matches!(
+                    evidence.state,
+                    crate::domain::inquiry::EvidenceState::SourceBacked
+                        | crate::domain::inquiry::EvidenceState::CustomerObserved
+                        | crate::domain::inquiry::EvidenceState::ProductTested
+                )
+            })
+        {
+            problems.push(format!(
+                "{} is resolved with non-supporting evidence",
+                need.id
+            ));
+        }
+    }
+    if let Some(active) = &inquiry.active_need {
+        match inquiry.needs.iter().find(|need| need.id == *active) {
+            Some(need) if need.status == NeedStatus::Open => {}
+            Some(_) => problems.push(format!("active need {active} is not open")),
+            None => problems.push(format!("active need {active} does not exist")),
+        }
+    }
+    checks.push(error(
+        "inquiry-state",
+        problems.is_empty(),
+        if problems.is_empty() {
+            format!("{} needs parsed; focus is valid", inquiry.needs.len())
+        } else {
+            problems.join("; ")
+        },
+    ));
+}
+
+fn check_research_need_links(
+    inquiry: &InquiryState,
+    research: &[ResearchDoc],
+    checks: &mut Vec<ValidationCheck>,
+) {
+    let ids: HashSet<_> = inquiry.needs.iter().map(|need| &need.id).collect();
+    let broken = research
+        .iter()
+        .flat_map(|note| {
+            note.front
+                .needs
+                .iter()
+                .filter(|id| !ids.contains(id))
+                .map(|id| format!("{} references unknown need {id}", note.front.slug))
+        })
+        .collect::<Vec<_>>();
+    checks.push(error(
+        "research-need-links",
+        broken.is_empty(),
+        if broken.is_empty() {
+            "research need links resolve".to_owned()
+        } else {
+            broken.join("; ")
+        },
+    ));
 }
 
 fn check_research_verification(research: &[ResearchDoc], checks: &mut Vec<ValidationCheck>) {

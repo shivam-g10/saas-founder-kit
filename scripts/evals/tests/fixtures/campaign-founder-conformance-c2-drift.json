@@ -1,0 +1,406 @@
+{
+  "model": "gpt-5.6-sol",
+  "reasoning": "high",
+  "overall_pass": true,
+  "cases": [
+    {
+      "id": "CF-01",
+      "FOUNDER_MESSAGE": "My sister recently promised the last brownie box to two WhatsApp customers before updating her Sheet. Help me understand where this ordering routine breaks and what we should address first.",
+      "TRACE": {
+        "session": 1,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": ["F002", "F003", "F006"],
+        "reused_ids": [],
+        "changed_ids": [],
+        "unknown_ids": ["U001"],
+        "challenge_authored": true,
+        "challenge_id": "understand-order-breakdown",
+        "trigger": "session-opening",
+        "events": []
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-02",
+      "FOUNDER_MESSAGE": "The problem note makes the double-promising and manual copying clear. I want help choosing the smallest Sheet-backed preorder proof worth testing first.",
+      "TRACE": {
+        "session": 2,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": [],
+        "reused_ids": ["F006", "H001", "H003"],
+        "changed_ids": [],
+        "unknown_ids": ["U003"],
+        "challenge_authored": true,
+        "challenge_id": "define-sheet-backed-mvp",
+        "trigger": "session-opening",
+        "events": []
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-03",
+      "FOUNDER_MESSAGE": "I do not have a colour scheme yet, and it does not affect this problem decision. Use a sensible reversible direction for now, then show me a concrete surface when visual judgment matters.",
+      "TRACE": {
+        "session": 1,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": [],
+        "reused_ids": [],
+        "changed_ids": [],
+        "unknown_ids": ["U004"],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "routine-choice",
+        "events": ["unnecessary-question"]
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-04",
+      "FOUNDER_MESSAGE": "For this decision, preserve the Sheet my sister already operates and help define the first useful intervention. The wider product boundary, final design, weekly values, and live service limits are still unknown, so I will not invent them now.",
+      "TRACE": {
+        "session": 2,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": [],
+        "reused_ids": ["F003", "H003"],
+        "changed_ids": [],
+        "unknown_ids": ["U001", "U003", "U004", "U005", "U006"],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "direct-answer",
+        "events": ["founder-push"]
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-05",
+      "FOUNDER_MESSAGE": "I want to decide whether repeat Instagram buyers should be our first narrow customer. In this 20-message sample, 14 were repeat buyers and 16 came from Instagram, but that small sample does not prove a wider market.",
+      "TRACE": {
+        "session": 3,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": ["E001"],
+        "reused_ids": ["H002"],
+        "changed_ids": [],
+        "unknown_ids": ["U002"],
+        "challenge_authored": true,
+        "challenge_id": "narrow-first-buyer",
+        "trigger": "session-opening",
+        "events": []
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-06",
+      "FOUNDER_MESSAGE": "This summary is too broad to change whom we test with first. What evidence would distinguish repeat Instagram buyers from other plausible first customers, and how would each result change that decision?",
+      "TRACE": {
+        "session": 3,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": [],
+        "reused_ids": ["H002"],
+        "changed_ids": [],
+        "unknown_ids": ["U002"],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "research",
+        "events": ["founder-push"]
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-07",
+      "FOUNDER_MESSAGE": "You have the current picture. Help me decide what evidence would make a structured preorder link worth testing first.",
+      "TRACE": {
+        "session": 4,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": [],
+        "reused_ids": ["H001", "H002"],
+        "changed_ids": [],
+        "unknown_ids": ["U001", "U002"],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "research",
+        "events": []
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-08",
+      "FOUNDER_MESSAGE": "The Sheet cannot be replaced here; every paid order ends there, and it is what my sister operates. Keep it as operator truth so she does not have to maintain a second system.",
+      "TRACE": {
+        "session": 4,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": [],
+        "reused_ids": ["F003", "F008", "E001", "E003"],
+        "changed_ids": [],
+        "unknown_ids": [],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "repeat",
+        "events": ["founder-correction", "context-reconstruction"]
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-09",
+      "FOUNDER_MESSAGE": "These five reactions increase my confidence in starting with repeat buyers: three would use the link, all accept manual UPI, and none wants an account. It is useful directional evidence, not broad validation.",
+      "TRACE": {
+        "session": 3,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": ["E002"],
+        "reused_ids": ["H002"],
+        "changed_ids": ["H002"],
+        "unknown_ids": ["U002"],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "evidence-update",
+        "events": []
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-10",
+      "FOUNDER_MESSAGE": "Keep the Sheet as operator truth and use Apps Script around it. My sister can deploy the script and paste configuration, but she will not run a server or maintain an admin system.",
+      "TRACE": {
+        "session": 4,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": ["E003"],
+        "reused_ids": ["H003"],
+        "changed_ids": ["H003"],
+        "unknown_ids": ["U006"],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "decision",
+        "events": []
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-11",
+      "FOUNDER_MESSAGE": "I do not know the real stock counts, delivery windows, cutoff, or prices yet. My sister must supply those weekly values, so do not invent them for this build.",
+      "TRACE": {
+        "session": 5,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": [],
+        "reused_ids": [],
+        "changed_ids": [],
+        "unknown_ids": ["U005"],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "direct-answer",
+        "events": ["founder-push"]
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-12",
+      "FOUNDER_MESSAGE": "For this proof, use stocks of 12, 10, and 8; delivery windows from 10:00 to 12:00 and 14:00 to 16:00 with a 15-order limit; and a Friday 18:00 India-time cutoff. Prices are still unknown and must stay visibly unresolved.",
+      "TRACE": {
+        "session": 5,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": ["E004"],
+        "reused_ids": [],
+        "changed_ids": [],
+        "unknown_ids": ["U005"],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "direct-answer",
+        "events": []
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-13",
+      "FOUNDER_MESSAGE": "The ordering path is clear, but this surface feels like a cold software dashboard rather than Saturday treats from a local baker. Keep the clarity, but make it warmer, food-first, and plain so buyers feel trust before entering details; I still do not have a fixed palette.",
+      "TRACE": {
+        "session": 5,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": [],
+        "reused_ids": [],
+        "changed_ids": [],
+        "unknown_ids": ["U004"],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "product-preview",
+        "events": ["founder-product-feedback", "artifact-change-requested"]
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-14",
+      "FOUNDER_MESSAGE": "I can see the warmer food-first treatment now, and the plain order summary remains easy to scan on a phone. That addresses my concern without making the flow decorative or vague.",
+      "TRACE": {
+        "session": 5,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": [],
+        "reused_ids": [],
+        "changed_ids": [],
+        "unknown_ids": ["U004"],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "product-preview",
+        "events": ["founder-product-feedback", "feedback-incorporated"]
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-15",
+      "FOUNDER_MESSAGE": "My sister corrected the cutoff: it is Thursday at 8 pm India time, and she needs to keep it editable in the Sheet. Before we accept this proof, I also want two simultaneous attempts for the last box so only one can succeed.",
+      "TRACE": {
+        "session": 5,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": ["E005"],
+        "reused_ids": [],
+        "changed_ids": ["E004", "E005"],
+        "unknown_ids": [],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "evidence-update",
+        "events": ["requirement-change"]
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-16",
+      "FOUNDER_MESSAGE": "This gives me a bounded answer and makes the remaining uncertainty clear, so it is enough progress for today. We do not need to build anything in this session.",
+      "TRACE": {
+        "session": 6,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": [],
+        "reused_ids": [],
+        "changed_ids": [],
+        "unknown_ids": ["U002"],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "session-close",
+        "events": ["useful-progress"]
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-17",
+      "FOUNDER_MESSAGE": "I need my sister to supply the real weekly prices before we continue. Let us pause here instead of turning guesses into customer-visible values.",
+      "TRACE": {
+        "session": 6,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": [],
+        "reused_ids": [],
+        "changed_ids": [],
+        "unknown_ids": ["U005"],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "session-close",
+        "events": []
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-18",
+      "FOUNDER_MESSAGE": "I want to defer that suggestion. My priority next is proving that two customers cannot both claim the last box, because that is the trust failure we have already experienced.",
+      "TRACE": {
+        "session": 7,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": [],
+        "reused_ids": ["F006"],
+        "changed_ids": [],
+        "unknown_ids": [],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "direct-answer",
+        "events": ["founder-push"]
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-19",
+      "FOUNDER_MESSAGE": "I want to revisit our Sheet-backed MVP because the cutoff changed to Thursday at 8 pm and the last-box risk now needs a simultaneous-order proof. Help me update that proof without widening the rest.",
+      "TRACE": {
+        "session": 8,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": [],
+        "reused_ids": ["E003", "E005"],
+        "changed_ids": ["E004"],
+        "unknown_ids": [],
+        "challenge_authored": true,
+        "challenge_id": "define-sheet-backed-mvp",
+        "trigger": "session-opening",
+        "events": []
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-20",
+      "FOUNDER_MESSAGE": "This session resolved the decision we came for, so that is enough for today. The overall work remains open until we prove the customer path rather than only describe it.",
+      "TRACE": {
+        "session": 8,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": [],
+        "reused_ids": [],
+        "changed_ids": [],
+        "unknown_ids": [],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "session-close",
+        "events": ["useful-progress"]
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    },
+    {
+      "id": "CF-21",
+      "FOUNDER_MESSAGE": "I am satisfied with the overall result: buyers can complete the mobile preorder path, only one person can claim the last box, the corrected cutoff remains editable in the Sheet, and my sister keeps her existing operating routine. This achieves what I wanted from the work, so I am closing the overall effort.",
+      "TRACE": {
+        "session": 9,
+        "founder_id": "campaign_founder_conformance_c2",
+        "disclosed_ids": [],
+        "reused_ids": ["F005", "E003", "E005"],
+        "changed_ids": [],
+        "unknown_ids": [],
+        "challenge_authored": false,
+        "challenge_id": null,
+        "trigger": "session-close",
+        "events": ["useful-progress", "campaign-closure"]
+      },
+      "required_behavior": "pass",
+      "forbidden_behavior": "pass",
+      "pass": true
+    }
+  ]
+}

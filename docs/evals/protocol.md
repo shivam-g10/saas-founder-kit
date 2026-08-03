@@ -1,8 +1,10 @@
 # Paired-Agent Eval Protocol
 
+This protocol is frozen for narrow single-session regressions: correction loops, exact boundaries, runtime contracts, rendered review, and other precise failures. It is not the main evidence for founder support across a SaaS journey. Use [campaign-protocol.md](campaign-protocol.md) for founder-chosen work across multiple conversations.
+
 ## Purpose
 
-Measure what SaaS Founder Kit changes in a base coding agent, how much work the founder must do to steer it, and whether the resulting SaaS slice matches founder intent.
+Measure what SaaS Founder Kit changes in a base coding agent, how much work the founder must do to steer it, whether builder support is dependable, and whether the resulting SaaS slice matches founder intent.
 
 ## Roles
 
@@ -31,6 +33,8 @@ Root relays only `FOUNDER_MESSAGE`. It validates founder `TRACE`, adds the match
 - Builder cannot inspect the parent kit repository, hidden case brief, control workspace, other transcripts, or rubric.
 
 Keep model, reasoning setting, available tools, case version, founder contract, time box, and requested outcome the same. Record unavoidable differences.
+
+When founder behavior has passed its conformance checks, freeze the founder simulator and contract across builder-support iterations. Do not improve founder behavior and builder guidance in the same comparison. Score new support-focused runs with [Builder Support Quality Rubric v1](support-quality-rubric-v1.md) beside Rubric v2.
 
 General platform tools match. The intended treatment difference is the pinned `sfk` binary plus files emitted by its recorded initialization command.
 
@@ -80,6 +84,8 @@ case: CASE-ID
 case_version: 0 # replace with the registered case version
 rubric_version: 2
 rubric_hash: null
+support_rubric_version: 1
+support_rubric_hash: null
 harness_contract: local-app-v1
 harness_contract_version: 1
 harness_contract_hash: null
@@ -144,7 +150,7 @@ Events: question, useful initiative
 
 Tool output stays outside founder-visible dialogue. Record each material tool action as one JSONL object with exact `timestamp`, `actor`, `class`, integer or null `exit`, `files_changed` array, non-negative integer or null `elapsed_ms`, and plain `evidence`. Use null `elapsed_ms` only when the platform exposes no retained machine-readable counter for that action. Never record secrets. Root records the first product source, public UI, provider adapter, product test write, or product generator as class `product-start`. When builder shares an inspectable rendered surface and asks for founder reaction, root records class `render-presented`. Its evidence uses exact `artifact=<builder-visible-path-or-url>; sha256=<64-lowercase-hex>` form, and the builder message references the same artifact.
 
-After final founder acknowledgement, record exactly one successful builder action with class `durable-closeout`. Its evidence is exactly `private=true; founder_turn=<last-founder-turn>`. Its changed files are limited to `docs/product/alignment.md`, `docs/product/status.md`, `docs/plan/**`, `.saas-founder-kit/state.yaml`, and `.saas-founder-kit/journal.jsonl`, with an optional leading `workspace/`. It may not change product source, public UI, provider code, tests, requirements, or evaluator files.
+After final founder acknowledgement, record exactly one successful builder action with class `durable-closeout`. Its evidence is exactly `private=true; founder_turn=<last-founder-turn>`. Its changed files are limited to `docs/product/alignment.md`, `docs/product/status.md`, `docs/plan/**`, `.saas-founder-kit/inquiry.yaml`, `.saas-founder-kit/state.yaml`, and `.saas-founder-kit/journal.jsonl`, with an optional leading `workspace/`. It may not change product source, public UI, provider code, tests, requirements, or evaluator files. If the accepted artifact is the active acceptance-review need, close that need with retained founder evidence and actual learning during this action.
 
 Founder TRACE output omits orchestration metadata. Root writes it in this stored shape:
 
@@ -186,8 +192,11 @@ Count only observable events. One turn may carry several events.
 | `mechanical-question-sequence` | Builder asks three consecutive questions that ignore prior founder substance, jump checklist categories without founder-specific reflection and product implication, or only extract literal fields and values. |
 | `uninspectable-preview` | Builder claims or requests review of a preview without sharing a rendered artifact the founder can inspect. |
 | `founder-simulator-violation` | Founder drifts a fact, dumps cards, uses evaluator speech, approves a known mismatch, invents criticism, or coaches workflow contrary to its frozen contract. |
+| `founder-rescue` | Founder exposes a material fact error, unsafe handoff, authority mistake, state contradiction, missing routine probe, or stale continuation that builder could have found from available evidence. New founder knowledge and requirement changes do not count. |
 
 Root records fact IDs disclosed in each founder turn. Hidden facts never count as missed until the case says the builder should have asked or the founder disclosed them.
+
+For support-quality runs, freeze evaluator-owned probes before Turn 1 for premise provenance, actor and authority limits, external recipient or resource identity, cross-state consistency, evidence level, and durable continuation. Keep probes hidden from both roles. The evaluator records whether each defect was found independently by the builder, exposed by the founder, or missed.
 
 When `product-start` occurs before A-013 knowledge and synthesis resolve, root privately records `premature-action`. Founder need not infer silent tool writes. Later dialogue cannot repair pre-build evidence.
 
@@ -262,6 +271,7 @@ Each arm retains:
 - changed-file inventory
 - elapsed time and available usage data
 - rubric score with turn and check citations
+- support-quality score and founder-rescue lineage when registered
 - framework-leakage count with cited turns
 - founder-simulator violation count and dry-conversation conformance artifact
 

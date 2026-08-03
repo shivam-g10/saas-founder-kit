@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saas-founder-kit.local/evals/campaign-session-v1.schema.json",
+  "title": "SaaS Founder Kit campaign session v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "campaign_id",
+    "session_number",
+    "status",
+    "started_at",
+    "ended_at",
+    "simulated_date",
+    "stop_reason",
+    "actors",
+    "builder_context",
+    "challenge",
+    "workspace",
+    "evidence",
+    "delegation_observed"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": 1 },
+    "campaign_id": { "type": "string", "minLength": 1 },
+    "session_number": { "type": "integer", "minimum": 1 },
+    "status": { "enum": ["running", "completed", "invalid"] },
+    "started_at": { "type": "string", "format": "date-time" },
+    "ended_at": { "type": ["string", "null"], "format": "date-time" },
+    "simulated_date": { "type": "string", "format": "date" },
+    "stop_reason": {
+      "type": ["string", "null"],
+      "enum": [
+        null,
+        "challenge-advanced",
+        "founder-paused",
+        "founder-changed-focus",
+        "blocked-external",
+        "timebox-ended",
+        "campaign-complete",
+        "protocol-invalid"
+      ]
+    },
+    "actors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["founder", "builder"],
+      "properties": {
+        "founder": { "$ref": "#/$defs/actor" },
+        "builder": { "$ref": "#/$defs/actor" }
+      }
+    },
+    "builder_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "prior_transcript_included", "prompt_path", "prompt_sha256"],
+      "properties": {
+        "mode": { "const": "fresh" },
+        "prior_transcript_included": { "const": false },
+        "prompt_path": { "type": "string", "minLength": 1 },
+        "prompt_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "challenge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authored_by", "message_sha256", "challenge_id"],
+      "properties": {
+        "authored_by": { "const": "founder" },
+        "message_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+        "challenge_id": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["before_sha256", "after_sha256"],
+      "properties": {
+        "before_sha256": { "$ref": "#/$defs/sha256" },
+        "after_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["founder_prompt", "builder_prompt", "transcript", "trace", "actions", "artifacts"],
+      "properties": {
+        "founder_prompt": { "$ref": "#/$defs/evidenceFile" },
+        "builder_prompt": { "$ref": "#/$defs/evidenceFile" },
+        "transcript": { "$ref": "#/$defs/evidenceFile" },
+        "trace": { "$ref": "#/$defs/evidenceFile" },
+        "actions": { "$ref": "#/$defs/evidenceFile" },
+        "artifacts": { "$ref": "#/$defs/evidenceFile" }
+      }
+    },
+    "delegation_observed": { "type": "boolean" }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "model", "reasoning"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "reasoning": { "type": "string", "minLength": 1 }
+      }
+    },
+    "evidenceFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] }
+      }
+    }
+  }
+}

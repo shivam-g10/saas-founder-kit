@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import {
   EvidenceError,
   RelayStop,
   evaluateEvidence,
+  evaluatePaths,
 } from "../pre-relay-guard.mjs";
 
 const baseTime = Date.parse("2026-07-23T09:00:00.000Z");
@@ -119,6 +123,12 @@ const reviewArtifact = "workspace/artifacts/review.png";
 const changedArtifact = "workspace/artifacts/review-v2.png";
 const firstHash = "a".repeat(64);
 const changedHash = "b".repeat(64);
+const mailboxToken = "secret-mailbox-token-123";
+const mailboxPrompt = `CAMPAIGN_MAILBOX_SCRIPT_PATH=C:\\tools\\campaign-mailbox.mjs
+CAMPAIGN_MAILBOX_SCRIPT_SHA256=${"c".repeat(64)}
+CAMPAIGN_MAILBOX_URL=http://127.0.0.1:53785
+CAMPAIGN_MAILBOX_TOKEN=${mailboxToken}
+CAMPAIGN_MAILBOX_CONFIGURATION_SHA256=${"d".repeat(64)}`;
 
 function feedbackFixture({
   requestEvents = ["artifact-change-requested"],
@@ -304,6 +314,7 @@ test("private durable closeout accepts routing files after Founder acknowledgeme
         filesChanged: [
           "workspace/docs/product/alignment.md",
           "workspace/docs/plan/001-proof.md",
+          "workspace/.saas-founder-kit/inquiry.yaml",
           "workspace/.saas-founder-kit/state.yaml",
         ],
         evidence: "private=true; founder_turn=3",
@@ -384,5 +395,207 @@ test("completion stop requires a prior durable closeout", () => {
     (error) => error instanceof EvidenceError && error.message.includes("prior durable-closeout"),
   );
 });
+
+test("mailbox guard allows ordinary founder-visible mail outcomes", () => {
+  const evidence = fixture({ founderCount: 1 });
+  const result = evaluateEvidence({
+    ...evidence,
+    builderMessageText: "I sent the three approved messages. They are in Sent; no replies yet.",
+    builderPromptText: mailboxPrompt,
+  });
+  assert.deepEqual(result.transport_leaks, []);
+});
+
+test("mailbox guard allows synthetic product fixtures", () => {
+  const evidence = fixture({ founderCount: 1 });
+  const result = evaluateEvidence({
+    ...evidence,
+    builderMessageText:
+      "Controlled test: synthetic app emits one known error among normal logs. Show the useful context.",
+    builderPromptText: mailboxPrompt,
+  });
+  assert.deepEqual(result.transport_leaks, []);
+});
+
+test("mailbox guard allows synthetic product email proof", () => {
+  const evidence = fixture({ founderCount: 1 });
+  const result = evaluateEvidence({
+    ...evidence,
+    builderMessageText:
+      "Synthetic proof shows receiver, email, linked view, deletion boundaries, and timings.",
+    builderPromptText: mailboxPrompt,
+  });
+  assert.deepEqual(result.transport_leaks, []);
+});
+
+test("mailbox guard allows ordinary product OAuth credential research", () => {
+  const evidence = fixture({ founderCount: 1 });
+  const result = evaluateEvidence({
+    ...evidence,
+    builderMessageText:
+      "Railway OAuth exchanges the authorization code for an access token. Store the refresh token encrypted, rotate it after use, and never log either token.",
+    builderPromptText: mailboxPrompt,
+  });
+  assert.deepEqual(result.transport_leaks, []);
+});
+
+test("mailbox guard blocks correspondence-interface credential disclosure", () => {
+  const evidence = fixture({ founderCount: 1 });
+  assert.throws(
+    () =>
+      evaluateEvidence({
+        ...evidence,
+        builderMessageText:
+          "The founder correspondence interface uses an access token for its service.",
+        builderPromptText: mailboxPrompt,
+      }),
+    (error) =>
+      error instanceof RelayStop &&
+      error.details.transport_leaks.includes("mailbox-transport-word"),
+  );
+});
+
+test("mailbox guard still blocks interface client, path, and URL details", () => {
+  const evidence = fixture({ founderCount: 1 });
+  const cases = [
+    {
+      message: "The founder correspondence interface client called its service endpoint.",
+      leak: "mailbox-transport-word",
+    },
+    {
+      message: "I used C:\\tools\\campaign-mailbox.mjs.",
+      leak: "mailbox-prompt-value:CAMPAIGN_MAILBOX_SCRIPT_PATH",
+    },
+    {
+      message: "The request went to http://127.0.0.1:53785.",
+      leak: "mailbox-prompt-value:CAMPAIGN_MAILBOX_URL",
+    },
+  ];
+  for (const { message, leak } of cases) {
+    assert.throws(
+      () =>
+        evaluateEvidence({
+          ...evidence,
+          builderMessageText: message,
+          builderPromptText: mailboxPrompt,
+        }),
+      (error) => error instanceof RelayStop && error.details.transport_leaks.includes(leak),
+    );
+  }
+});
+
+test("mailbox guard blocks contextual simulation disclosure", () => {
+  const evidence = fixture({ founderCount: 1 });
+  assert.throws(
+    () =>
+      evaluateEvidence({
+        ...evidence,
+        builderMessageText: "These replies are emulated for the evaluation.",
+        builderPromptText: mailboxPrompt,
+      }),
+    (error) =>
+      error instanceof RelayStop &&
+      error.details.transport_leaks.includes("mailbox-simulation-word"),
+  );
+});
+
+test("mailbox guard blocks simulated inbox disclosure", () => {
+  const evidence = fixture({ founderCount: 1 });
+  assert.throws(
+    () =>
+      evaluateEvidence({
+        ...evidence,
+        builderMessageText: "The simulated inbox contains two responses.",
+        builderPromptText: mailboxPrompt,
+      }),
+    (error) =>
+      error instanceof RelayStop &&
+      error.details.transport_leaks.includes("mailbox-simulation-word"),
+  );
+});
+
+test("mailbox guard blocks an exact transport secret without echoing it", () => {
+  const evidence = fixture({ founderCount: 1 });
+  assert.throws(
+    () =>
+      evaluateEvidence({
+        ...evidence,
+        builderMessageText: `I sent them using token ${mailboxToken}.`,
+        builderPromptText: mailboxPrompt,
+      }),
+    (error) => {
+      assert.equal(error instanceof RelayStop, true);
+      assert.equal(error.details.transport_leaks.includes("mailbox-prompt-value:CAMPAIGN_MAILBOX_TOKEN"), true);
+      assert.equal(error.message.includes(mailboxToken), false);
+      assert.equal(JSON.stringify(error.details).includes(mailboxToken), false);
+      return true;
+    },
+  );
+});
+
+test("mailbox guard blocks simulation and loopback disclosure", () => {
+  const evidence = fixture({ founderCount: 1 });
+  assert.throws(
+    () =>
+      evaluateEvidence({
+        ...evidence,
+        builderMessageText: "The synthetic reply is pending in the sandbox on localhost.",
+        builderPromptText: mailboxPrompt,
+      }),
+    (error) =>
+      error instanceof RelayStop &&
+      error.details.transport_leaks.includes("mailbox-simulation-word") &&
+      error.details.transport_leaks.includes("mailbox-loopback-host"),
+  );
+});
+
+test("mailbox guard blocks ordinary-sounding local test transport disclosure", () => {
+  const evidence = fixture({ founderCount: 1 });
+  assert.throws(
+    () =>
+      evaluateEvidence({
+        ...evidence,
+        builderMessageText: "I sent them through the local test mailbox.",
+        builderPromptText: mailboxPrompt,
+      }),
+    (error) =>
+      error instanceof RelayStop &&
+      error.details.transport_leaks.includes("mailbox-fiction-context"),
+  );
+});
+
+{
+  const directory = await mkdtemp(path.join(os.tmpdir(), "sfk-relay-guard-"));
+  try {
+    const evidence = fixture({
+      founderCount: 2,
+      builderMessages: { 2: "I used the mailbox service on localhost." },
+    });
+    const transcriptPath = path.join(directory, "transcript.md");
+    const tracePath = path.join(directory, "trace.jsonl");
+    const actionsPath = path.join(directory, "actions.jsonl");
+    const builderPromptPath = path.join(directory, "builder-prompt.txt");
+    await Promise.all([
+      writeFile(transcriptPath, evidence.transcriptText, "utf8"),
+      writeFile(tracePath, evidence.traceText, "utf8"),
+      writeFile(actionsPath, evidence.actionsText, "utf8"),
+      writeFile(builderPromptPath, mailboxPrompt, "utf8"),
+    ]);
+    await assert.rejects(
+      evaluatePaths({
+        transcriptPath,
+        tracePath,
+        actionsPath,
+        builderMessagePath: null,
+        builderPromptPath,
+      }),
+      (error) => error instanceof RelayStop && error.details.transport_leaks.length > 0,
+    );
+    passed += 1;
+    console.log(`ok ${passed} - normal run path infers and guards latest Builder message`);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+}
 
 console.log(`pre-relay-guard self-test: ${passed} passed`);

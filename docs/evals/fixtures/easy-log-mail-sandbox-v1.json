@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "scenario_id": "runtime-mailbox-shape-v1",
+  "clock_start": "2026-08-01T09:00:00.000Z",
+  "mailbox": {
+    "address": "founder@workspace.test",
+    "display_name": "Product Founder"
+  },
+  "contacts": [
+    {
+      "id": "participant-one",
+      "name": "Participant One",
+      "email": "participant@research-panel.test",
+      "organization": "Research Panel",
+      "public_profile": [
+        "Public directory details belong here."
+      ],
+      "response_steps": []
+    }
+  ]
+}

@@ -27,6 +27,16 @@ struct NewReport {
 pub fn run_new(args: &ResearchNewArgs, output: &mut impl Write) -> Result<()> {
     store::ensure_initialized(&args.path)?;
     validate_slug(&args.slug)?;
+    let inquiry = store::load_inquiry(&args.path)?;
+    for need_id in &args.needs {
+        if !inquiry
+            .needs
+            .iter()
+            .any(|need| need.id == *need_id && need.status.is_open())
+        {
+            return Err(Error::NeedNotFound(need_id.clone()));
+        }
+    }
     let relative = format!("{}/{}.md", store::RESEARCH_DIR, args.slug);
     let path = args.path.join(&relative);
     if path.exists() {
@@ -44,6 +54,7 @@ pub fn run_new(args: &ResearchNewArgs, output: &mut impl Write) -> Result<()> {
         purpose: args.purpose.clone(),
         verified: None,
         expires_days: args.expires_days,
+        needs: args.needs.clone(),
     };
     let body = format!("# {title}\n{BODY_TEMPLATE}");
     fsio::write_document(&path, &front, &body)?;
@@ -103,6 +114,7 @@ pub fn run_verify(args: &ResearchVerifyArgs, output: &mut impl Write) -> Result<
         purpose: doc.front.purpose.clone(),
         verified: Some(verified),
         expires_days: args.expires_days.unwrap_or(doc.front.expires_days),
+        needs: doc.front.needs.clone(),
     };
     fsio::write_document(&doc.path, &front, &doc.body)?;
 

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saas-founder-kit.local/evals/campaign-artifacts-v1.schema.json",
+  "title": "SaaS Founder Kit campaign session artifact log v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "session_number", "artifacts"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "session_number": { "type": "integer", "minimum": 1 },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "kind", "action", "sha256", "reason"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 },
+          "action": { "enum": ["read", "created", "updated", "reviewed"] },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

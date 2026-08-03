@@ -20,6 +20,12 @@ pub enum Error {
         #[source]
         source: Box<serde_saphyr::Error>,
     },
+    #[error("invalid inquiry state at {path}: {source}")]
+    InvalidInquiryState {
+        path: PathBuf,
+        #[source]
+        source: Box<serde_saphyr::Error>,
+    },
     #[error("{path} has no YAML frontmatter block")]
     MissingFrontmatter { path: PathBuf },
     #[error("invalid frontmatter in {path}: {source}")]
@@ -51,6 +57,30 @@ pub enum Error {
     ResearchNotReady { slug: String, reason: String },
     #[error("no method with key {0}; run `sfk methods` for the map")]
     MethodNotFound(String),
+    #[error("no knowledge need with ID {0} exists")]
+    NeedNotFound(crate::domain::inquiry::NeedId),
+    #[error("invalid knowledge need: {0}")]
+    InvalidNeed(String),
+    #[error("invalid founder challenge: {0}")]
+    InvalidChallenge(String),
+    #[error("founder challenge is already active: {0}; close it before starting another")]
+    ChallengeAlreadyActive(String),
+    #[error("no founder challenge is active")]
+    NoActiveChallenge,
+    #[error("knowledge need {id} cannot move from {from:?} to {to:?}")]
+    InvalidNeedTransition {
+        id: crate::domain::inquiry::NeedId,
+        from: crate::domain::inquiry::NeedStatus,
+        to: crate::domain::inquiry::NeedStatus,
+    },
+    #[error("knowledge need {id} is not ready for {status:?}: {reason}")]
+    NeedNotReady {
+        id: crate::domain::inquiry::NeedId,
+        status: crate::domain::inquiry::NeedStatus,
+        reason: String,
+    },
+    #[error("knowledge need ID space is exhausted")]
+    NeedIdExhausted,
     #[error("research note already exists at {0}")]
     ResearchExists(PathBuf),
     #[error("invalid slug {0}: use lowercase letters, digits, and dashes")]
@@ -79,6 +109,7 @@ impl Error {
             Self::MissingProjectName(_) => "missing-project-name",
             Self::Io { .. } => "io",
             Self::InvalidState { .. } => "invalid-state",
+            Self::InvalidInquiryState { .. } => "invalid-inquiry-state",
             Self::MissingFrontmatter { .. } => "missing-frontmatter",
             Self::InvalidFrontmatter { .. } => "invalid-frontmatter",
             Self::SerializeYaml(_) => "serialize-yaml",
@@ -90,6 +121,14 @@ impl Error {
             Self::ResearchNotFound(_) => "research-not-found",
             Self::ResearchNotReady { .. } => "research-not-ready",
             Self::MethodNotFound(_) => "method-not-found",
+            Self::NeedNotFound(_) => "need-not-found",
+            Self::InvalidNeed(_) => "invalid-need",
+            Self::InvalidChallenge(_) => "invalid-challenge",
+            Self::ChallengeAlreadyActive(_) => "challenge-already-active",
+            Self::NoActiveChallenge => "no-active-challenge",
+            Self::InvalidNeedTransition { .. } => "invalid-need-transition",
+            Self::NeedNotReady { .. } => "need-not-ready",
+            Self::NeedIdExhausted => "need-id-exhausted",
             Self::ResearchExists(_) => "research-exists",
             Self::InvalidSlug(_) => "invalid-slug",
             Self::IndexMarkersMissing { .. } => "index-markers-missing",

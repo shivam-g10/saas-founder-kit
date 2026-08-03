@@ -2,6 +2,8 @@
 
 Kit-owned. Applies when planning or finishing any slice of work.
 
+MUST: the founder chooses the conversation challenge. Product stage and the recorded next action describe maturity and an agent recommendation. They never force the founder to continue the previous agenda.
+
 MUST: every milestone gets a plan file in `docs/plan/` before execution starts. Use the smallest plan that prevents rework. Planning depth follows uncertainty and reversibility. A fixed, small, reversible slice needs short bullets, not every method.
 
 MUST: an instruction to build is not proof of founder understanding. Before the first executable product artifact, the founder-understanding gate in `interview.md` must pass even for fixed-scope work.
@@ -10,14 +12,16 @@ MUST: never expose kit, `AGENTS.md`, stage, contract, guide, or method mechanics
 
 MUST: for cutoff, quota, capacity, or money boundaries, test just before the boundary, the exact boundary, and just after it. Never infer exact-boundary behavior from a test one unit after it.
 
-## Session start and resume
+## Conversation start and resume
 
-1. Run `sfk status` and `sfk validate .`.
-2. Read the current plan's outcome and verification state, then only the decisions and research linked to its next action.
-3. Read repository-local runtime, interface, test, and hosting contracts before choosing an entrypoint or architecture. When `.eval/CONTRACT.md` exists, read it and keep `.eval/launch.json` aligned with the actual launcher.
-4. Tell the founder the current outcome, blocker, and next safe action in plain language.
-5. Execute the next safe action. Do not ask permission for routine reversible work or make the founder restate recorded context.
-6. Stop when founder knowledge, a material trade-off, credentials, legal or external account action, or founder authority is required. Ask one concrete question and explain which next action its answer changes.
+1. Run `sfk status` and `sfk validate .`, then listen for what the founder wants help with now.
+2. Record the founder's challenge. If none is clear, ask what they want to work on instead of resuming an old need.
+3. Read the current plan's verification state, then only the alignment, decisions, research, and proof relevant to that challenge.
+4. Focus or create one route-changing need inside the challenge and run `sfk orient --json`.
+5. Read repository-local runtime, interface, test, and hosting contracts only when the challenge may cross those boundaries.
+6. Advance the challenge. Do not ask permission for routine reversible work or make the founder restate recorded context.
+
+A conversation may detail one small interaction, revisit the product story, research an ICP, compare GTM routes, build a proof, or review a render. It may return to an earlier product stage. Do not force one conversation through discovery, decision, build, review, and handoff.
 
 ## The plan file
 
@@ -30,7 +34,7 @@ MUST: for cutoff, quota, capacity, or money boundaries, test just before the bou
 5. **How this could fail** — name the top current-package failure, its detection, and mitigation. Use `premortem` for an expensive milestone or one-way decision, not every small slice. Founder-action risks surface immediately.
 6. **Verification state** — proven, pending, founder actions outstanding. Updated as work lands, not at the end.
 
-## Execution transition
+## Execution transition for a build challenge
 
 Methods reduce uncertainty. They are not a separate deliverable phase. A method name in this guide is a trigger reference, not a checklist item.
 
@@ -46,7 +50,7 @@ Methods reduce uncertainty. They are not a separate deliverable phase. A method 
 10. Defer research, decision prose, future-package detail, and broad test inventories when they cannot change the first artifact. Founder-stated constraints belong in durable truth but do not need a separate analysis cycle before reversible work starts.
 11. When the first executable proof of the core journey passes, tell the founder what passed and what remains before starting optional QA or broader audits. A missing optional tool must not hide working proof.
 12. Choose routine installed fallback tools yourself. Tool choice becomes a founder question only when it creates cost, account action, credentials, legal exposure, or a material product trade-off.
-13. Before the final response, update the plan's verification state, product alignment's current stage and next milestone, state.yaml, and the canonical next action together. Reread them as a fresh agent and remove stale template or pending-review text. If interrupted, durable truth must say what is unfinished instead of preserving the old stage or claiming completion.
+13. Before the final response, update the canonical artifacts changed by this conversation, the plan's verification state, product alignment's current stage and recommended next milestone, state.yaml, and the recommended next action together. Close or pause the founder challenge with its actual outcome. Reread the relevant artifacts as a fresh agent and remove stale template or pending-review text. If interrupted, durable truth must say what is unfinished instead of preserving the old stage or claiming completion.
 
 ## Delivery fidelity
 
@@ -60,6 +64,19 @@ After founder confirmation, make one compact acceptance map inside the current p
 
 Never put evaluator, harness, test-review, or internal workflow labels into customer-visible copy. `Local review`, `review mode`, and similar unapproved test wording are internal labels too. An honest founder-approved `demo` label is product language and remains valid.
 
+## Builder support pass
+
+This is a compact check on the current slice, not another planning phase. Run it before a material recommendation, build, proof claim, rendered review, and closeout.
+
+1. **Premise provenance** — trace each material premise to a founder fact, retained artifact, current source, or explicit inference. A designed scenario or unknown history never becomes a past event.
+2. **Actor and authority** — verify that the real operator can perform the recommendation and that owner, editor, tenant, account, permission, and lifecycle limits do not defeat it. A provider capability existing is not proof that it works for the named actor.
+3. **External handoff identity** — for email, messaging, payment, account, tenant, or resource handoffs, trace how the correct target is selected and confirmed. Record personal-data cost, manual steps, and unproved clipboard or device behavior.
+4. **Cross-state consistency** — compare every affected critical state's controls, stored values, status, copy, and next action. A checked action, status label, message, and persisted evidence must tell one story.
+5. **Evidence level** — use the real public path and exact boundaries. Keep source-backed, local, simulated, and live proof separate. Do not claim more than the weakest required boundary proves.
+6. **Continuation** — reread the durable next action, blockers, concern status, and referenced artifact as a fresh builder. Remove stale counters, completed work, and contradictory instructions.
+
+Resolve routine defects before showing work. If only the founder has the missing context or authority, state the decision impact and ask once. Do not make the founder audit work that files, current primary documentation, or a routine probe can answer.
+
 ## Rendered founder review
 
 The first working user-facing artifact starts a review loop; it is not final by default.
@@ -71,15 +88,14 @@ The first working user-facing artifact starts a review loop; it is not final by 
 
 For a fixed small slice, keep each plan section to one or two bullets until the first executable artifact exists. Expand only where evidence exposes real complexity.
 
-## Stage loop
+## Product maturity loop
 
-1. Confirm the current outcome and boundary with the founder.
-2. Capture missing founder knowledge (`interview.md`).
-3. Write the plan file (sections above).
-4. Execute the work breakdown in order. Use `polya` only when a package lacks a clear outcome or short execution path.
-5. Stalled despite activity → `sfk methods constraint-focus`.
-6. Report honestly; update Verification state; explain predicted-vs-actual (`sfk methods explain-back`).
-7. Update state: `sfk stage set <stage> --next-action <one action>`.
+1. Founder chooses the conversation challenge.
+2. Use the smallest relevant guide and canonical artifact.
+3. Produce the useful result for that challenge: evidence, a recommendation, a decision, a plan, executable proof, review, or a recorded blocker.
+4. Report honestly and update only changed truth.
+5. Close or pause the challenge. Store one recommended continuation without turning it into the next founder agenda.
+6. Update product maturity when evidence warrants it: `sfk stage set <stage> --next-action <recommendation>`.
 
 Stages: idea, discovery, proof-of-concept, mvp, release. Move forward when the current plan's outcome is verified; returning to an earlier stage is normal when evidence sends you back. Future milestones stay at outcome-and-question level — no task detail beyond the current slice.
 
@@ -87,5 +103,5 @@ Stages: idea, discovery, proof-of-concept, mvp, release. Move forward when the c
 
 - The current plan file's six sections are filled, and `docs/plan/README.md` shows exactly one current milestone.
 - Every work package traces to at least one R-ID; every assumption names its test.
-- `sfk validate .` passes and state.yaml's next action matches the plan's verification state.
+- `sfk validate .` passes and state.yaml's recommended next action matches the plan's verification state.
 - Every repository-local launcher and required runtime interface was smoke-tested through its declared contract.

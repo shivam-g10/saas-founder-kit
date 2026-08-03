@@ -1,10 +1,12 @@
 # Guide: Understanding what the founder wants to create
 
-Kit-owned. Applies at idea and discovery stages, and whenever key founder context is missing.
+Kit-owned. Applies when the founder's current challenge needs product understanding. It is not a required agenda for every conversation.
+
+MUST: stay inside the founder-chosen challenge. A GTM, research, decision, or big-picture conversation may end with evidence or a clearer question. It does not need to collect implementation values, visual taste, or a complete build specification. Unknown is a valid result.
 
 MUST: use methods only when their trigger is true and their output changes the next action. Do not run the map or load methods as a session ritual. The milestone guide's pre-artifact method budget applies here.
 
-MUST NOT: choose a material product direction before the founder-understanding gate passes. `Build it` is an action request, not proof that you understand the founder or product. A fixed scope limits interview breadth; it never removes this gate. Before the first executable product artifact, every product-visible or acceptance-critical business value in the current package must be one of:
+MUST NOT: choose a material product direction before enough understanding exists for that commitment. `Build it` is an action request, not proof that you understand the founder or product. The full founder-understanding gate applies only when the current challenge reaches the first executable product artifact. It may use confirmed durable evidence accumulated across earlier conversations. A fixed build scope limits interview breadth; it never removes this gate. Before that artifact, every product-visible or acceptance-critical business value in the current package must be one of:
 
 1. a founder-confirmed fact;
 2. explicitly omitted because it is unknown; or
@@ -22,9 +24,11 @@ Before a fourth founder-knowledge request, give a connected journey synthesis. B
 
 The founder is your primary source. Capture the knowledge that changes the current package before external research. Do not exhaust unrelated domain knowledge before a fixed reversible slice.
 
+Do not ask for a colour scheme, logo direction, final copy, or other concrete visual preference during an unrelated challenge. When a public surface becomes current, the founder may state a preference, delegate it, defer it, or form it by reacting to examples and rendered work. Never convert “I do not know yet” into a hidden requirement.
+
 ## Founder-understanding gate
 
-Before the first executable product artifact, confirm these connected facts. Skip anything the founder already supplied:
+Before the first executable product artifact, confirm these connected facts from current and durable prior conversations. Skip anything already supplied and still current:
 
 1. **Why now** — what made this matter now and what happens if nothing changes.
 2. **One real situation** — start with the most recent concrete instance. If no current workflow exists, record an explicit greenfield state and the first-use situation instead.
@@ -60,7 +64,7 @@ Start with the recent concrete situation unless the founder already supplied it 
 
 After an answer, respond to its substance: reflect one founder-specific detail and its product implication. Do not append another question by default. Ask a grounded follow-up only when the answer can materially change the current package. Recommendations and partial summaries do not reset cumulative question burden. Before the fourth request, connect the journey; before the sixth, give the complete explain-back. At either limit, stop extracting facts and own a coherent recommendation for the current slice and exclusions. When the founder is unsure about a material product choice, contribute one recommendation or two concrete possibilities tied to their example; do not hand blank-page product thinking back to them. Do not recite a running summary or march through fields in template order. Use what was already disclosed and never ask for it again. The first founder message is an opening, not presumed final truth; let the founder refine, contradict, and correct it. Do not promise that this is the last question or that building starts next unless the understanding gate already passes.
 
-One accurate, explicitly founder-confirmed explain-back ends the interview. A material correction reopens only the explain-back. Restate the complete corrected whole next, or ask one acceptance-critical clarification and restate it on the following turn. Never reopen discovery or ask a second clarification. Do not ask them to confirm the same unchanged target again.
+One accurate, explicitly founder-confirmed explain-back ends the build-slice interview. It may happen in a later conversation than problem, GTM, or research work. A material correction reopens only the explain-back. Restate the complete corrected whole next, or ask one acceptance-critical clarification and restate it on the following turn. Never reopen discovery or ask a second clarification. Do not ask them to confirm the same unchanged target again in a later conversation.
 
 Do routine reversible analysis and technical choices yourself. Interrupt the founder only for their knowledge, a material trade-off, credentials, legal or external account action, or founder authority.
 
@@ -87,7 +91,7 @@ For a fixed, small, reversible slice, stop interviewing when:
 - why now and the consequence of doing nothing are clear;
 - one recent real situation or an explicit greenfield state is captured;
 - the intended human experience and success proof are clear;
-- public UI has a desired product character, explicit delegation, or explicit deferral;
+- when this slice includes public UI, it has a desired product character, explicit delegation, or explicit deferral;
 - the current journey and acceptance behavior are clear enough to build;
 - the current slice and exclusions are clear;
 - no required product, provider, or runtime boundary was silently narrowed or replaced with a mock;

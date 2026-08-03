@@ -3,6 +3,7 @@ use std::path::PathBuf;
 use clap::{Args, Parser, Subcommand, ValueEnum};
 
 use crate::domain::decision::DecisionId;
+use crate::domain::inquiry::{ChallengeStatus, EvidenceState, NeedId, NeedKind, NeedStatus};
 
 #[derive(Debug, Parser)]
 #[command(name = "sfk", version, about)]
@@ -19,6 +20,11 @@ pub enum Command {
     Init(InitArgs),
     /// Show the current project stage and durable work counts.
     Status(StatusArgs),
+    /// Choose the next help action from the active knowledge need.
+    Orient(OrientArgs),
+    /// Manage the founder's current conversation challenge.
+    #[command(subcommand)]
+    Challenge(ChallengeCommand),
     /// Check that the project state and required documents are valid.
     Validate(ValidateArgs),
     /// Manage durable decision records.
@@ -30,6 +36,9 @@ pub enum Command {
     /// Manage research notes and their freshness.
     #[command(subcommand)]
     Research(ResearchCommand),
+    /// Manage material unknowns and the agent's current focus.
+    #[command(subcommand)]
+    Need(NeedCommand),
     /// Show the problem-solving method map, or one method's teaching.
     Methods(MethodsArgs),
 }
@@ -42,12 +51,18 @@ impl Command {
             Self::Doctor(_) => "doctor",
             Self::Init(_) => "init",
             Self::Status(_) => "status",
+            Self::Orient(_) => "orient",
+            Self::Challenge(ChallengeCommand::Start(_)) => "challenge start",
+            Self::Challenge(ChallengeCommand::Close(_)) => "challenge close",
             Self::Validate(_) => "validate",
             Self::Decision(DecisionCommand::New(_)) => "decision new",
             Self::Decision(DecisionCommand::Set(_)) => "decision set",
             Self::Stage(StageCommand::Set(_)) => "stage set",
             Self::Research(ResearchCommand::New(_)) => "research new",
             Self::Research(ResearchCommand::Verify(_)) => "research verify",
+            Self::Need(NeedCommand::New(_)) => "need new",
+            Self::Need(NeedCommand::Focus(_)) => "need focus",
+            Self::Need(NeedCommand::Set(_)) => "need set",
             Self::Methods(_) => "methods",
         }
     }
@@ -59,12 +74,18 @@ impl Command {
             Self::Doctor(_) => PathBuf::from("."),
             Self::Init(args) => args.path.clone(),
             Self::Status(args) => args.path.clone(),
+            Self::Orient(args) => args.path.clone(),
+            Self::Challenge(ChallengeCommand::Start(args)) => args.path.clone(),
+            Self::Challenge(ChallengeCommand::Close(args)) => args.path.clone(),
             Self::Validate(args) => args.path.clone(),
             Self::Decision(DecisionCommand::New(args)) => args.path.clone(),
             Self::Decision(DecisionCommand::Set(args)) => args.path.clone(),
             Self::Stage(StageCommand::Set(args)) => args.path.clone(),
             Self::Research(ResearchCommand::New(args)) => args.path.clone(),
             Self::Research(ResearchCommand::Verify(args)) => args.path.clone(),
+            Self::Need(NeedCommand::New(args)) => args.path.clone(),
+            Self::Need(NeedCommand::Focus(args)) => args.path.clone(),
+            Self::Need(NeedCommand::Set(args)) => args.path.clone(),
             Self::Methods(args) => args.path.clone(),
         }
     }
@@ -103,6 +124,62 @@ pub struct StatusArgs {
     pub path: PathBuf,
     #[arg(long)]
     pub json: bool,
+}
+
+#[derive(Debug, Args)]
+pub struct OrientArgs {
+    #[arg(default_value = ".")]
+    pub path: PathBuf,
+    #[arg(long)]
+    pub json: bool,
+}
+
+#[derive(Debug, Subcommand)]
+pub enum ChallengeCommand {
+    /// Set the challenge chosen by the founder for the current conversation.
+    Start(ChallengeStartArgs),
+    /// Close the current challenge and clear its focused need.
+    Close(ChallengeCloseArgs),
+}
+
+#[derive(Debug, Args)]
+pub struct ChallengeStartArgs {
+    /// The challenge the founder wants help with now.
+    #[arg(long)]
+    pub statement: String,
+    #[arg(default_value = ".")]
+    pub path: PathBuf,
+    #[arg(long)]
+    pub json: bool,
+}
+
+#[derive(Debug, Args)]
+pub struct ChallengeCloseArgs {
+    /// How this conversation ended.
+    #[arg(value_enum)]
+    pub status: ChallengeCloseStatus,
+    /// Short result retained for the next conversation.
+    #[arg(long)]
+    pub outcome: String,
+    #[arg(default_value = ".")]
+    pub path: PathBuf,
+    #[arg(long)]
+    pub json: bool,
+}
+
+#[derive(Clone, Copy, Debug, ValueEnum)]
+pub enum ChallengeCloseStatus {
+    Completed,
+    Paused,
+}
+
+impl From<ChallengeCloseStatus> for ChallengeStatus {
+    fn from(status: ChallengeCloseStatus) -> Self {
+        match status {
+            ChallengeCloseStatus::Completed => Self::Completed,
+            ChallengeCloseStatus::Paused => Self::Paused,
+        }
+    }
 }
 
 #[derive(Debug, Args)]
@@ -218,6 +295,72 @@ pub struct ResearchNewArgs {
     /// Freshness window in days.
     #[arg(long, default_value_t = crate::domain::research::DEFAULT_EXPIRES_DAYS)]
     pub expires_days: u16,
+    /// Knowledge need this research answers. Repeatable.
+    #[arg(long = "need")]
+    pub needs: Vec<NeedId>,
+    #[arg(default_value = ".")]
+    pub path: PathBuf,
+    #[arg(long)]
+    pub json: bool,
+}
+
+#[derive(Debug, Subcommand)]
+pub enum NeedCommand {
+    /// Record one material unknown and make it active when no focus exists.
+    New(NeedNewArgs),
+    /// Select one open need as the sole active focus.
+    Focus(NeedFocusArgs),
+    /// Resolve, defer, or invalidate an open need with retained learning.
+    Set(NeedSetArgs),
+}
+
+#[derive(Debug, Args)]
+pub struct NeedNewArgs {
+    /// The question whose answer changes the route.
+    #[arg(long)]
+    pub question: String,
+    /// What kind of knowledge or proof is missing.
+    #[arg(long, value_enum)]
+    pub kind: NeedKind,
+    /// Outcome blocked by this need. Repeatable.
+    #[arg(long = "blocks", required = true)]
+    pub blocks: Vec<String>,
+    /// How the answer changes a product or delivery decision.
+    #[arg(long)]
+    pub impact: String,
+    /// Observable condition that closes the need.
+    #[arg(long)]
+    pub done_when: String,
+    #[arg(default_value = ".")]
+    pub path: PathBuf,
+    #[arg(long)]
+    pub json: bool,
+}
+
+#[derive(Debug, Args)]
+pub struct NeedFocusArgs {
+    pub id: NeedId,
+    #[arg(default_value = ".")]
+    pub path: PathBuf,
+    #[arg(long)]
+    pub json: bool,
+}
+
+#[derive(Debug, Args)]
+pub struct NeedSetArgs {
+    pub id: NeedId,
+    /// Terminal status. Reopening requires a new need so history stays explicit.
+    #[arg(value_enum)]
+    pub status: NeedStatus,
+    /// Evidence path, research slug, URL, or retained artifact. Repeatable.
+    #[arg(long = "evidence")]
+    pub evidence: Vec<String>,
+    /// Strength of the supplied evidence references.
+    #[arg(long, value_enum, default_value = "source-backed")]
+    pub evidence_state: EvidenceState,
+    /// What changed versus the original expectation.
+    #[arg(long)]
+    pub learning: Option<String>,
     #[arg(default_value = ".")]
     pub path: PathBuf,
     #[arg(long)]

@@ -1,5 +1,7 @@
 # Rubric v2
 
+Scope: single-session micro-regressions only. It may score a fixed build slice, but it cannot establish cross-session continuity or the main product claim. Use `campaign-rubric-v1.md` for longitudinal work.
+
 Formally score M2 through M5 only for valid scored runs. Score M1 only in valid paired report. Pilot placements remain provisional under protocol caps. Cite turns or deterministic checks for every placement. Missing evidence scores zero.
 
 Rubric v2 keeps outcome metrics and adds five scored conversation dimensions. More turns do not earn higher score. Useful understanding, response to founder, and lower founder burden do.

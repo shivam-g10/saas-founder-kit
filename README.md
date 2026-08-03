@@ -4,7 +4,7 @@ Open-source Rust CLI that gives Claude and Codex a durable way to help a founder
 
 The founder owns product and business decisions. The coding agent handles research, planning, implementation support, verification, and handoff without losing the reason behind earlier choices.
 
-> Status: early dogfood. The CLI currently creates and validates the project foundation. It does not generate a full SaaS yet.
+> Status: early dogfood. The CLI creates, routes, and validates durable founder-project context. It does not generate a full SaaS by itself.
 
 ## Why
 
@@ -12,16 +12,68 @@ Coding agents can write code. The hard part is keeping founder intent, domain kn
 
 SaaS Founder Kit keeps that truth in the repository. A fresh Claude or Codex session should resume without replaying the original chat.
 
-## Current CLI
+## Install
+
+Install latest tagged Windows binary in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/shivam-g10/saas-founder-kit/main/scripts/install.ps1 | iex
+```
+
+Install latest tagged binary on Linux or macOS:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/shivam-g10/saas-founder-kit/main/scripts/install.sh | sh
+```
+
+Both installers download the latest GitHub release and verify its SHA-256 checksum. Supported targets are Windows x86-64, Linux x86-64, Intel macOS, and Apple Silicon macOS.
+
+Build a specific tag from source instead:
+
+```text
+cargo install --git https://github.com/shivam-g10/saas-founder-kit --tag v0.1.0 --locked
+```
+
+Check installation:
+
+```text
+sfk --version
+sfk doctor
+```
+
+## Use
+
+Initialize the kit inside an existing SaaS repository:
+
+```text
+cd path/to/my-saas
+sfk init . --name "My SaaS" --agent both
+sfk status .
+sfk validate .
+```
+
+Or create a new project directory:
+
+```text
+sfk init ./my-saas --name "My SaaS" --agent both
+cd my-saas
+sfk status .
+```
+
+Then open the repository in Claude or Codex and ask it to read `AGENTS.md`. The agent uses the generated project files to retain decisions, research, plans, current work, and handoff state between sessions.
+
+## CLI reference
 
 ```text
 sfk doctor                 Detect OS, shell, and installed tools
 sfk init ./my-saas         Create the durable project structure
 sfk status ./my-saas       Show stage, next action, and work counts
+sfk orient ./my-saas       Route the active material unknown to the next useful action
 sfk validate ./my-saas     Check required state and documents
+sfk --help                 List all commands
 ```
 
-Build locally:
+Develop locally:
 
 ```text
 cargo build

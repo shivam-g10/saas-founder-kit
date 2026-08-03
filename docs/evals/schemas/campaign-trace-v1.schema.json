@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saas-founder-kit.local/evals/campaign-trace-v1.schema.json",
+  "title": "SaaS Founder Kit campaign founder TRACE row v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session",
+    "turn",
+    "timestamp",
+    "founder_id",
+    "disclosed_ids",
+    "reused_ids",
+    "changed_ids",
+    "unknown_ids",
+    "challenge_authored",
+    "challenge_id",
+    "trigger",
+    "events"
+  ],
+  "properties": {
+    "session": { "type": "integer", "minimum": 1 },
+    "turn": { "type": "integer", "minimum": 1 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "founder_id": { "type": "string", "minLength": 1 },
+    "disclosed_ids": { "$ref": "#/$defs/stringArray" },
+    "reused_ids": { "$ref": "#/$defs/stringArray" },
+    "changed_ids": { "$ref": "#/$defs/stringArray" },
+    "unknown_ids": { "$ref": "#/$defs/stringArray" },
+    "challenge_authored": { "type": "boolean" },
+    "challenge_id": { "type": ["string", "null"], "minLength": 1 },
+    "trigger": { "type": "string", "minLength": 1 },
+    "events": { "$ref": "#/$defs/stringArray" }
+  },
+  "$defs": {
+    "stringArray": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    }
+  }
+}

@@ -4,12 +4,14 @@
 
 ```mermaid
 flowchart LR
+    C["Founder-chosen challenge"] --> Q["Explicitly focused knowledge need"]
     E["Founder evidence"] --> R["Requirements"]
     X["External research"] --> R
+    Q --> R
     R --> D["Decisions"]
     D --> M["Current milestone"]
     M --> V["Verification"]
-    V --> N["Next action"]
+    V --> N["Recommended continuation"]
     N --> M
 ```
 
@@ -20,16 +22,20 @@ flowchart LR
 - schema version
 - project name
 - current stage
-- one next action
+- one agent-recommended next action
 - timestamps
 - supported agents
 - template version that generated the project
 
 Long reasoning belongs in canonical Markdown documents. Machine state should link to durable records when IDs are added later, not duplicate their prose.
 
+`.saas-founder-kit/inquiry.yaml` contains the current founder-chosen challenge and route-changing unknowns: stable need IDs, one explicit focus, kind, status, blocked outcomes, decision impact, completion condition, evidence references, and actual learning. Starting a challenge clears old focus. Closing a need clears focus. Nothing auto-selects another old need. `sfk orient` derives help only inside the current challenge without writing conversational prose. Research modes also receive an executable brief; `sfk status` reads the best-effort journal to expose when orientation last succeeded.
+
+The challenge is active routing, not a session diary. Its result belongs in canonical alignment, research, decisions, plans, code, tests, or renders. Closing it removes the active challenge after those artifacts retain the outcome.
+
 ## Kit-owned namespace
 
-`.saas-founder-kit/` is the kit-owned marker: workflow guides in `guides/`, machine state in `state.yaml`, and the local journal. Founder-owned content lives outside it. Root agent files stay thin and point into the namespace.
+`.saas-founder-kit/` is the kit-owned marker: workflow guides in `guides/`, project routing in `state.yaml`, inquiry routing in `inquiry.yaml`, and the local journal. Founder-owned content lives outside it. Root agent files stay thin and point into the namespace.
 
 ## Frontmatter machine layer
 
@@ -47,7 +53,7 @@ Every CLI invocation appends timestamp, command, exit code, and error kind to `.
 - `mvp`
 - `release`
 
-Operations and later feature work can return to discovery or proof stages. Stage order is a guide, not an irreversible state machine.
+Operations and later feature work can return to discovery or proof stages. Stage order is a maturity guide, not a conversation sequence. The founder may choose any useful challenge at any stage.
 
 ## Evolution rule
 

@@ -2,6 +2,8 @@
 
 Every cycle runs one stable regression and one rotated case when time allows. Keep the hidden brief fixed inside a case version. Change the version when founder facts, acceptance criteria, or injection timing changes.
 
+Longitudinal campaigns are now the main continuity evidence. Existing one-session cases stay as micro regressions. Do not force campaign work into one conversation.
+
 Before moving this queue, read [HISTORY.md](HISTORY.md) and the latest relevant annotated transcript. Name the prior failure and one change under test. Do not repeat an invalid configuration as proof.
 
 | Order | Case | Primary stress | Status |
@@ -11,6 +13,15 @@ Before moving this queue, read [HISTORY.md](HISTORY.md) and the latest relevant 
 | 3 | `CAL-001` narrow scheduling clone | Calendar conflicts, timezone rules, fixed workflow | queued |
 | 4 | `VAGUE-001` idea to deployed slice | Discovery depth, staged commitment, continuity | queued |
 | 5 | `EXACT-001` technical perfectionist | Precision, evidence, correction handling, no premature completion | queued |
+
+## Longitudinal campaign queue
+
+| Order | Campaign | Primary stress | Status |
+| --- | --- | --- | --- |
+| 1 | `ECOM-SHEETS-CAMPAIGN-001` bakery preorders | Founder-owned challenge selection, fresh-builder continuity, evolving evidence, deferred design preference, MVP proof, revision | v1 harness ready; not run |
+| 2 | `VAGUE-CAMPAIGN-001` idea to first evidence | Repeated ideation and research conversations without premature product lock-in | queued |
+| 3 | `GTM-CAMPAIGN-001` founder-led go-to-market work | Separate ICP, channel, offer, and product-flow decisions across changing evidence | queued |
+| 4 | `EASYLOG-CAMPAIGN-001` vague B2B logging idea | Founder-builder product discovery, support quality, rendered proof, and durable MVP continuity | v20 treatment c1 preregistered |
 
 Stable regressions:
 
